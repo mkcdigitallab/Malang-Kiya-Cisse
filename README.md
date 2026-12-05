@@ -1,27 +1,25 @@
-# Malang Kiya Cissé — Portfolio
+# Malang Kiya Cissé — MKC Digital Lab
 
-Portfolio personnel de **Malang Kiya Cissé / MKC Digital Lab**.
+Portfolio personnel : [malang-kiya-cisse-portfolio.onrender.com](https://malang-kiya-cisse-portfolio.onrender.com)
 
-## Direction
-Le site est pensé comme une identité professionnelle, pas comme une simple galerie de dépôts :
-- hero clair et humain ;
-- sélection de projets plutôt qu'une liste exhaustive ;
-- distinction entre projets produits et laboratoire d'apprentissage ;
-- responsive mobile-first ;
-- dark/light mode ;
-- micro-interactions et motion respectant `prefers-reduced-motion` ;
-- liens directs vers GitHub, GitLab et CV ;
-- structure légère et rapide.
+## Positionnement
+Développeur web et mobile en formation, je construis des applications front-end et back-end, des API et des outils adaptés à des besoins concrets.
 
 ## Projets mis en avant
-1. Reservation-Salles — architecture, règles métier, tests, Docker et CI/CD.
-2. Fondé 44 — produit mobile-first autour d'une activité réelle.
-3. Carnet BI — gestion de cotisations.
-4. Signalement Urbain — service de signalement.
-5. FastFood MVC — apprentissage PHP/POO/MVC.
+- **FlexEdu** — plateforme d’apprentissage avec espaces enseignant/apprenant, cours, leçons, progression et classe virtuelle LiveKit.
+- **Fondé 44** — application mobile-first pour présenter les produits, recevoir les commandes et faciliter la gestion d’une activité familiale.
+- **Évolia** — suivi des objectifs quotidiens et de la progression scolaire.
+- **Signalement Urbain** — service de signalement et de suivi de problèmes urbains.
+- **Réservation-Salles** — gestion de salles et de réservations avec règles métier et prévention des chevauchements.
+- **Sya Business** — mini-site de vente de T-shirts personnalisés.
 
-## Stack du portfolio
-HTML, CSS et JavaScript natifs. Aucun framework n'est nécessaire pour ce site statique : l'objectif est de rester rapide, maintenable et indépendant.
+## Technologies pratiquées
+PHP, Laravel, JavaScript, TypeScript, React, Vue.js, Node.js, Express, Sequelize, PostgreSQL, MySQL, MariaDB, SQLite, REST API, JWT, LiveKit, Docker, Linux, Nginx, Git, GitHub, GitLab CI/CD, Swagger/OpenAPI et Vitest.
 
-## Déploiement
-Static Site Render, avec déploiement automatique depuis `main`.
+Les technologies présentées sur le site distinguent les outils utilisés dans les projets mis en avant des sujets abordés ou approfondis en formation.
+
+## Stack du site
+HTML, CSS et JavaScript natifs. Site statique déployé sur Render depuis la branche `main`.
+
+## Identité visuelle
+Palette principale : bleu `#7088F0`, tons bleu nuit, surfaces claires et effets de transparence.
