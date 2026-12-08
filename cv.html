@@ -3,135 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CV de Malang Kiya Cissé — développeur web full-stack junior à Dakar. Formation, compétences et projets.">
+<meta name="description" content="CV professionnel de Malang Kiya Cissé, développeur web full-stack junior à Dakar.">
 <meta name="theme-color" content="#f4f6ff">
 <title>CV — Malang Kiya Cissé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17213b;--muted:#58647d;--blue:#5269bf;--blue-light:#edf0ff;--line:#dfe4f2;--paper:#fff;--bg:#f2f4fb}
-*{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;padding:26px 16px 42px;color:var(--ink);font:13px/1.55 "DM Sans",sans-serif}
-a{color:inherit;text-decoration:none}
-.toolbar{width:min(100%,850px);margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.back{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fff;color:var(--ink);font:700 11px "DM Sans";cursor:pointer}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.sheet{width:min(100%,850px);margin:auto;background:var(--paper);box-shadow:0 18px 60px rgba(30,45,90,.10);border:1px solid #e8ebf4}
-header{padding:43px 58px 29px;background:linear-gradient(120deg,#f8f9ff,#eef1ff);border-bottom:1px solid var(--line);position:relative}
+:root{--ink:#17213b;--muted:#59657d;--blue:#5269bf;--pale:#eef1ff;--line:#dfe4f2;--paper:#fff;--bg:#f1f3fa}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;padding:25px 16px 40px;color:var(--ink);font:13px/1.5 "DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}.toolbar{width:min(100%,850px);margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fff;color:var(--ink);font:700 11px "DM Sans";cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.sheet{width:min(100%,850px);margin:auto;background:var(--paper);box-shadow:0 18px 60px rgba(30,45,90,.1);border:1px solid #e8ebf4}
+header{padding:38px 55px 25px;background:linear-gradient(120deg,#fafbff,#eef1ff);border-bottom:1px solid var(--line);position:relative}
 header:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--blue)}
-.eyebrow{font:800 9px "Manrope";letter-spacing:.19em;text-transform:uppercase;color:var(--blue)}
-h1{font:800 35px/1.08 "Manrope";letter-spacing:-.055em;margin:10px 0 5px;color:#18213a}
-.role{font:700 12px "Manrope";letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.summary{max-width:690px;margin:13px 0 0;color:#4f5c76;font-size:11.5px;line-height:1.7}
-.contacts{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:18px;font-size:9.5px;color:var(--muted)}
+.kicker{font:800 9px "Manrope";letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+h1{font:800 34px/1.08 "Manrope";letter-spacing:-.05em;margin:9px 0 5px;color:#18213a}
+.role{font:700 11px "Manrope";letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+.summary{max-width:690px;margin:12px 0 0;color:#4f5c76;font-size:11px;line-height:1.65}
+.contacts{display:flex;flex-wrap:wrap;gap:6px 17px;margin-top:16px;font-size:9px;color:var(--muted)}
 .contacts a{border-bottom:1px solid #cbd3ee}
-main{padding:27px 58px 24px}
-section{margin:0 0 22px;break-inside:avoid}
-.section-title{display:flex;align-items:center;gap:12px;margin:0 0 11px;font:800 10px "Manrope";letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.section-title:after{content:"";height:1px;background:var(--line);flex:1}
-.profile{margin:0;color:#4f5c76;font-size:10.5px;line-height:1.7}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
-.skill{font-size:9.5px;line-height:1.55;color:#59657c}
-.skill b{color:#202c49;font-weight:700}
-.projects{display:grid;grid-template-columns:1fr;gap:0}
-.project{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0 10px;border-bottom:1px solid #edf0f6;break-inside:avoid}
-.project:first-child{padding-top:0}
-.number{font:800 10px "Manrope";color:#8a98d0;padding-top:2px}
-.project-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:3px}
-.project h3{margin:0;font:800 11.5px "Manrope";color:#202c49}
-.category{font:700 7.5px "Manrope";letter-spacing:.08em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
-.project p{margin:0;color:#58647a;font-size:9.2px;line-height:1.5}
-.stack{margin-top:4px;color:#5269bf;font-size:8.3px;font-weight:700}
-.education{display:grid;grid-template-columns:1fr;gap:9px}
-.edu-item{padding-left:12px;border-left:2px solid #dce2ff}
-.edu-item b{display:block;font:700 9.5px/1.45 "Manrope";color:#202c49}
-.edu-item span{display:block;margin-top:2px;color:var(--muted);font-size:8.8px}
-.strengths{display:flex;flex-wrap:wrap;gap:7px}
-.strengths span{padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fafbff;font-size:8.5px;color:#56627a}
-footer{display:flex;justify-content:space-between;gap:12px;padding:12px 58px;border-top:1px solid var(--line);color:#8791a6;font:700 7.5px "Manrope";letter-spacing:.12em}
-@media(max-width:650px){
- body{padding:10px 7px 22px}.sheet{border:0}.toolbar{align-items:flex-start}.actions{flex-wrap:wrap;justify-content:flex-end}
- header{padding:29px 22px 23px}h1{font-size:29px}.summary{font-size:10.5px}.contacts{font-size:8.5px;gap:7px 12px}
- main{padding:22px 22px 17px}.skills{grid-template-columns:1fr;gap:6px}
- .project-head{align-items:flex-start;flex-direction:column;gap:2px}.category{font-size:7px}
- footer{padding:10px 22px;font-size:6.5px}
-}
+main{padding:24px 55px 19px}section{margin:0 0 18px;break-inside:avoid}
+.heading{display:flex;align-items:center;gap:11px;margin:0 0 9px;font:800 9.5px "Manrope";letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.heading:after{content:"";height:1px;background:var(--line);flex:1}
+.profile{margin:0;color:#4f5c76;font-size:10px;line-height:1.65}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.skill{font-size:9px;line-height:1.5;color:#59657c}.skill b{color:#202c49;font-weight:700}
+.projects{display:grid;gap:0}.project{padding:9px 0 10px;border-bottom:1px solid #edf0f6;break-inside:avoid}
+.project:first-child{padding-top:0}.project-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:3px}
+.project h3{margin:0;font:800 11.5px "Manrope";color:#202c49}.project h3 a{border-bottom:1px solid #b9c5f4}
+.category{font:700 7px "Manrope";letter-spacing:.09em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.project p{margin:0;color:#58647a;font-size:9px;line-height:1.5}.stack{margin-top:4px;color:#5269bf;font-size:8px;font-weight:700}
+.education{display:grid;gap:7px}.edu-item{padding-left:11px;border-left:2px solid #dce2ff}
+.edu-item b{display:block;font:700 9px/1.4 "Manrope";color:#202c49}.edu-item span{display:block;margin-top:1px;color:var(--muted);font-size:8px}
+.languages{font-size:9px;color:#59657c}
+footer{display:flex;justify-content:space-between;gap:12px;padding:10px 55px;border-top:1px solid var(--line);color:#8791a6;font:700 7px "Manrope";letter-spacing:.12em}
+@media(max-width:650px){body{padding:9px 6px 20px}.sheet{border:0}.toolbar{align-items:flex-start}.actions{flex-wrap:wrap;justify-content:flex-end}header{padding:27px 21px 21px}h1{font-size:28px}.summary{font-size:10px}.contacts{font-size:8px;gap:6px 11px}main{padding:20px 21px 15px}.skills{grid-template-columns:1fr;gap:5px}.project-head{align-items:flex-start;flex-direction:column;gap:2px}.category{font-size:6.5px}footer{padding:9px 21px;font-size:6px}}
 @page{size:A4;margin:0}
 @media print{
- html,body{width:210mm;min-height:297mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{font-size:10pt}.toolbar{display:none}.sheet{width:210mm;min-height:297mm;margin:0;border:0;box-shadow:none}
- header{padding:10mm 16mm 7mm 16mm}header:before{width:1.5mm}
- h1{font-size:25pt;margin:2mm 0 1mm}.eyebrow{font-size:6.5pt}.role{font-size:7.5pt}
- .summary{font-size:7.4pt;line-height:1.5;margin-top:2mm}.contacts{font-size:6.5pt;gap:1mm 4mm;margin-top:3mm}
- main{padding:6mm 16mm 4mm}section{margin-bottom:4mm}.section-title{font-size:7pt;margin-bottom:1.8mm}
- .profile{font-size:7.3pt;line-height:1.5}.skills{gap:1.4mm 5mm}.skill{font-size:6.8pt;line-height:1.4}
- .project{grid-template-columns:7mm 1fr;gap:1.5mm;padding:1.5mm 0 1.6mm}.number{font-size:7pt}
- .project h3{font-size:8pt}.category{font-size:5.5pt}.project p{font-size:6.7pt;line-height:1.35}.stack{font-size:6pt;margin-top:.5mm}
- .education{gap:1.5mm}.edu-item{padding-left:2.5mm}.edu-item b{font-size:6.8pt}.edu-item span{font-size:6.1pt}
- .strengths{gap:1mm}.strengths span{font-size:6.2pt;padding:.8mm 1.5mm}
- footer{padding:3mm 16mm;height:10mm;font-size:5.8pt}
-}
+html,body{width:210mm;min-height:297mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10pt}.toolbar{display:none}.sheet{width:210mm;min-height:297mm;margin:0;border:0;box-shadow:none}
+header{padding:9mm 15mm 6mm}header:before{width:1.5mm}h1{font-size:24pt;margin:2mm 0 1mm}.kicker{font-size:6.2pt}.role{font-size:7pt}.summary{font-size:7pt;line-height:1.45;margin-top:2mm}.contacts{font-size:6.2pt;gap:1mm 4mm;margin-top:2.5mm}
+main{padding:5.5mm 15mm 3mm}section{margin-bottom:3.5mm}.heading{font-size:6.7pt;margin-bottom:1.5mm}.profile{font-size:7pt;line-height:1.45}.skills{gap:1mm 4mm}.skill{font-size:6.4pt;line-height:1.35}
+.project{padding:1.4mm 0 1.5mm}.project h3{font-size:7.8pt}.category{font-size:5.2pt}.project p{font-size:6.5pt;line-height:1.35}.stack{font-size:5.8pt;margin-top:.5mm}
+.education{gap:1.2mm}.edu-item{padding-left:2.2mm}.edu-item b{font-size:6.6pt}.edu-item span{font-size:5.9pt}.languages{font-size:6.4pt}
+footer{padding:2.5mm 15mm;height:9mm;font-size:5.5pt}
+}}
 </style>
 </head>
 <body>
-<div class="toolbar">
-<a class="back" href="index.html">← Retour au portfolio</a>
-<div class="actions"><button class="btn" onclick="history.back()">Retour</button><button class="btn primary" onclick="window.print()">Télécharger en PDF</button></div>
-</div>
+<div class="toolbar"><a class="back" href="index.html">← Retour au portfolio</a><div class="actions"><button class="btn" onclick="history.back()">Retour</button><button class="btn primary" onclick="window.print()">Télécharger en PDF</button></div></div>
 <article class="sheet">
 <header>
-<div class="eyebrow">Curriculum vitae · Dakar, Sénégal</div>
+<div class="kicker">Curriculum vitae · Dakar, Sénégal</div>
 <h1>Malang Kiya Cissé</h1>
 <div class="role">Développeur web full-stack junior</div>
-<p class="summary">Développeur web et mobile en formation. Je conçois des interfaces, développe des fonctionnalités côté serveur et relie les applications à leurs données. Je m’intéresse particulièrement à la structuration des projets, aux API et à la qualité du code.</p>
+<p class="summary">Étudiant en ingénierie logicielle et formé au développement web et mobile. Je développe des applications web de bout en bout : interfaces, logique métier, API et bases de données. Je porte une attention particulière à la structure du code, à la sécurité et au déploiement.</p>
 <div class="contacts">
 <a href="tel:+221782156019">+221 78 215 60 19</a>
 <a href="mailto:papac8443@gmail.com">papac8443@gmail.com</a>
 <a href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer">github.com/mkcdigitallab</a>
-<a href="https://malang-kiya-cisse-portfolio.onrender.com" target="_blank" rel="noreferrer">Portfolio</a>
+<a href="https://malang-kiya-cisse-portfolio.onrender.com" target="_blank" rel="noreferrer">Portfolio en ligne</a>
 </div>
 </header>
 <main>
 <section>
-<h2 class="section-title">Profil</h2>
-<p class="profile">Mon approche consiste à comprendre le besoin avant de choisir une solution, organiser le code par responsabilités, puis vérifier le fonctionnement des fonctionnalités. J’ai travaillé sur des projets d’apprentissage, de gestion et de services web, en mobilisant des technologies front-end et back-end.</p>
+<h2 class="heading">Profil professionnel</h2>
+<p class="profile">Je travaille sur la conception et la réalisation d’applications web, depuis l’organisation des besoins jusqu’à l’implémentation et la mise en ligne. Mes projets m’ont permis de pratiquer la séparation des responsabilités, la conception de bases de données, la création d’API, les tests et les workflows de déploiement. Je recherche une opportunité junior ou un stage pour contribuer à des projets concrets et continuer à progresser au sein d’une équipe.</p>
 </section>
 <section>
-<h2 class="section-title">Compétences techniques</h2>
+<h2 class="heading">Compétences techniques</h2>
 <div class="skills">
-<div class="skill"><b>Langages :</b> JavaScript, TypeScript, PHP, HTML5, CSS3</div>
-<div class="skill"><b>Frameworks :</b> React, Vue.js, Laravel, Node.js, Express</div>
-<div class="skill"><b>Bases de données :</b> PostgreSQL, MySQL, MariaDB, SQLite</div>
-<div class="skill"><b>API & authentification :</b> API REST, JWT, Swagger / OpenAPI</div>
-<div class="skill"><b>Outils & environnements :</b> Git, GitHub, GitLab, Docker, Linux, Nginx, Postman</div>
-<div class="skill"><b>Qualité & collaboration :</b> Vitest, tests API, documentation, CI/CD, Merge Requests</div>
+<div class="skill"><b>Langages :</b> PHP, JavaScript, TypeScript, HTML5, CSS3</div>
+<div class="skill"><b>Frameworks :</b> Laravel, React, Vue.js, Node.js, Express</div>
+<div class="skill"><b>Bases de données :</b> MySQL, PostgreSQL, MariaDB, SQLite</div>
+<div class="skill"><b>Backend :</b> API REST, Sequelize, Eloquent, JWT</div>
+<div class="skill"><b>Outils :</b> Git, GitHub, GitLab, Docker, Linux, Nginx</div>
+<div class="skill"><b>Qualité & déploiement :</b> PHPUnit, Vitest, Swagger / OpenAPI, GitHub Actions, GitLab CI/CD</div>
 </div>
 </section>
 <section>
-<h2 class="section-title">Projets sélectionnés</h2>
+<h2 class="heading">Projets principaux</h2>
 <div class="projects">
-<article class="project"><div class="number">01</div><div><div class="project-head"><h3>FlexEdu</h3><span class="category">Plateforme e-learning</span></div><p>Plateforme d’apprentissage avec espaces apprenant et enseignant, gestion des cours et leçons, suivi de progression et classes virtuelles.</p><div class="stack">React · TypeScript · Node.js · Express · Sequelize · LiveKit</div></div></article>
-<article class="project"><div class="number">02</div><div><div class="project-head"><h3>Réservation-Salles</h3><span class="category">Gestion · Application web</span></div><p>Application de réservation de salles intégrant la gestion des disponibilités, le contrôle des chevauchements et le suivi des réservations.</p><div class="stack">PHP · Laravel · PostgreSQL · Docker · GitLab CI</div></div></article>
-<article class="project"><div class="number">03</div><div><div class="project-head"><h3>Signalement Urbain</h3><span class="category">Service citoyen</span></div><p>Application web permettant de signaler des problèmes urbains et de suivre les demandes.</p></div></article>
-<article class="project"><div class="number">04</div><div><div class="project-head"><h3>Évolia</h3><span class="category">Suivi scolaire</span></div><p>Application d’accompagnement scolaire organisée autour des objectifs quotidiens, des bilans de travail et du suivi de progression.</p></div></article>
-<article class="project"><div class="number">05</div><div><div class="project-head"><h3>Sya Business</h3><span class="category">Commerce · Site web</span></div><p>Mini-site de vente de T-shirts personnalisés avec présentation des produits et parcours de commande.</p></div></article>
+<article class="project">
+<div class="project-head"><h3><a href="https://github.com/mkcdigitallab/FlexEdu" target="_blank" rel="noreferrer">FlexEdu ↗</a></h3><span class="category">Plateforme d’apprentissage · Full-stack</span></div>
+<p>Conception d’une plateforme e-learning avec espaces apprenant et enseignant, gestion des cours et leçons, inscriptions, évaluations, suivi de progression et classes virtuelles. Travail sur le frontend, l’API, les règles d’accès et l’intégration du service de visioconférence.</p>
+<div class="stack">React · TypeScript · Node.js · Express · Sequelize · MySQL · LiveKit · Swagger</div>
+</article>
+<article class="project">
+<div class="project-head"><h3><a href="https://github.com/mkcdigitallab/Reservation-Salles" target="_blank" rel="noreferrer">Réservation-Salles ↗</a></h3><span class="category">Application de gestion · PHP</span></div>
+<p>Développement d’une application de réservation de salles : gestion des disponibilités, validation des demandes et prévention des chevauchements. Architecture organisée autour de contrôleurs, services, repositories et modèles, avec protection CSRF, tests et déploiement conteneurisé.</p>
+<div class="stack">PHP 8.3 · MySQL · Eloquent · PHP-DI · FastRoute · Docker · PHPUnit · GitHub Actions</div>
+</article>
 </div>
 </section>
 <section>
-<h2 class="section-title">Formation</h2>
+<h2 class="heading">Formation</h2>
 <div class="education">
-<div class="edu-item"><b>Cycle ingénieur en informatique — 2e année</b><span>Université numérique Cheikh Hamidou Kane (UNCHK) · En cours</span></div>
-<div class="edu-item"><b>Développement web et mobile</b><span>Sonatel Academy · Orange Digital Center · Formation</span></div>
+<div class="edu-item"><b>Cycle ingénieur en informatique — spécialité ingénierie logicielle · 2e année</b><span>Université numérique Cheikh Hamidou Kane (UNCHK) · En cours</span></div>
+<div class="edu-item"><b>Développement web et mobile</b><span>Sonatel Academy · Orange Digital Center</span></div>
 <div class="edu-item"><b>Baccalauréat série S2</b><span>Lycée El Hadji Ibrahima Diop, Yeumbeul · 2024</span></div>
 </div>
 </section>
 <section>
-<h2 class="section-title">Qualités professionnelles</h2>
-<div class="strengths"><span>Apprentissage continu</span><span>Analyse du besoin</span><span>Rigueur</span><span>Résolution de problèmes</span><span>Travail en équipe</span></div>
+<h2 class="heading">Langues</h2>
+<p class="languages">Français · Wolof</p>
 </section>
 </main>
 <footer><span>MKC DIGITAL LAB · CURRICULUM VITAE</span><span>DAKAR, SÉNÉGAL · 2026</span></footer>
