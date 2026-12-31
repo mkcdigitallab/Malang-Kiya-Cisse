@@ -475,7 +475,7 @@ function Keycap({
       onHoverChange(true);
       window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: icon.slug }));
     },
-    [onHoverChange]
+    [onHoverChange, icon.slug]
   );
   const handleUp = useCallback(() => { onHoverChange(false); playSwitchSound(switchRelease); }, [onHoverChange]);
 
