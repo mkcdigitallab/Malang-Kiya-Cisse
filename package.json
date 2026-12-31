@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prebuild": "npm run lint && npm run typecheck"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
