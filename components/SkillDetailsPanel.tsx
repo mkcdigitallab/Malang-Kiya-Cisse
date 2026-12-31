@@ -42,8 +42,15 @@ export default function SkillDetailsPanel() {
   return (
     <div className="skill-interaction pointer-events-auto">
       <div className="sr-only" aria-label={lang === "fr" ? "Sélection des technologies" : "Technology selection"}>
-        {ALL_SKILLS.map((item) => (
-          <button key={item.slug} type="button" onClick={() => setSelected(item.slug)} aria-label={item.title}>
+        {ALL_SKILLS.map((item, index) => (
+          <button key={item.slug} data-skill-index={index} type="button" onClick={() => setSelected(item.slug)} aria-label={item.title}
+            onKeyDown={(event) => {
+              if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)) return;
+              event.preventDefault();
+              const buttons = Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+              const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+              buttons[(index + direction + buttons.length) % buttons.length]?.focus();
+            }}>
             {item.title}
           </button>
         ))}
