@@ -144,8 +144,20 @@
 </form>
 </div>
 </div></main>
+
+<aside class="mkc-holo" id="mkcHolo" aria-label="Hologramme de présentation de Malang">
+  <div class="holo-card">
+    <div class="holo-topline"><span class="holo-live"><i></i> PRÉSENCE NUMÉRIQUE</span><button class="holo-minimize" id="holoMinimize" type="button" aria-label="Réduire l'hologramme">−</button></div>
+    <div class="holo-visual" id="holoVisual"><div class="holo-ring holo-ring-a"></div><div class="holo-ring holo-ring-b"></div><div class="holo-scan"></div><img src="assets/malang-avatar.webp" alt="Portrait numérique de Malang Kiya Cissé" class="holo-face"><span class="holo-signal">MKC · AI PROFILE</span></div>
+    <div class="holo-copy"><span class="holo-kicker">VOTRE INTERLOCUTEUR</span><strong>Malang Kiya Cissé</strong><p id="holoStatus" aria-live="polite">Bonjour ! Je peux vous présenter mon parcours et mes projets.</p></div>
+    <div class="holo-controls"><button type="button" id="holoSpeak" class="holo-speak"><span class="holo-sound-icon">▶</span> Écouter ma présentation</button><button type="button" id="holoStop" class="holo-stop" disabled aria-label="Arrêter la présentation">■</button></div>
+    <div class="holo-foot"><span>VOIX FRANÇAISE · SYNTHÈSE LOCALE</span><span class="holo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  </div>
+  <button type="button" class="holo-launch" id="holoLaunch" aria-label="Ouvrir mon hologramme"><span>✦</span> Parler avec mon hologramme</button>
+</aside>
 <footer><div><b>MKC</b> DIGITAL LAB</div><span>© 2026 · Dakar, Sénégal</span><a href="#home"><i data-lucide="arrow-up"></i> Retour</a></footer>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="script.js"></script>
+<script src="hologram.js"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>window.lucide?.createIcons());</script>
 </body></html>
