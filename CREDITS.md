@@ -18,3 +18,8 @@ Les dépôts ci-dessous ont été identifiés comme références d’idées uniq
 ## Dépendances
 
 Next.js, React, Three.js, React Three Fiber, Drei, Motion, Zod, Tailwind CSS et Lucide React sont consommés comme dépendances npm. Consulter les fichiers LICENSE des versions effectivement installées avant toute redistribution d’un bundle ou d’un extrait de leur code.
+
+
+## Interactive 3D portfolio experience
+
+The interactive mechanical keyboard, seasonal theme system, smooth-scroll interactions and related components are adapted from [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio), Copyright (c) 2025 Jose Maria Albero Belamendia, distributed under the MIT License. The original MIT license is preserved in `LICENSE`.
