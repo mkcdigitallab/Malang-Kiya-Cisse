@@ -13,12 +13,13 @@ import {
   LANGUAGES,
   translate,
   type Lang,
+  type TranslationKey,
 } from "@/lib/i18n";
 
 type LanguageCtx = {
   lang: Lang;
   setLang: (lang: Lang) => void;
-  t: (path: string) => string;
+  t: (path: TranslationKey) => string;
 };
 
 const Ctx = createContext<LanguageCtx | null>(null);
@@ -55,7 +56,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     }
   }, []);
 
-  const t = useCallback((path: string) => translate(path, lang), [lang]);
+  const t = useCallback((path: TranslationKey) => translate(path, lang), [lang]);
 
   return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
 }
