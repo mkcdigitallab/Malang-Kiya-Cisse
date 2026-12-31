@@ -326,3 +326,39 @@ footer>div b{color:#9fb1ff}
 [data-theme=light] .guestbook-dialog input[type=text],[data-theme=light] .guestbook-dialog input[type=email],[data-theme=light] .guestbook-dialog textarea{color:#17213b;background:#f5f7ff}
 @media(max-width:700px){.hero:before{width:100vw;height:100vw;right:-45%;top:18%}}
 @media(prefers-reduced-motion:reduce){.button,.text-link,.arrow,.project-image,.compact-card,.stack-card,.lab-list a,.contact-right a{transition:none}}
+
+
+/* MKC HOLOGRAM — interactive French voice introduction */
+.mkc-holo{position:fixed;z-index:40;right:24px;bottom:22px;width:292px;font-family:"DM Sans",sans-serif}
+.holo-card{position:relative;padding:13px;border:1px solid rgba(124,174,255,.34);border-radius:22px;background:linear-gradient(150deg,rgba(13,24,53,.94),rgba(7,13,30,.96));box-shadow:0 22px 70px rgba(0,0,0,.42),0 0 42px rgba(91,129,255,.16);backdrop-filter:blur(22px);overflow:hidden;transition:opacity .25s,transform .25s}
+.holo-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(109,227,237,.08),transparent 35%,rgba(141,165,255,.08))}
+.holo-topline,.holo-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.holo-live,.holo-foot{font:700 8px "Space Grotesk",sans-serif;letter-spacing:.13em;color:#9cb2ff}
+.holo-live{display:flex;align-items:center;gap:7px}.holo-live i{width:6px;height:6px;border-radius:50%;background:#66e4c2;box-shadow:0 0 12px #66e4c2}
+.holo-minimize{width:24px;height:24px;border:1px solid rgba(155,180,255,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#dce7ff;font-size:17px;line-height:1;cursor:pointer}
+.holo-visual{position:relative;width:142px;height:142px;margin:12px auto 9px;display:grid;place-items:center}
+.holo-face{position:relative;z-index:2;width:104px;height:104px;object-fit:cover;border-radius:50%;border:1px solid rgba(127,220,255,.65);filter:saturate(.82) contrast(1.05);box-shadow:0 0 0 7px rgba(105,145,255,.08),0 0 35px rgba(74,196,255,.3);animation:holoFloat 4s ease-in-out infinite}
+.holo-visual:after{content:"";position:absolute;z-index:3;left:50%;top:62%;width:20px;height:3px;border-radius:50%;background:#b7f5ff;opacity:.35;transform:translateX(-50%);box-shadow:0 0 9px #7be9ff}
+.holo-visual.speaking:after{animation:holoMouth .19s ease-in-out infinite alternate}
+.holo-visual.speaking .holo-face{animation:holoTalk .32s ease-in-out infinite alternate}
+.holo-ring{position:absolute;border:1px solid rgba(111,211,255,.35);border-radius:50%;pointer-events:none}
+.holo-ring-a{inset:4px;transform:rotateX(68deg);animation:holoSpin 9s linear infinite}
+.holo-ring-b{inset:13px;transform:rotateY(70deg) rotateZ(35deg);border-color:rgba(173,151,255,.4);animation:holoSpin 13s linear infinite reverse}
+.holo-scan{position:absolute;z-index:4;inset:18px;border-radius:50%;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 5px,rgba(133,231,255,.12) 6px,transparent 7px);mix-blend-mode:screen;opacity:.6}
+.holo-signal{position:absolute;z-index:5;bottom:0;padding:4px 7px;border:1px solid rgba(110,225,245,.3);border-radius:20px;background:rgba(7,14,31,.8);font:700 7px "Space Grotesk";letter-spacing:.12em;color:#9deeff}
+.holo-copy{text-align:center;position:relative}.holo-kicker{display:block;color:#83e4ef;font:700 8px "Space Grotesk";letter-spacing:.16em}.holo-copy strong{display:block;margin:4px 0;color:#f1f5ff;font:600 17px "Space Grotesk";letter-spacing:-.04em}.holo-copy p{min-height:31px;margin:0 auto;color:#aab8d4;font-size:10px;line-height:1.5;max-width:235px}
+.holo-controls{position:relative;display:flex;gap:7px;margin-top:12px}.holo-speak,.holo-stop{height:36px;border:0;border-radius:10px;cursor:pointer;font:700 10px "Space Grotesk";transition:transform .2s,opacity .2s}
+.holo-speak{flex:1;background:linear-gradient(110deg,#91aaff,#78e2ec);color:#081326}.holo-speak:hover:not(:disabled),.holo-stop:hover:not(:disabled){transform:translateY(-2px)}
+.holo-speak:disabled{opacity:.7;cursor:wait}.holo-sound-icon{margin-right:5px}
+.holo-stop{width:38px;background:rgba(255,255,255,.07);border:1px solid rgba(151,174,255,.2);color:#dce7ff}.holo-stop:disabled{opacity:.35;cursor:not-allowed}
+.holo-foot{margin-top:10px;color:#778bac;font-size:7px}.holo-wave{height:13px;display:flex;align-items:center;gap:2px}.holo-wave i{width:2px;height:4px;border-radius:3px;background:#78e2ec}.mkc-holo.is-speaking .holo-wave i{animation:holoWave .55s ease-in-out infinite alternate}.mkc-holo.is-speaking .holo-wave i:nth-child(2n){animation-delay:.2s}.mkc-holo.is-speaking .holo-wave i:nth-child(3n){animation-delay:.35s}
+.holo-launch{display:none;margin-top:9px;margin-left:auto;padding:10px 13px;border:1px solid rgba(124,174,255,.35);border-radius:999px;background:rgba(10,18,40,.9);color:#dce8ff;box-shadow:0 10px 35px rgba(0,0,0,.25);font:600 10px "Space Grotesk";cursor:pointer;backdrop-filter:blur(15px)}
+.mkc-holo.is-minimized .holo-card{display:none}.mkc-holo.is-minimized .holo-launch{display:block}
+@keyframes holoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes holoSpin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes holoMouth{from{height:2px;width:12px;opacity:.4}to{height:7px;width:23px;opacity:1}}
+@keyframes holoTalk{from{transform:scale(1)}to{transform:scale(1.025)}}
+@keyframes holoWave{from{height:3px}to{height:13px}}
+[data-theme=light] .holo-card{background:linear-gradient(150deg,rgba(24,39,78,.96),rgba(10,19,43,.97))}
+@media(max-width:600px){.mkc-holo{right:12px;bottom:12px;width:min(270px,calc(100vw - 24px))}.holo-card{padding:11px;border-radius:18px}.holo-visual{width:120px;height:120px}.holo-face{width:90px;height:90px}.holo-copy strong{font-size:15px}.holo-copy p{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.holo-face,.holo-ring,.holo-visual.speaking:after,.holo-visual.speaking .holo-face,.mkc-holo.is-speaking .holo-wave i{animation:none!important}}
