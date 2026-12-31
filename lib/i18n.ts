@@ -82,18 +82,18 @@ export const DICT = {
     openSite: { fr: "Voir le site", en: "Visit site" },
     viewCode: { fr: "Voir le code", en: "View code" },
     close: { fr: "Fermer", en: "Close" },
-    stackLabel: { fr: "Compétences", en: "Compétences" },
+    stackLabel: { fr: "Technologies", en: "Skills" },
     overview: { fr: "Présentation", en: "Overview" },
   },
   contact: {
-    kicker: { fr: "contacto", en: "contact" },
+    kicker: { fr: "contact", en: "contact" },
     title: { fr: "Parlons de votre projet.", en: "Let's talk?" },
     body: {
       fr: "Vous avez un projet en tête ? Échangeons sur vos idées et vos besoins.",
       en: "If what you've seen interests you, the keyboard is ready for the first message.",
     },
     copyEmail: { fr: "Copier l’adresse", en: "Copy email" },
-    openMail: { fr: "Envoyer un email", en: "Open mailto" },
+    openMail: { fr: "Envoyer un email", en: "Send an email" },
     github: { fr: "GitHub", en: "GitHub" },
     linkedin: { fr: "LinkedIn", en: "LinkedIn" },
     emailToast: { fr: "Adresse copiée", en: "Email copied" },
@@ -101,6 +101,47 @@ export const DICT = {
       fr: "© 2026 Malang Kiya Cissé. Tous droits réservés.",
       en: "© 2026 Malang Kiya Cissé. All rights reserved.",
     },
+  },
+  form: {
+    name: { fr: "Votre nom", en: "Your name" },
+    namePlaceholder: { fr: "Nom et prénom", en: "First and last name" },
+    email: { fr: "Votre adresse email", en: "Your email address" },
+    emailPlaceholder: { fr: "vous@exemple.com", en: "you@example.com" },
+    message: { fr: "Votre message", en: "Your message" },
+    messagePlaceholder: { fr: "Parlez-moi de votre projet ou de votre opportunité…", en: "Tell me about your project or opportunity…" },
+    website: { fr: "Ne pas remplir", en: "Leave this field empty" },
+    submit: { fr: "Envoyer le message", en: "Send message" },
+    sending: { fr: "Envoi en cours", en: "Sending…" },
+    success: { fr: "Message envoyé. Merci pour votre contact.", en: "Message sent. Thank you for reaching out." },
+    invalid: { fr: "Vérifiez les champs : nom, email et message.", en: "Please check the name, email and message fields." },
+    failed: { fr: "L’envoi a échoué. Réessayez plus tard.", en: "Message could not be sent. Please try again later." },
+    unexpected: { fr: "Une erreur est survenue.", en: "Something went wrong." },
+  },
+  recruiter: {
+    title: { fr: "Mode recruteur", en: "Recruiter overview" },
+    description: { fr: "Une vue synthétique du profil, des projets et des compétences de Malang Kiya Cissé.", en: "A concise overview of Malang Kiya Cissé’s profile, projects and skills." },
+    breadcrumb: { fr: "ACCUEIL / MODE RECRUTEUR", en: "HOME / RECRUITER OVERVIEW" },
+    kicker: { fr: "PROFIL PROFESSIONNEL / 01", en: "PROFESSIONAL PROFILE / 01" },
+    intro: { fr: "Développeur web et mobile, orientation full stack. Je conçois des applications utiles en reliant interface, logique métier, API et données.", en: "Web and mobile developer focused on full-stack development. I build useful applications by connecting interfaces, business logic, APIs and data." },
+    contact: { fr: "Me contacter", en: "Get in touch" },
+    skills: { fr: "Technologies", en: "Technologies" },
+    projects: { fr: "Projets sélectionnés", en: "Selected projects" },
+    education: { fr: "Formation", en: "Education" },
+    sonatel: { fr: "Développement web et mobile", en: "Web and mobile development" },
+    university: { fr: "Ingénierie logicielle, 2e année", en: "Software engineering, 2nd year" },
+    back: { fr: "Retour au portfolio interactif", en: "Back to interactive portfolio" },
+    github: { fr: "Ouvrir GitHub", en: "Open GitHub" },
+  },
+  projectPage: {
+    notFound: { fr: "Projet introuvable", en: "Project not found" },
+    breadcrumb: { fr: "PROJETS", en: "PROJECTS" },
+    repository: { fr: "Voir le dépôt", en: "View repository" },
+    demo: { fr: "Voir la démo", en: "View demo" },
+    role: { fr: "Mon rôle", en: "My role" },
+    outcome: { fr: "Résultat & validation", en: "Outcome & validation" },
+    xray: { fr: "RAYON X FULL STACK", en: "FULL-STACK X-RAY" },
+    decompose: { fr: "Décomposer le projet.", en: "Breaking down the project." },
+    back: { fr: "Retour aux projets", en: "Back to projects" },
   },
   keyboard: {
     taglines: {
@@ -170,15 +211,25 @@ export const DICT = {
   },
 } as const satisfies Record<string, Node>;
 
-// Resolve a dotted path in the dictionary for a given language.
-export function translate(path: string, lang: Lang): string {
-  const parts = path.split(".");
-  let ref: Node = DICT as unknown as Node;
-  for (const p of parts) {
-    if (isLeaf(ref)) return path;
-    ref = (ref as { [key: string]: Node })[p];
-    if (ref === undefined) return path;
+// Derive valid dot-paths from the dictionary so misspelled keys fail type-checking.
+type Dictionary = typeof DICT;
+type LeafPath<T> = {
+  [K in keyof T & string]: T[K] extends { readonly fr: string; readonly en: string }
+    ? K
+    : T[K] extends object ? `${K}.${LeafPath<T[K]>}` : never
+}[keyof T & string];
+
+export type TranslationKey = LeafPath<Dictionary>;
+
+export function translate(path: TranslationKey, lang: Lang): string {
+  const value = path.split(".").reduce<unknown>((node, key) => {
+    if (node && typeof node === "object" && key in node) {
+      return (node as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, DICT);
+  if (value && typeof value === "object" && lang in value) {
+    return (value as Leaf)[lang];
   }
-  if (isLeaf(ref)) return ref[lang] ?? ref.fr ?? path;
-  return path;
+  throw new Error(`Missing translation: ${path}`);
 }
