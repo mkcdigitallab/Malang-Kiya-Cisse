@@ -28,7 +28,7 @@ const STORAGE_KEY = "portfolio-lang";
 
 // Inlined in <head> before hydration so the document lang attribute matches
 // the user's stored preference (avoids FOUC and wrong screen-reader lang).
-export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;}}catch(e){}})();`;
+export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;if(l!=="fr"){document.documentElement.dataset.languageReady="false";}}else{document.documentElement.dataset.languageReady="true";}}catch(e){}})();`;
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
@@ -43,6 +43,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     ) {
       setLangState(domLang);
     }
+    document.documentElement.dataset.languageReady = "true";
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -68,11 +69,13 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "fr" ? "fr_SN" : "en_US");
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     document.documentElement.lang = next;
+    document.documentElement.dataset.languageReady = "true";
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
