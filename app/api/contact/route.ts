@@ -20,7 +20,8 @@ export async function POST(request: Request) {
   try {
     payload = await request.json();
   } catch {
-    return NextResponse.json({ message: "Le contenu envoyé est invalide." }, { status: 400 });
+    const english = request.headers.get("accept-language")?.toLowerCase().startsWith("en");
+    return NextResponse.json({ message: english ? "The submitted content is invalid." : "Le contenu envoyé est invalide." }, { status: 400 });
   }
 
   const parsed = contactSchema.safeParse(payload);
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
 
   // Champ piège : les robots le remplissent souvent. On ne traite pas le message.
   if (parsed.data.website.length > 0) {
-    return NextResponse.json({ message: "Message reçu." }, { status: 200 });
+    return NextResponse.json({ message: localizedMessage("Message reçu.", "Message received.") }, { status: 200 });
   }
 
   const { lang } = parsed.data;
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !recipient || !sender) {
     return NextResponse.json(
-      { message: localizedMessage("L’envoi email n’est pas encore configuré. Contactez-moi directement par email.", "Email delivery is not configured yet. Please contact me directly by email.") },
+      { message: localizedMessage("L’envoi email n’est pas configuré. Contactez-moi directement à papac8443@gmail.com.", "Email delivery is not configured. Please contact me directly at papac8443@gmail.com.") },
       { status: 503 }
     );
   }
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
       to: [recipient],
       reply_to: email,
       subject: lang === "en" ? `Portfolio — new message from ${name}` : `Portfolio — nouveau message de ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${parsed.data.message}`
+      text: lang === "en" ? `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}` : `Nom : ${name}\nEmail : ${email}\n\nMessage :\n${message}`
     }),
     cache: "no-store"
   });
