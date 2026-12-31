@@ -1,8 +1,0 @@
-(()=>{"use strict";
-const menuButton=document.getElementById("menuToggle"),mobileMenu=document.getElementById("mobileMenu");
-if(menuButton&&mobileMenu){menuButton.addEventListener("click",()=>{const open=mobileMenu.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu")});mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mobileMenu.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}));}
-const items=document.querySelectorAll(".reveal");
-if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});items.forEach(item=>observer.observe(item));}else items.forEach(item=>item.classList.add("is-visible"));
-const stage=document.getElementById("holoStage"),heroArt=document.getElementById("heroArt");
-if(stage&&heroArt&&window.matchMedia("(pointer:fine)").matches&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){heroArt.addEventListener("pointermove",event=>{const rect=heroArt.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;stage.style.transform=`rotateY(${x*5}deg) rotateX(${-y*4}deg)`});heroArt.addEventListener("pointerleave",()=>{stage.style.transform=""});}
-})();
