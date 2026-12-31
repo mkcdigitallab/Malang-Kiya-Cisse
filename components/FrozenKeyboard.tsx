@@ -277,15 +277,15 @@ function makeIconTexture(svgPath: string, color: string, size = 256): THREE.Canv
 
 const SKILLS = SKILLS_GRID;
 
-const COLS = 5;
-const ROWS = 3;
+const COLS = 8;
+const ROWS = 4;
 const KEYCAP_SIZE = 0.4;
 const KEYCAP_HEIGHT = 0.28;
 const KEYCAP_TOP_SCALE = 0.78;
 const COL_SPACING = 0.42;
 const ROW_SPACING = 0.42;
-const BASE_WIDTH = 2.4;
-const BASE_DEPTH = 1.4;
+const BASE_WIDTH = 3.75;
+const BASE_DEPTH = 2.0;
 const BASE_HEIGHT = 0.26;
 const ICON_PLANE_SIZE = KEYCAP_SIZE * KEYCAP_TOP_SCALE * 0.78;
 const PRESS_DEPTH = 0.15;
@@ -522,6 +522,7 @@ function Keycap({
       e.stopPropagation();
       unlockKeyboardAudio();
       onHoverChange(true);
+      window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: icon.slug }));
     },
     [onHoverChange]
   );
@@ -577,6 +578,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
   const { t } = useLanguage();
   const [activeSection, activeSectionRef, highlightsRef] = useActiveSection();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   // Mutable holders for the smoothed target — kept off React state so
   // useFrame can read them every tick without triggering re-renders.
   const current = useRef<KeyboardState>({ ...SECTION_STATES.hero });
@@ -614,6 +616,14 @@ function Keyboard({ mobile }: { mobile: boolean }) {
 
   useEffect(() => {
     if (ref.current) ref.current.rotation.order = "YXZ";
+    const onSelect = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail) setSelectedSkill(detail);
+    };
+    const onEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedSkill(null); };
+    window.addEventListener("portfolio:skill-select", onSelect);
+    window.addEventListener("keydown", onEscape);
+    return () => { window.removeEventListener("portfolio:skill-select", onSelect); window.removeEventListener("keydown", onEscape); };
   }, []);
 
   useFrame((state, delta) => {
@@ -714,7 +724,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
           position={[x, keycapY, z]}
           isMobile={isMobile}
           icon={icon}
-          hovered={hoveredKey === id}
+          hovered={hoveredKey === id || selectedSkill === icon.slug}
           highlightsRef={highlightsRef}
           activeSectionRef={activeSectionRef}
           wavePhase={wavePhase}
