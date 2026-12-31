@@ -46,6 +46,30 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    const path = window.location.pathname;
+    const projectTitle = path.startsWith("/projets/") ? path.split("/").filter(Boolean).at(-1)?.replaceAll("-", " ") : null;
+    const title = path.startsWith("/recruteur")
+      ? `${translate("recruiter.title", lang)} | Malang Kiya Cissé`
+      : projectTitle
+        ? `${projectTitle.replace(/\\b\\w/g, (letter) => letter.toUpperCase())} | Malang Kiya Cissé`
+        : lang === "fr"
+          ? "Malang Kiya Cissé — Développeur web & mobile full stack"
+          : "Malang Kiya Cissé — Full-stack web & mobile developer";
+    const description = path.startsWith("/recruteur")
+      ? translate("recruiter.description", lang)
+      : lang === "fr"
+        ? "Portfolio interactif de Malang Kiya Cissé : projets, technologies et parcours en développement web et mobile."
+        : "Interactive portfolio of Malang Kiya Cissé: projects, technologies and web and mobile development journey.";
+    document.title = title;
+    document.documentElement.lang = lang;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
+  }, [lang]);
+
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     document.documentElement.lang = next;
