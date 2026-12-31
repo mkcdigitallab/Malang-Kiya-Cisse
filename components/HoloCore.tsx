@@ -6,7 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-function CoreMesh({ reducedMotion }: { reducedMotion: boolean }) {
+function CoreMesh({ reducedMotion, pointer }: { reducedMotion: boolean; pointer: THREE.Vector2 }) {
   const group = useRef<THREE.Group>(null);
   const material = useMemo(() => new THREE.ShaderMaterial({
     uniforms: { uTime: { value: 0 } },
@@ -46,14 +46,22 @@ function CoreMesh({ reducedMotion }: { reducedMotion: boolean }) {
 
   useFrame((state, delta) => {
     if (material.uniforms.uTime) material.uniforms.uTime.value = reducedMotion ? 0 : state.clock.elapsedTime;
-    if (group.current && !reducedMotion) {
-      group.current.rotation.y += delta * 0.12;
-      group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.32) * 0.12;
+    if (group.current) {
+      const idleY = reducedMotion ? 0 : state.clock.elapsedTime * 0.055;
+      const idleX = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.32) * 0.055;
+      const targetY = pointer.x * 0.28 + idleY;
+      const targetX = -pointer.y * 0.18 + idleX;
+      group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, targetY, 4, delta);
+      group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, targetX, 4, delta);
     }
   });
 
   return (
-    <group ref={group}>
+    <group
+      ref={group}
+      onPointerMove={(event) => pointer.set(event.pointer.x, event.pointer.y)}
+      onPointerLeave={() => pointer.set(0, 0)}
+    >
       <mesh>
         <icosahedronGeometry args={[1.08, 5]} />
         <primitive object={material} attach="material" />
@@ -76,6 +84,7 @@ function CoreMesh({ reducedMotion }: { reducedMotion: boolean }) {
 
 export default function HoloCore() {
   const reducedMotion = useReducedMotion() ?? false;
+  const pointer = useRef(new THREE.Vector2());
 
   return (
     <div className="holo-stage" aria-label="Noyau holographique interactif" role="img">
@@ -90,7 +99,7 @@ export default function HoloCore() {
       >
         <Suspense fallback={null}>
           <Float speed={reducedMotion ? 0 : 0.35} rotationIntensity={0.08} floatIntensity={0.08}>
-            <CoreMesh reducedMotion={reducedMotion} />
+            <CoreMesh reducedMotion={reducedMotion} pointer={pointer.current} />
           </Float>
         </Suspense>
       </Canvas>
