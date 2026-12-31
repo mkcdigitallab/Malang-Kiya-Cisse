@@ -9,7 +9,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 type SelectDetail = { slug: string };
 
 export default function SkillDetailsPanel() {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
   const skill = useMemo(() => ALL_SKILLS.find((item) => item.slug === selected) ?? null, [selected]);
   const title = skill && lang === "en" ? skill.title.replace("en apprentissage", "learning") : skill?.title;
@@ -63,7 +63,8 @@ export default function SkillDetailsPanel() {
           </button>
           <div className="skill-detail-icon" aria-hidden="true">{skill.path ? <svg viewBox="0 0 24 24" role="presentation"><path d={skill.path} fill={`#${skill.hex}`} /></svg> : <span>{skill.key}</span>}</div>
           <div className="skill-detail-copy">
-            <p className="skill-detail-category">{skill.category[lang]}{skill.learning ? (lang === "fr" ? " · En apprentissage" : " · Learning") : ""}</p>
+            <p className="skill-detail-category">{skill.category[lang]}</p>
+            <p className="skill-detail-status">{skill.learning ? t("recruiter.skillLearning") : skill.projects.length ? t("recruiter.skillProject") : t("recruiter.skillExplored")}</p>
             <div className="skill-detail-title"><h3 id="skill-detail-title">{title}</h3><kbd className="skill-shortcut">{skill.key}</kbd></div>
             <p>{skill.description[lang]}</p>
             {skill.projects.length > 0 && (
