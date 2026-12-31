@@ -33,6 +33,14 @@ export const DICT = {
     experience: { fr: "Parcours", en: "Background" },
     project: { fr: "Projet", en: "Project" },
     contact: { fr: "Contact", en: "Contact" },
+    projects: { fr: "Projets", en: "Projects" },
+    carousel: {
+    prev: { fr: "Diapositive précédente", en: "Previous slide" },
+    next: { fr: "Diapositive suivante", en: "Next slide" },
+    slide: { fr: "Diapositive", en: "Slide" },
+  },
+  recruiter: { fr: "Recruteur", en: "Recruiter" },
+    homeLabel: { fr: "Accueil — Malang Kiya Cissé", en: "Home — Malang Kiya Cissé" },
   },
   header: {
     availability: {
