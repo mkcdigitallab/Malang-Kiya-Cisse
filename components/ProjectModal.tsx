@@ -122,9 +122,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               </svg>
             </button>
 
-            <div className="project-modal__media">
-              <Carousel media={project.media} projectNum={project.num} />
-            </div>
+            {project.media?.length ? <div className="project-modal__media"><Carousel media={project.media} projectNum={project.num} /></div> : null}
 
             <div className="project-modal__body">
               <p className="font-mono text-xs text-ice-400 uppercase tracking-[0.25em] mb-2">
