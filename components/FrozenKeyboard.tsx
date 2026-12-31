@@ -5,7 +5,6 @@ import {
   Environment,
   Lightformer,
   Text,
-  Text3D,
 } from "@react-three/drei";
 import {
   Suspense,
@@ -16,7 +15,6 @@ import {
   useState,
 } from "react";
 import { useSeason } from "@/components/SeasonProvider";
-import { useLanguage } from "@/components/LanguageProvider";
 import * as THREE from "three";
 import { SKILLS_GRID, type SkillIcon } from "@/lib/skills";
 
@@ -553,7 +551,7 @@ function Keycap({
             emissiveIntensity={0.3}
           />
         </mesh>
-        <mesh
+        {icon.path ? <mesh
           position={[0, iconY, 0]}
           rotation={[-Math.PI / 2, 0, 0]}
           raycast={() => null}
@@ -565,7 +563,10 @@ function Keycap({
             depthWrite={false}
             toneMapped={false}
           />
-        </mesh>
+        </mesh> : null}
+        <Text position={[0, iconY + 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.055} color="#172033" anchorX="center" anchorY="middle" maxWidth={0.34} textAlign="center">
+          {icon.path && !["express", "php", "mysql", "sql", "rest-api", "jwt", "cicd", "tcmpp"].includes(icon.slug) ? "" : icon.title}
+        </Text>
       </group>
     </group>
   );
@@ -575,7 +576,6 @@ function Keyboard({ mobile }: { mobile: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const isMobile = mobile;
   const { palette } = useSeason();
-  const { t } = useLanguage();
   const [activeSection, activeSectionRef, highlightsRef] = useActiveSection();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
@@ -698,12 +698,6 @@ function Keyboard({ mobile }: { mobile: boolean }) {
     };
   }, [keycapGeom, baseGeom]);
 
-  const hoveredIcon = useMemo(() => {
-    if (!hoveredKey) return null;
-    const [r, c] = hoveredKey.split("-").map(Number);
-    return SKILLS[r]?.[c] ?? null;
-  }, [hoveredKey]);
-
   const keycapY = BASE_HEIGHT / 2 + KEYCAP_HEIGHT / 2 + 0.005;
   const keycaps = [];
   for (let row = 0; row < ROWS; row++) {
@@ -752,55 +746,6 @@ function Keyboard({ mobile }: { mobile: boolean }) {
         </mesh>
         {keycaps}
       </group>
-      {/* Callout lives OUTSIDE the animated keyboard group so the keyboard's
-          yaw/pitch/scale don't warp the text. Placed in world space, to the
-          left of the tilted keyboard, with its own matching isometric yaw +
-          a small roll so the baseline rises left-to-right like Naresh's. */}
-      {!mobile && activeSection === "stack" && hoveredIcon && (
-        <Suspense fallback={null}>
-          <group
-            //position={[-2.6, -0.5, 0.9]}
-            position={[-1.7,0,1.5]}
-            //rotation={[-0.8, Math.PI * -0.1  , Math.PI * 4.33]}
-            rotation={[-1,0.2,1.03]}
-          >
-            {/* No <Center>: Text3D renders with its first letter anchored
-                at the group's origin (X=0) and baseline at Y=0. So the first
-                letter stays fixed regardless of how long the title is. */}
-            <Text3D
-              key={hoveredIcon.slug}
-              font="/fonts/space_grotesk_bold.typeface.json"
-              size={0.25}
-              height={0.1}
-              curveSegments={12}
-              bevelEnabled={false}
-            >
-              {hoveredIcon.title}
-              {/* Naresh-style: pure white, no emissive. All the shading
-                  comes from the directional light hitting the faces — the
-                  top face catches it, side walls fall into shadow, giving
-                  real 3D depth instead of a flat uniform glow. */}
-              <meshStandardMaterial
-                color="#ffffff"
-                roughness={0.55}
-                metalness={0}
-              />
-            </Text3D>
-            <Text
-              position={[0, -0.05, 0]}
-              fontSize={0.12}
-              color="#a6c5e4"
-              anchorX="left"
-              anchorY="top"
-              maxWidth={2.2}
-              lineHeight={1.25}
-              overflowWrap="break-word"
-            >
-              {t(`keyboard.taglines.${hoveredIcon.slug}`)}
-            </Text>
-          </group>
-        </Suspense>
-      )}
     </>
   );
 }
