@@ -98,7 +98,7 @@ export const DICT = {
     title: { fr: "Parlons de votre projet.", en: "Let's talk?" },
     body: {
       fr: "Vous avez un projet en tête ? Échangeons sur vos idées et vos besoins.",
-      en: "If what you've seen interests you, the keyboard is ready for the first message.",
+      en: "Have a project in mind? Let’s discuss your ideas and needs.",
     },
     copyEmail: { fr: "Copier l’adresse", en: "Copy email" },
     openMail: { fr: "Envoyer un email", en: "Send an email" },
