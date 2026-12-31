@@ -1,166 +1,168 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Malang Kiya Cissé — Développeur web full-stack, MKC Digital Lab. Projets, architecture, Laravel, PHP, Laravel, React, Node.js, bases de données et Git.">
-<meta name="theme-color" content="#080d1c">
-<title>Malang Kiya Cissé — Développeur web</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="Malang Kiya Cissé — développeur web et mobile. Projets full-stack, ingénierie logicielle et MKC Digital Lab.">
+  <meta property="og:title" content="Malang Kiya Cissé — Développeur web & mobile">
+  <meta property="og:description" content="Je conçois et développe des produits numériques utiles, du besoin à la mise en production.">
+  <meta property="og:type" content="website">
+  <title>Malang Kiya Cissé — Développeur web & mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="cursor"></div><div class="cursor-dot"></div><div class="noise"></div>
-<header class="nav">
-<a class="logo" href="#home"><span>MK</span><b>Malang Kiya</b></a>
-<nav><a href="#work">Projets</a><a href="#stack">Compétences</a><a href="#lab">Parcours</a><a href="#about">Profil</a><a href="cv.html">CV</a><a href="#contact">Contact</a></nav>
-<div class="nav-actions"><a class="availability" href="#contact"><i></i> Ouvert aux opportunités</a><button id="theme" type="button" aria-label="Passer au thème clair" title="Passer au thème clair"><i data-lucide="moon" class="theme-icon" aria-hidden="true"></i></button><button class="menu" id="menu" aria-label="Ouvrir le menu"><i data-lucide="menu"></i></button></div>
-</header>
-<div class="mobile-nav" id="mobileNav"><a href="#work">Projets</a><a href="#stack">Compétences</a><a href="#lab">Parcours</a><a href="#about">Profil</a><a href="#contact">Contact</a></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-<main id="home">
-<section class="hero">
-<div class="hero-grid">
-<div class="hero-copy">
-<p class="eyebrow">DAKAR, SÉNÉGAL <span>—</span> MKC DIGITAL LAB</p>
-<h1>Je construis.<br><em>Je comprends.</em><br>Je fais évoluer.</h1>
-<p class="intro">Développeur web full-stack junior, je transforme des besoins concrets en applications structurées, utiles et évolutives. Du frontend aux API, des données au déploiement.</p>
-<div class="hero-cta"><a class="button button-main" href="#work">Voir mes projets <i data-lucide="arrow-down-right"></i></a><a class="text-link" href="cv.html" target="_blank" rel="noreferrer">Voir mon CV <i data-lucide="arrow-up-right"></i></a></div>
-</div>
-<div class="hero-stage">
-<div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
-<div class="identity-card">
-<div class="identity-top"><span>01 — 04</span><span>MODE CONSTRUCTION</span></div>
-<div class="avatar"><img src="assets/malang-avatar.svg" alt="Malang Kiya Cissé"></div>
-<div class="identity-name"><b>Malang<br>Kiya Cissé</b><span>MKC<br>LAB</span></div>
-<div class="identity-bottom"><span>PHP / Laravel</span><span>Web / Produit</span></div>
-</div>
-<div class="floating-code"><span>git status</span><b>● clean</b><small>idées → structure → produit</small></div>
-</div>
-</div>
-<div class="hero-strip"><span class="tech-logo"><i class="devicon-php-plain"></i> PHP</span><i>×</i><span>LARAVEL</span><i>×</i><span>POSTGRESQL</span><i>×</i><span>DOCKER</span><i>×</i><span>GIT</span><i>×</i><span>CI/CD</span><i>×</i><span>LINUX</span></div>
-</section>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MKC — Accueil"><span class="brand-mark">MK<span>.</span></span><span class="brand-name">MALANG KIYA<br><small>DIGITAL CRAFT</small></span></a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#work">Projets <span>01</span></a>
+      <a href="#approach">Approche <span>02</span></a>
+      <a href="#stack">Stack <span>03</span></a>
+      <a href="#about">Profil <span>04</span></a>
+    </nav>
+    <div class="header-actions">
+      <span class="availability"><i></i> Ouvert aux opportunités</span>
+      <a class="header-contact" href="#contact">Parlons du projet <b>↗</b></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
 
-<section id="work" class="work section">
-<div class="section-intro"><div><span class="index">01</span><span class="eyebrow">PROJETS CHOISIS</span></div><div><h2>Du réel.<br><em>Du concret.</em></h2><p>Quelques projets qui montrent ma façon de réfléchir, de structurer et de faire avancer un produit.</p></div></div>
-<div class="featured">
-<article class="work-card primary-card">
-<a class="project-image flexedu-image" href="https://github.com/mkcdigitallab/FlexEdu" target="_blank" rel="noreferrer">
-<span class="project-number">01</span><span class="project-type">PLATEFORME E-LEARNING / FULL-STACK</span>
-<div class="screen">
-<div class="screen-head"><b>FLEXEDU · APPRENDRE ENSEMBLE</b><span class="status-dot">EN LIGNE</span></div>
-<div class="screen-main"><span class="screen-kicker">CLASSE VIRTUELLE</span><strong>Apprendre<br>sans distance.</strong><div class="screen-calendar"><span>LIVE</span><b>COURS</b><small>Prof · Apprenants</small></div></div>
-<div class="screen-footer"><span>COURS · LEÇONS · LIVE</span><span>FLEXEDU</span></div>
-</div>
-</a>
-<div class="project-copy"><div><h3>FlexEdu</h3><p>Plateforme d’apprentissage full-stack : espaces apprenant et enseignant, cours, leçons, progression et classes virtuelles avec LiveKit.</p></div><a href="https://github.com/mkcdigitallab/FlexEdu" target="_blank" rel="noreferrer" class="arrow"><i data-lucide="arrow-up-right"></i></a></div>
-<div class="tech"><span class="tech-logo"><i class="devicon-react-original"></i> React / TypeScript</span><span class="tech-logo"><i class="devicon-nodejs-plain"></i> Node.js / Express</span><span class="tech-logo"><i class="devicon-postgresql-plain"></i> Sequelize / SQL</span><span>LiveKit</span><span>REST API</span></div>
-</article>
-<article class="work-card secondary-card">
-<a class="project-image fonde-image" href="https://fonde44.onrender.com" target="_blank" rel="noreferrer"><span class="project-number">02</span><span class="project-type">PRODUIT / PWA</span><div class="fonde-badge"><b>200</b><small>FCFA / POT</small></div><strong>FONDÉ<br><em>44</em></strong><small>Mil · maison · Dakar<br>Commande & livraison</small><b class="product-orbit"><i data-lucide="arrow-up-right"></i></b></a>
-<div class="project-copy"><div><h3>Fondé 44</h3><p>Un projet ancré dans le réel : commande, disponibilité, livraison, voix et gestion pour permettre à Mère Fondé de produire et gérer depuis chez elle.</p></div><a href="https://fonde44.onrender.com" target="_blank" rel="noreferrer" class="arrow">↗</a></div>
-<div class="tech"><span>Produit</span><span>Mobile-first</span><span>UX</span></div>
-</article>
-</div>
-<div class="work-row">
-<article class="compact-card"><div class="mini-visual carnet"><span>03 · PROGRESSION</span><b>ÉVOLIA<br><em>STUDY</em></b><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="mini-symbol"><i data-lucide="coins"></i></span></div><div><small>ÉDUCATION / SUIVI</small><h3>Évolia</h3><p>Suivi des objectifs quotidiens, bilans de travail et accompagnement de la progression scolaire.</p><a href="https://github.com/mkcdigitallab/ma-reussite" target="_blank" rel="noreferrer">Voir le dépôt <i data-lucide="arrow-up-right"></i></a></div></article>
-<article class="compact-card"><div class="mini-visual signal"><span>04 · TERRAIN</span><b>VILLE<br><em>EN SIGNAL</em></b><div class="map-route"><i></i><i></i><i></i></div><span class="mini-symbol"><i data-lucide="map-pin"></i></span></div><div><small>APPLICATION / SERVICE</small><h3>Signalement Urbain</h3><p>Une expérience centrée sur un besoin concret : signaler, suivre et comprendre l'évolution d'un problème.</p><a href="https://signalement-urbain.onrender.com/" target="_blank" rel="noreferrer">Voir le projet <i data-lucide="arrow-up-right"></i></a></div></article>
-<article class="compact-card"><div class="mini-visual architecture"><span>05 · COMMERCE</span><b>SYA<br><em>BUSINESS</em></b><div class="order-ticket"><span>COMMANDE #24</span><b>PRÉPARATION</b></div><span class="mini-symbol"><i data-lucide="braces"></i></span></div><div><small>COMMERCE / WEB</small><h3>Sya Business</h3><p>Mini-site de vente de T-shirts personnalisés avec parcours de commande et prise de contact après paiement.</p><a href="https://github.com/mkcdigitallab/sya-business" target="_blank" rel="noreferrer">Voir le dépôt <i data-lucide="arrow-up-right"></i></a></div></article>
-</div>
-</section>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile">
+    <a href="#work">Projets <span>01</span></a><a href="#approach">Approche <span>02</span></a><a href="#stack">Stack <span>03</span></a><a href="#about">Profil <span>04</span></a><a href="#contact">Contact <span>05</span></a>
+  </nav>
 
-<section id="stack" class="stack section">
-<div class="section-intro"><div><span class="index">02</span><span class="eyebrow">STACK & OUTILS</span></div><div><h2>Un écosystème<br><em>full-stack.</em></h2><p>Les technologies que je pratique sur mes projets et celles rencontrées dans mon parcours. Je privilégie la compréhension, la qualité et le bon outil pour le besoin.</p></div></div>
-<div class="stack-featured">
-  <div class="stack-featured-label"><span class="stack-pulse"></span> PRATIQUE SUR MES PROJETS</div>
-  <div class="stack-featured-tags"><span><i class="devicon-php-plain"></i> PHP</span><span><i class="devicon-laravel-original"></i> Laravel</span><span><i class="devicon-react-original"></i> React</span><span><i class="devicon-typescript-plain"></i> TypeScript</span><span><i class="devicon-nodejs-plain"></i> Node.js / Express</span><span><i class="devicon-postgresql-plain"></i> PostgreSQL</span><span><i class="devicon-docker-plain"></i> Docker</span><span><i class="devicon-gitlab-plain"></i> GitLab CI/CD</span><span><i class="devicon-git-plain"></i> Git</span><span><i class="devicon-linux-plain"></i> Linux</span></div>
-</div>
-<div class="stack-grid">
-  <article class="stack-card"><div class="stack-card-head"><span>01</span><i data-lucide="monitor"></i></div><h3>Frontend</h3><p>Interfaces web, styles et interactions.</p><div class="stack-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>Vue.js</span><span>React</span><span>Vite</span><span>React Query</span></div></article>
-  <article class="stack-card"><div class="stack-card-head"><span>02</span><i data-lucide="server"></i></div><h3>Backend</h3><p>Logique métier, API et architecture.</p><div class="stack-tags"><span>PHP</span><span>Laravel</span><span>Node.js</span><span>Express.js</span><span>Sequelize</span><span>LiveKit</span><span>REST API</span><span>JWT</span></div></article>
-  <article class="stack-card"><div class="stack-card-head"><span>03</span><i data-lucide="database"></i></div><h3>Données</h3><p>Stockage, requêtes et accès aux données.</p><div class="stack-tags"><span>PostgreSQL</span><span>MySQL</span><span>MariaDB</span><span>SQLite</span></div></article>
-  <article class="stack-card"><div class="stack-card-head"><span>04</span><i data-lucide="check-circle-2"></i></div><h3>Qualité & tests</h3><p>Vérifier les comportements et fiabiliser les fonctionnalités.</p><div class="stack-tags"><span>Vitest</span><span>Validation</span><span>Tests API</span><span>Swagger / OpenAPI</span></div></article>
-  <article class="stack-card"><div class="stack-card-head"><span>05</span><i data-lucide="workflow"></i></div><h3>DevOps & environnements</h3><p>Versioning, conteneurs, intégration et serveurs.</p><div class="stack-tags"><span>Docker</span><span>Linux</span><span>Bash</span><span>Nginx</span><span>GitLab CI/CD</span><span>GitHub Actions</span></div></article>
-  <article class="stack-card"><div class="stack-card-head"><span>06</span><i data-lucide="blocks"></i></div><h3>Conception & outils</h3><p>Structuration du code, documentation et travail d’équipe.</p><div class="stack-tags"><span>POO</span><span>MVC</span><span>SQL</span><span>Git</span><span>GitHub</span><span>GitLab</span><span>NPM</span><span>Vitest</span></div></article>
-</div>
-<p class="stack-note"><span>À retenir</span> Les badges du haut correspondent aux outils mobilisés sur mes projets mis en avant. Les autres représentent les technologies abordées ou explorées dans mon parcours ; je continue à approfondir leur usage par la pratique.</p>
-</section>
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DAKAR, SÉNÉGAL <span class="eyebrow-sep">/</span> MKC DIGITAL LAB</div>
+        <p class="hero-overline">DÉVELOPPEMENT WEB & MOBILE · GÉNIE LOGICIEL</p>
+        <h1>Des idées<br>au <em>produit.</em></h1>
+        <p class="hero-lead">Je conçois et développe des applications numériques utiles. J’aime comprendre le besoin, structurer la solution et construire un produit qui tient debout — du frontend aux API, jusqu’au déploiement.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explorer mes projets <span>↘</span></a>
+          <a class="button button-quiet" href="cv.html" target="_blank" rel="noreferrer">Consulter mon CV <span>↗</span></a>
+        </div>
+        <div class="hero-meta"><span><b>01</b> Produit & ingénierie</span><span><b>02</b> Apprendre en construisant</span></div>
+      </div>
 
-<section id="lab" class="lab section">
-<div class="section-intro"><div><span class="index">02</span><span class="eyebrow">LE PARCOURS</span></div><div><h2>Je ne collectionne pas<br>les outils. <em>Je les maîtrise.</em></h2><p>Mon GitHub montre la progression : POO, MVC, Docker, données, applications métier et projets fil rouge.</p></div></div>
-<div class="lab-grid">
-<div class="lab-statement"><span>MA RÈGLE</span><strong>Comprendre<br>avant de copier.</strong><p>Le code peut être produit vite. La vraie valeur est de savoir cadrer le problème, choisir une structure, vérifier le résultat et faire évoluer le système.</p></div>
-<div class="lab-list"><a href="https://github.com/mkcdigitallab/formation-fullstack-php" target="_blank"><span>Formation Full-stack PHP</span><small>PARCOURS</small><b><i data-lucide="arrow-up-right"></i></b></a><a href="https://github.com/mkcdigitallab/Formation-DOcker" target="_blank"><span>Formation Docker</span><small>DEVOPS</small><b><i data-lucide="send"></i></b></a><a href="https://github.com/mkcdigitallab/gestionNotePOO" target="_blank"><span>Gestion Notes POO</span><small>PHP / POO</small><b>↗</b></a><a href="https://github.com/mkcdigitallab/vtc-mvc-php" target="_blank"><span>VTC MVC PHP</span><small>ARCHITECTURE</small><b>↗</b></a><a href="https://github.com/mkcdigitallab/BibliothequeUniversitaire" target="_blank"><span>Bibliothèque Universitaire</span><small>PHP</small><b>↗</b></a></div>
-</div>
-</section>
+      <div class="hero-art reveal" id="heroArt">
+        <div class="art-label art-label-top"><span>IDENTITÉ NUMÉRIQUE</span><b>MKC / 2026</b></div>
+        <div class="holo-stage" id="holoStage">
+          <div class="stage-grid"></div>
+          <div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div><div class="stage-orbit orbit-c"></div>
+          <div class="stage-axis axis-x"></div><div class="stage-axis axis-y"></div>
+          <div class="portrait-frame">
+            <div class="portrait-glow"></div>
+            <img src="assets/malang-avatar.svg" alt="Avatar illustré de Malang Kiya Cissé" class="portrait">
+            <div class="portrait-scan"></div><div class="portrait-corners"></div>
+            <span class="portrait-tag">MK / HUMAN INTERFACE</span>
+          </div>
+          <div class="orbit-node node-one"><i></i><span>BUILD</span></div>
+          <div class="orbit-node node-two"><i></i><span>THINK</span></div>
+          <div class="orbit-node node-three"><i></i><span>SHIP</span></div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+        </div>
+        <div class="art-label art-label-bottom"><span>CONSTRUIRE AVEC INTENTION</span><b>14° 43' N — 17° 28' W</b></div>
+        <div class="floating-note"><span class="note-dot"></span><div><small>MODE DE TRAVAIL</small><b>Comprendre → Structurer → Construire</b></div></div>
+      </div>
+    </section>
 
-<section id="about" class="about section">
-<div class="about-head"><span class="index">03</span><span class="eyebrow">MON PROFIL</span><div class="about-line"></div></div>
-<div class="about-content"><h2>Pas seulement<br><em>écrire du code.</em></h2><div class="about-columns"><div><p class="big-copy">Je développe des applications web et travaille sur des projets concrets, avec une attention particulière à l’architecture, Git, la qualité, les tests et le déploiement.</p><a class="button outline" href="cv.html" target="_blank" rel="noreferrer">Voir mon CV ↗</a></div><div class="principles"><div><b>01</b><span>Analyser</span><small>Comprendre le besoin avant la solution.</small></div><div><b>02</b><span>Structurer</span><small>Définir les responsabilités et le workflow.</small></div><div><b>03</b><span>Construire</span><small>Développer, tester et intégrer proprement.</small></div><div><b>04</b><span>Faire évoluer</span><small>Améliorer sans perdre ce qui fonctionne.</small></div></div></div></div>
-</section>
+    <div class="ticker" aria-label="Domaines de travail"><div class="ticker-track"><span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>SOFTWARE ENGINEERING</span><i>✳</i><span>PRODUCT THINKING</span><i>✳</i><span>WEB & MOBILE</span><i>✳</i><span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>SOFTWARE ENGINEERING</span><i>✳</i><span>PRODUCT THINKING</span><i>✳</i><span>WEB & MOBILE</span><i>✳</i></div></div>
 
-<section class="signal-section"><div class="signal-inner"><span>04</span><div><p>LA SUITE</p><h2>Une équipe. Un problème.<br><em>Un produit à faire grandir.</em></h2></div><div class="signal-mark">MKC<br><b>↗</b></div></div></section>
+    <section class="work section-wrap" id="work">
+      <div class="section-heading reveal"><div class="section-kicker"><span>01 / SÉLECTION</span><span class="heading-rule"></span></div><div class="heading-main"><h2>Du code qui<br><em>sert à quelque chose.</em></h2><p>Des produits et expérimentations construits autour de besoins réels. Chaque projet est une occasion de mieux comprendre le produit, la technique et les personnes qui l’utilisent.</p></div></div>
 
-<section id="guestbook" class="guestbook section">
-<div class="guestbook-shell">
-<div class="guestbook-intro">
-<div><span class="index">04</span><span class="eyebrow">UN MOT, UNE IDÉE, UN COUP DE POUCE</span></div>
-<h2>Vous êtes passé par ici.<br><em>Laissez une trace.</em></h2>
-<p>Un retour, une idée, un encouragement ou simplement un bonjour. Chaque message m'aide à continuer à construire et à progresser.</p>
-</div>
-<div class="guestbook-card">
-<div class="guestbook-orbit"><span>01</span><b>MKC</b><small>VISITEUR → CRÉATEUR</small></div>
-<div class="guestbook-actions">
-<button type="button" class="support-choice" data-support="Encouragement"><span class="support-icon"><i data-lucide="heart"></i></span><b>Encourager</b><small>Un petit coup de force</small></button>
-<button type="button" class="support-choice" data-support="Idée"><span class="support-icon"><i data-lucide="lightbulb"></i></span><b>Partager une idée</b><small>Une piste pour la suite</small></button>
-<button type="button" class="support-choice" data-support="Bonjour"><span class="support-icon"><i data-lucide="hand"></i></span><b>Dire bonjour</b><small>Juste passer faire signe</small></button>
-<button type="button" class="support-choice" data-support="Feedback"><span class="support-icon"><i data-lucide="sparkles"></i></span><b>Donner un feedback</b><small>Ce que je peux améliorer</small></button>
-</div>
-<div class="guestbook-note"><span>Pas besoin de compte.</span><b>Votre message arrive directement dans ma boîte mail.</b><span>— Malang</span></div>
-</div>
-</div>
-</section>
+      <div class="project-feature project-flexedu reveal">
+        <a class="project-visual flexedu-visual" href="https://github.com/mkcdigitallab/FlexEdu" target="_blank" rel="noreferrer" aria-label="Voir le dépôt FlexEdu">
+          <div class="visual-top"><span>CASE 001 / LEARNING PLATFORM</span><span>OPEN SOURCE ↗</span></div>
+          <div class="flexedu-window">
+            <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>FLEXEDU / LEARNING SPACE</span><span>01—04</span></div>
+            <div class="window-body"><div class="window-sidebar"><b>F.</b><i></i><i></i><i></i><i></i></div><div class="window-content"><small>ESPACE APPRENANT</small><h3>Apprendre<br>sans distance.</h3><div class="course-row"><span>01</span><b>Développement web</b><i>↗</i></div><div class="course-row"><span>02</span><b>Classe virtuelle</b><i>↗</i></div><div class="course-row"><span>03</span><b>Suivi de progression</b><i>↗</i></div></div></div>
+          </div>
+          <div class="visual-bottom"><span>REACT / TYPESCRIPT / NODE.JS</span><span>01 — 05</span></div>
+        </a>
+        <div class="project-description"><div class="project-index">01 <span>PLATEFORME ÉDUCATIVE</span></div><h3>FlexEdu</h3><p>Une plateforme d’apprentissage pensée autour des rôles enseignant et apprenant : cours, leçons, progression et classes virtuelles. Un projet full-stack qui mobilise API, données, authentification et expérience temps réel.</p><div class="tag-list"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>SQL</span><span>LiveKit</span></div><a class="project-link" href="https://github.com/mkcdigitallab/FlexEdu" target="_blank" rel="noreferrer">Explorer le code <b>↗</b></a></div>
+      </div>
 
-<section id="contact" class="contact section"><button type="button" class="guestbook-trigger" id="guestbookTrigger" aria-label="Laisser un message">Laisser un message <i data-lucide="arrow-up-right"></i></button><div class="contact-left"><span class="eyebrow">PRENONS CONTACT</span><h2>Un problème à résoudre ?<br><em>Construisons la suite.</em></h2><p>Stage, alternance, collaboration ou projet réel : je cherche un environnement où apprendre vite, prendre des responsabilités et construire du solide.</p><a class="mail" href="mailto:papac8443@gmail.com">papac8443@gmail.com <span>↗</span></a></div><div class="contact-right"><a href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer"><small>GITHUB</small><b>@mkcdigitallab</b><span>↗</span></a><a href="https://gitlab.com/mkcdigitallab" target="_blank" rel="noreferrer"><small>GITLAB</small><b>@mkcdigitallab</b><span>↗</span></a><a href="cv.html" target="_blank" rel="noreferrer"><small>CV</small><b>Malang Kiya Cissé</b><span>↗</span></a></div></section>
-<div class="guestbook-modal" id="guestbookModal" aria-hidden="true">
-<div class="guestbook-backdrop" data-close-guestbook></div>
-<div class="guestbook-dialog" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle">
-<button class="guestbook-close" type="button" data-close-guestbook aria-label="Fermer"><i data-lucide="x"></i></button>
-<div class="guestbook-dialog-head"><span class="eyebrow">UN PETIT MOT</span><span id="guestbookType">ENCOURAGEMENT</span></div>
-<h2 id="guestbookTitle">Qu'est-ce que vous voulez me laisser ?</h2>
-<form id="guestbookForm">
-<input type="hidden" name="_subject" value="Nouveau message depuis le portfolio — MKC">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="true">
-<input type="hidden" name="_url" value="https://malang-kiya-cisse-portfolio.onrender.com">
-<input type="hidden" name="type" id="guestbookSupportType" value="Encouragement">
-<label>Votre prénom <span>facultatif</span><input type="text" name="name" maxlength="60" placeholder="Ex. Awa"></label>
-<label>Votre email <span>facultatif</span><input type="email" name="email" placeholder="Pour vous répondre si vous le souhaitez"></label>
-<label>Votre message<textarea name="message" required minlength="3" maxlength="1000" rows="5" placeholder="Un mot, une idée, un retour…"></textarea></label>
-<label class="guestbook-consent"><input type="checkbox" name="consent" value="yes" required><span>J'accepte que ce message soit envoyé à Malang pour lui permettre de me répondre.</span></label>
-<button class="button button-main guestbook-submit" type="submit"><span>Envoyer le message</span><b>↗</b></button>
-<p class="guestbook-status" id="guestbookStatus" role="status" aria-live="polite"></p>
-</form>
-</div>
-</div></main>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <a class="project-thumb fonde-thumb" href="https://fonde44.onrender.com" target="_blank" rel="noreferrer" aria-label="Visiter Fondé 44"><div class="thumb-code">CASE 002 / LOCAL COMMERCE</div><div class="fonde-art"><span>FONDÉ</span><b>44</b><small>DU MIL, DU GOÛT,<br>DU LIEN.</small></div><span class="thumb-arrow">↗</span></a>
+          <div class="card-meta"><span>PRODUIT NUMÉRIQUE</span><span>02</span></div><h3>Fondé 44</h3><p>Un outil mobile-first pour présenter les produits, recevoir les commandes et faciliter la gestion d’une activité familiale.</p><div class="tag-list"><span>Web</span><span>Mobile-first</span><span>Commerce</span></div><a class="project-link" href="https://fonde44.onrender.com" target="_blank" rel="noreferrer">Voir le produit <b>↗</b></a>
+        </article>
+        <article class="project-card reveal">
+          <a class="project-thumb evolia-thumb" href="https://github.com/mkcdigitallab/ma-reussite" target="_blank" rel="noreferrer" aria-label="Voir le dépôt Évolia"><div class="thumb-code">CASE 003 / LEARNING HABITS</div><div class="evolia-art"><span>ÉVOLIA</span><b>Le progrès<br>se construit.</b><div class="progress-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="thumb-arrow">↗</span></a>
+          <div class="card-meta"><span>ÉDUCATION / SUIVI</span><span>03</span></div><h3>Évolia</h3><p>Une expérience de suivi des objectifs, des habitudes de travail et de la progression scolaire.</p><div class="tag-list"><span>Application</span><span>Éducation</span><span>Suivi</span></div><a class="project-link" href="https://github.com/mkcdigitallab/ma-reussite" target="_blank" rel="noreferrer">Explorer le dépôt <b>↗</b></a>
+        </article>
+        <article class="project-card reveal">
+          <a class="project-thumb signal-thumb" href="https://signalement-urbain.onrender.com/" target="_blank" rel="noreferrer" aria-label="Visiter Signalement Urbain"><div class="thumb-code">CASE 004 / CIVIC TECH</div><div class="signal-art"><span>VILLE / SIGNAL</span><div class="map-lines"></div><b>Observer.<br>Signaler.<br>Suivre.</b><i class="map-pin">+</i></div><span class="thumb-arrow">↗</span></a>
+          <div class="card-meta"><span>SERVICE NUMÉRIQUE</span><span>04</span></div><h3>Signalement Urbain</h3><p>Un service conçu pour signaler un problème urbain et suivre son évolution.</p><div class="tag-list"><span>Web app</span><span>Service</span><span>UX</span></div><a class="project-link" href="https://signalement-urbain.onrender.com/" target="_blank" rel="noreferrer">Voir le projet <b>↗</b></a>
+        </article>
+        <article class="project-card reveal">
+          <a class="project-thumb siya-thumb" href="https://github.com/mkcdigitallab/sya-business" target="_blank" rel="noreferrer" aria-label="Voir le dépôt Sya Business"><div class="thumb-code">CASE 005 / DIGITAL COMMERCE</div><div class="siya-art"><span>SYA / BUSINESS</span><b>Wear your<br>identity.</b><div class="shirt-shape"></div></div><span class="thumb-arrow">↗</span></a>
+          <div class="card-meta"><span>COMMERCE / WEB</span><span>05</span></div><h3>Sya Business</h3><p>Une mini-boutique de T-shirts personnalisés avec parcours de commande et prise de contact.</p><div class="tag-list"><span>Frontend</span><span>Commerce</span><span>Workflow</span></div><a class="project-link" href="https://github.com/mkcdigitallab/sya-business" target="_blank" rel="noreferrer">Explorer le dépôt <b>↗</b></a>
+        </article>
+      </div>
+    </section>
 
-<aside class="mkc-holo" id="mkcHolo" aria-label="Hologramme de présentation de Malang">
-  <div class="holo-card">
-    <div class="holo-topline"><span class="holo-live"><i></i> PRÉSENCE NUMÉRIQUE</span><button class="holo-minimize" id="holoMinimize" type="button" aria-label="Réduire l'hologramme">−</button></div>
-    <div class="holo-visual" id="holoVisual"><div class="holo-ring holo-ring-a"></div><div class="holo-ring holo-ring-b"></div><div class="holo-scan"></div><img src="assets/malang-avatar.webp" alt="Portrait numérique de Malang Kiya Cissé" class="holo-face"><span class="holo-signal">MKC · AI PROFILE</span></div>
-    <div class="holo-copy"><span class="holo-kicker">VOTRE INTERLOCUTEUR</span><strong>Malang Kiya Cissé</strong><p id="holoStatus" aria-live="polite">Bonjour ! Posez-moi une question sur mon parcours, mes projets ou mes compétences.</p></div>
-    <div class="holo-quick" aria-label="Questions suggérées"><button type="button" data-holo-question="Présente-toi">Me présenter</button><button type="button" data-holo-question="Quels sont tes projets ?">Mes projets</button><button type="button" data-holo-question="Quelles sont tes compétences ?">Compétences</button></div>
-    <div class="holo-chat" id="holoChat" role="log" aria-live="polite" aria-label="Conversation avec l'hologramme"><div class="holo-message holo-bot">Bonjour ! Je suis l'assistant de présentation de Malang. Que souhaitez-vous savoir ?</div></div>
-    <form class="holo-ask" id="holoAsk"><label class="sr-only" for="holoQuestion">Votre question</label><input id="holoQuestion" name="question" type="text" maxlength="300" placeholder="Posez votre question…" autocomplete="off" required><button type="button" id="holoMic" class="holo-mic" aria-label="Dicter une question" title="Dicter une question">🎙</button><button type="submit" class="holo-send" aria-label="Envoyer la question">↗</button></form>
-    <div class="holo-controls"><button type="button" id="holoSpeak" class="holo-speak"><span class="holo-sound-icon">▶</span> Écouter ma présentation</button><button type="button" id="holoStop" class="holo-stop" disabled aria-label="Arrêter la voix">■</button></div>
-    <div class="holo-foot"><span>ASSISTANT INTERACTIF · FRANÇAIS</span><span class="holo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-  </div>
-  <button type="button" class="holo-launch" id="holoLaunch" aria-label="Ouvrir mon hologramme"><span>✦</span> Parler avec mon hologramme</button>
-</aside>
-<footer><div><b>MKC</b> DIGITAL LAB</div><span>© 2026 · Dakar, Sénégal</span><a href="#home"><i data-lucide="arrow-up"></i> Retour</a></footer>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script src="script.js"></script>
-<script src="hologram.js"></script>
-<script>document.addEventListener("DOMContentLoaded",()=>window.lucide?.createIcons());</script>
-</body></html>
+    <section class="approach section-wrap" id="approach">
+      <div class="section-heading reveal"><div class="section-kicker"><span>02 / MÉTHODE</span><span class="heading-rule"></span></div><div class="heading-main"><h2>La technique<br><em>avec du sens.</em></h2><p>Je ne cherche pas à empiler les frameworks. Je cherche à comprendre ce que le produit doit résoudre et à construire une solution cohérente.</p></div></div>
+      <div class="approach-grid">
+        <article class="approach-item reveal"><span class="approach-number">01</span><div class="approach-symbol">⌕</div><h3>Comprendre</h3><p>Clarifier le besoin, les utilisateurs, les contraintes et ce qui définit une solution réussie.</p><small>DISCOVERY / ANALYSIS</small></article>
+        <article class="approach-item reveal"><span class="approach-number">02</span><div class="approach-symbol">⌘</div><h3>Structurer</h3><p>Définir les responsabilités, les données, les API et les parcours avant de complexifier.</p><small>ARCHITECTURE / DESIGN</small></article>
+        <article class="approach-item reveal"><span class="approach-number">03</span><div class="approach-symbol">⟡</div><h3>Construire</h3><p>Développer une interface claire, une logique fiable et des fonctionnalités réellement utiles.</p><small>BUILD / INTEGRATION</small></article>
+        <article class="approach-item reveal"><span class="approach-number">04</span><div class="approach-symbol">↗</div><h3>Faire évoluer</h3><p>Tester, corriger, documenter et améliorer sans perdre la cohérence du produit.</p><small>QUALITY / ITERATION</small></article>
+      </div>
+    </section>
+
+    <section class="stack section-wrap" id="stack">
+      <div class="section-heading reveal"><div class="section-kicker"><span>03 / ENVIRONNEMENT TECHNIQUE</span><span class="heading-rule"></span></div><div class="heading-main"><h2>Un profil<br><em>full-stack.</em></h2><p>Technologies rencontrées et pratiquées dans mes projets et mon parcours. Je continue à approfondir chaque domaine par la réalisation.</p></div></div>
+      <div class="stack-panel reveal">
+        <div class="stack-panel-head"><span>TOOLKIT / CURRENT PRACTICE</span><span>SELECTED TECHNOLOGIES</span></div>
+        <div class="stack-columns">
+          <div class="stack-group"><span class="stack-label">01 — FRONTEND</span><div class="stack-items"><b>HTML5</b><b>CSS3</b><b>JavaScript</b><b>TypeScript</b><b>React</b><b>Vue.js</b><b>Vite</b></div></div>
+          <div class="stack-group"><span class="stack-label">02 — BACKEND & API</span><div class="stack-items"><b>PHP</b><b>Laravel</b><b>Node.js</b><b>Express</b><b>REST API</b><b>Swagger / OpenAPI</b></div></div>
+          <div class="stack-group"><span class="stack-label">03 — DATA</span><div class="stack-items"><b>PostgreSQL</b><b>MySQL</b><b>SQLite</b><b>Sequelize</b><b>Modélisation SQL</b></div></div>
+          <div class="stack-group"><span class="stack-label">04 — ENGINEERING</span><div class="stack-items"><b>Git / GitHub</b><b>GitLab CI/CD</b><b>Docker</b><b>Linux</b><b>Nginx</b><b>Tests</b></div></div>
+        </div>
+        <div class="stack-foot"><span>La maîtrise se construit par la pratique, pas par une liste de logos.</span><span>MKC / STACK</span></div>
+      </div>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="about-visual reveal"><div class="about-stamp">DAKAR<br> SENEGAL<br><b>SN / 01</b></div><img src="assets/malang-avatar.svg" alt="Illustration de Malang Kiya Cissé"><div class="about-caption"><span>SOFTWARE ENGINEERING STUDENT</span><b>MKC — 2026</b></div></div>
+      <div class="about-copy reveal"><div class="section-kicker"><span>04 / À PROPOS</span><span class="heading-rule"></span></div><h2>Apprendre vite.<br><em>Construire juste.</em></h2><p>Je suis développeur web et mobile en formation, étudiant en deuxième année de génie logiciel à l’Université numérique Cheikh Hamidou Kane. J’ai également suivi le parcours Développement web et mobile à Sonatel Academy, Orange Digital Center.</p><p>Je progresse en construisant des applications complètes : interfaces, API, bases de données, intégration et déploiement. J’accorde de l’importance à la lisibilité du code, à la logique métier et à la capacité d’un produit à évoluer.</p><div class="about-facts"><div><small>FORMATION</small><b>Génie logiciel · 2e année</b></div><div><small>ORIENTATION</small><b>Développement web & mobile</b></div><div><small>INITIATIVE</small><b>MKC Digital Lab</b></div></div><a class="text-arrow" href="cv.html" target="_blank" rel="noreferrer">Voir le parcours complet <b>↗</b></a></div>
+    </section>
+
+    <section class="contact section-wrap" id="contact">
+      <div class="contact-top reveal"><div class="section-kicker"><span>05 / CONTACT</span><span class="heading-rule"></span></div><span class="contact-index">LET'S BUILD SOMETHING USEFUL</span></div>
+      <div class="contact-main reveal"><h2>Un besoin réel.<br><em>Une bonne équipe.</em></h2><div class="contact-copy"><p>Je suis ouvert aux opportunités en développement web et mobile, aux collaborations et aux projets qui demandent de réfléchir autant que de construire.</p><a class="contact-email" href="mailto:papac8443@gmail.com">papac8443@gmail.com <b>↗</b></a></div></div>
+      <div class="contact-bottom"><div><span>DAKAR, SÉNÉGAL</span><span>DISPONIBLE POUR ÉCHANGER</span></div><div class="social-links"><a href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://gitlab.com/mkcdigitallab" target="_blank" rel="noreferrer">GITLAB ↗</a><a href="cv.html" target="_blank" rel="noreferrer">CV ↗</a></div></div>
+    </section>
+  </main>
+
+  <aside class="assistant" id="assistant" aria-label="Assistant de présentation">
+    <button class="assistant-launcher" id="assistantLauncher" type="button" aria-expanded="false"><span class="launcher-pulse"></span><span>Rencontrer mon double numérique</span><b>✳</b></button>
+    <div class="assistant-panel" id="assistantPanel" aria-hidden="true">
+      <div class="assistant-head"><div><span class="assistant-kicker">MKC / DIGITAL PRESENCE</span><b>Un échange avec Malang</b></div><button type="button" id="assistantClose" aria-label="Fermer">×</button></div>
+      <div class="assistant-avatar"><img src="assets/malang-avatar.svg" alt=""><div><b>Malang Kiya Cissé</b><span><i></i> Assistant de présentation · Français</span></div></div>
+      <div class="assistant-intro" id="assistantIntro">Bonjour. Je peux vous présenter le parcours, les projets et l’environnement technique de Malang. Que souhaitez-vous découvrir ?</div>
+      <div class="assistant-suggestions"><button type="button" data-question="Présente le parcours de Malang">Son parcours</button><button type="button" data-question="Parle-moi de FlexEdu">FlexEdu</button><button type="button" data-question="Quelles sont ses compétences ?">Compétences</button></div>
+      <div class="assistant-log" id="assistantLog" role="log" aria-live="polite"><div class="message bot">Posez votre question ici. Je répondrai à partir des informations de ce portfolio.</div></div>
+      <form class="assistant-form" id="assistantForm"><label class="sr-only" for="assistantQuestion">Votre question</label><input id="assistantQuestion" maxlength="240" placeholder="Écrire une question…" required><button type="submit" aria-label="Envoyer">↗</button></form>
+      <div class="assistant-controls"><button id="assistantSpeak" type="button">▶ Écouter la présentation</button><button id="assistantStop" type="button" disabled>■ Arrêter</button></div>
+      <div class="assistant-foot"><span>BASE DE PRÉSENTATION LOCALE</span><span>VOICE / BROWSER</span></div>
+    </div>
+  </aside>
+
+  <footer class="site-footer"><a class="footer-brand" href="#home">MK<span>.</span></a><span>© 2026 MALANG KIYA CISSÉ — DAKAR</span><a href="#home">RETOUR EN HAUT ↑</a></footer>
+  <script src="script.js"></script>
+  <script src="hologram.js"></script>
+</body>
+</html>
