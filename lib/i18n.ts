@@ -11,10 +11,6 @@ export const DEFAULT_LANG: Lang = "fr";
 type Leaf = Record<Lang, string>;
 type Node = Leaf | { [key: string]: Node };
 
-function isLeaf(node: Node): node is Leaf {
-  return typeof (node as Leaf).fr === "string";
-}
-
 export const DICT = {
   picker: {
     season: { fr: "Thème", en: "Season" },
@@ -34,11 +30,6 @@ export const DICT = {
     project: { fr: "Projet", en: "Project" },
     contact: { fr: "Contact", en: "Contact" },
     projects: { fr: "Projets", en: "Projects" },
-    carousel: {
-    prev: { fr: "Diapositive précédente", en: "Previous slide" },
-    next: { fr: "Diapositive suivante", en: "Next slide" },
-    slide: { fr: "Diapositive", en: "Slide" },
-  },
   recruiter: { fr: "Recruteur", en: "Recruiter" },
     homeLabel: { fr: "Accueil — Malang Kiya Cissé", en: "Home — Malang Kiya Cissé" },
   },
@@ -124,6 +115,11 @@ export const DICT = {
     invalid: { fr: "Vérifiez les champs : nom, email et message.", en: "Please check the name, email and message fields." },
     failed: { fr: "L’envoi a échoué. Réessayez plus tard.", en: "Message could not be sent. Please try again later." },
     unexpected: { fr: "Une erreur est survenue.", en: "Something went wrong." },
+  },
+  carousel: {
+    prev: { fr: "Diapositive précédente", en: "Previous slide" },
+    next: { fr: "Diapositive suivante", en: "Next slide" },
+    slide: { fr: "Diapositive", en: "Slide" },
   },
   recruiter: {
     title: { fr: "Mode recruteur", en: "Recruiter overview" },
