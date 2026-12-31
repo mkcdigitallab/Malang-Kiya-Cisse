@@ -64,7 +64,7 @@ export default function SkillDetailsPanel() {
           <div className="skill-detail-icon" aria-hidden="true">{skill.path ? <svg viewBox="0 0 24 24" role="presentation"><path d={skill.path} fill={`#${skill.hex}`} /></svg> : <span>{skill.key}</span>}</div>
           <div className="skill-detail-copy">
             <p className="skill-detail-category">{skill.category[lang]}{skill.learning ? (lang === "fr" ? " · En apprentissage" : " · Learning") : ""}</p>
-            <h3 id="skill-detail-title">{title}</h3>
+            <div className="skill-detail-title"><h3 id="skill-detail-title">{title}</h3><kbd className="skill-shortcut">{skill.key}</kbd></div>
             <p>{skill.description[lang]}</p>
             {skill.projects.length > 0 && (
               <div className="skill-used-in">
