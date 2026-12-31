@@ -16,6 +16,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
 import SkillDetailsPanel from "@/components/SkillDetailsPanel";
 import type { Lang } from "@/lib/i18n";
+import { projects as portfolioProjects } from "@/data/portfolio";
 
 const EMAIL = "papac8443@gmail.com";
 
@@ -28,36 +29,44 @@ type Project = ProjectDetail & {
   section: "project1" | "project2" | "project3" | "project4";
 };
 
-const projects: Project[] = [
-  {
-    num: "01", name: { fr: "FlexEdu", en: "FlexEdu" },
-    stack: ["React", "Vite", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "LiveKit"],
-    desc: { fr: "Plateforme d’apprentissage full stack avec espaces enseignants et apprenants, évaluations et classes virtuelles.", en: "Full-stack learning platform with teacher and learner spaces, assessments and virtual classrooms." },
-    details: { fr: "FlexEdu rassemble les cours, les leçons, les inscriptions, les évaluations, le suivi de progression et les classes virtuelles. Le projet s’appuie sur un frontend React/Vite et une API Node.js, Express et TypeScript, avec Sequelize et MySQL. Les sessions live utilisent LiveKit.", en: "FlexEdu brings together courses, lessons, enrolments, assessments, progress tracking and virtual classrooms. It uses a React/Vite frontend and a Node.js, Express and TypeScript API, with Sequelize and MySQL. Live sessions use LiveKit." },
-    github: "https://github.com/mkcdigitallab/FlexEdu", highlights: ["react", "typescript", "nodedotjs", "mysql"], align: "left", section: "project1",
+const PROJECT_EN: Record<string, { summary: string; description: string }> = {
+  flexedu: {
+    summary: "Full-stack learning platform with teacher and learner spaces, assessments and virtual classrooms.",
+    description: "FlexEdu brings together courses, lessons, enrolments, assessments, progress tracking and virtual classrooms. It uses a React/Vite frontend and a Node.js, Express and TypeScript API, with Sequelize and MySQL. Live sessions use LiveKit.",
   },
-  {
-    num: "02", name: { fr: "SIYA Business", en: "SIYA Business" },
-    stack: ["Vue 3", "Inertia 2", "Laravel 12", "PHP", "Tailwind CSS"],
-    desc: { fr: "Application métier pour organiser les demandes, les devis, les maquettes et le suivi de commandes.", en: "Business application for managing requests, quotes, mockups and order tracking." },
-    details: { fr: "SIYA Business structure un parcours de commande pour une activité de textile et d’impression personnalisés : choix des produits, demandes, devis, validation des maquettes, production et suivi. Le projet comprend également un espace d’administration.", en: "SIYA Business structures an ordering workflow for a custom textile and printing business: product selection, requests, quotes, mockup approval, production and tracking. The project also includes an administration area." },
-    github: "https://github.com/mkcdigitallab/sya-business", highlights: ["vuedotjs", "php", "tailwindcss"], align: "right", section: "project2",
+  "siya-business": {
+    summary: "Business application for managing requests, quotes, mockups and order tracking.",
+    description: "SIYA Business structures an ordering workflow for custom textile and printing: product selection, requests, quotes, mockup approval, production and tracking. The project also includes an administration area.",
   },
-  {
-    num: "03", name: { fr: "Signalement Urbain", en: "Urban Reporting" },
-    stack: ["Laravel", "PHP", "JavaScript", "HTML", "CSS"],
-    desc: { fr: "Application web citoyenne pour déclarer et suivre les problèmes rencontrés dans l’espace urbain.", en: "Citizen-facing web application for reporting and tracking issues in urban spaces." },
-    details: { fr: "Le projet met l’accent sur un parcours de signalement clair, la structuration des informations et le suivi de l’évolution d’un signalement. Il combine une interface web et une logique métier construite avec Laravel.", en: "The project focuses on a clear reporting flow, structured information and tracking the status of a report. It combines a web interface with business logic built using Laravel." },
-    github: "https://github.com/mkcdigitallab/Signalement-Urbain", highlights: ["php", "javascript", "html5", "css"], align: "left", section: "project3",
+  "signalement-urbain": {
+    summary: "Citizen-facing web application for reporting and tracking issues in urban spaces.",
+    description: "The project focuses on a clear reporting flow, structured information and tracking the status of a report. It combines a web interface with business logic built using Laravel.",
   },
-  {
-    num: "04", name: { fr: "Atelier Café", en: "Atelier Café" },
-    stack: ["Tencent Cloud TCMpp", "WXML", "WXSS", "JavaScript", "JSON"],
-    desc: { fr: "Mini-application mobile de café : catalogue, favoris, panier, commandes et parcours de connexion.", en: "Coffee mini-app with a catalogue, favourites, cart, orders and a sign-in flow." },
-    details: { fr: "Une expérience mobile native à l’environnement TCMpp : catalogue et recherche, filtres, meilleures ventes, fiche produit, favoris, panier avec total, paiement simulé, historique des commandes et connexion par téléphone. Le projet consomme une API de catalogue dédiée.", en: "A mobile-first experience built for the TCMpp environment: catalogue and search, filters, bestsellers, product details, favourites, cart totals, simulated checkout, order history and phone sign-in. The app consumes a dedicated catalogue API." },
-    github: "https://github.com/mkcdigitallab/atelier-cafe-tcmpp", highlights: ["javascript", "html5", "css"], badge: { fr: "Prototype", en: "Prototype" }, align: "right", section: "project4",
+  "atelier-cafe": {
+    summary: "Coffee mini-app with a catalogue, favourites, cart, orders and a sign-in flow.",
+    description: "A mobile-first experience built for the TCMpp environment: catalogue and search, filters, bestsellers, product details, favourites, cart totals, simulated checkout, order history and phone sign-in. The app consumes a dedicated catalogue API.",
   },
-];
+};
+
+const PROJECT_HIGHLIGHTS: Record<string, string[]> = {
+  flexedu: ["react", "typescript", "nodedotjs", "mysql"],
+  "siya-business": ["vuedotjs", "php", "tailwindcss"],
+  "signalement-urbain": ["php", "javascript", "html5", "css"],
+  "atelier-cafe": ["javascript", "html5", "css"],
+};
+
+const projects: Project[] = portfolioProjects.map((project, index) => ({
+  num: project.number,
+  name: { fr: project.title, en: project.title === "Signalement Urbain" ? "Urban Reporting" : project.title },
+  stack: project.technologies,
+  desc: { fr: project.summary, en: PROJECT_EN[project.slug]?.summary ?? project.summary },
+  details: { fr: project.description, en: PROJECT_EN[project.slug]?.description ?? project.description },
+  github: project.repository,
+  highlights: PROJECT_HIGHLIGHTS[project.slug] ?? [],
+  ...(project.slug === "atelier-cafe" ? { badge: { fr: "Prototype", en: "Prototype" } } : {}),
+  align: index % 2 === 0 ? "left" : "right",
+  section: `project${index + 1}` as Project["section"],
+}));
 
 const experiences: Array<{
   role: Localised; company: string; period: Localised; location: Localised;
