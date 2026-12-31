@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Props = {
   media?: string[];
@@ -15,6 +16,7 @@ type Props = {
 // missing or empty we render 3 placeholder slides with varying gradients so
 // the UI still reads as a gallery.
 export default function Carousel({ media, projectNum, altPrefix = "Screenshot" }: Props) {
+  const { t } = useLanguage();
   const slides =
     media && media.length > 0
       ? media
@@ -86,7 +88,7 @@ export default function Carousel({ media, projectNum, altPrefix = "Screenshot" }
             className="carousel__nav carousel__nav--prev"
             onClick={() => go(-1)}
             data-cursor="hover"
-            aria-label="Prev"
+            aria-label={t("carousel.prev")}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M15 6l-6 6 6 6" />
@@ -97,7 +99,7 @@ export default function Carousel({ media, projectNum, altPrefix = "Screenshot" }
             className="carousel__nav carousel__nav--next"
             onClick={() => go(1)}
             data-cursor="hover"
-            aria-label="Next"
+            aria-label={t("carousel.next")}
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M9 6l6 6-6 6" />
@@ -110,7 +112,7 @@ export default function Carousel({ media, projectNum, altPrefix = "Screenshot" }
                 type="button"
                 onClick={() => setIdx(i)}
                 data-cursor="hover"
-                aria-label={`Slide ${i + 1}`}
+                aria-label={`${t("carousel.slide")} ${i + 1}`}
                 aria-current={i === idx ? "true" : undefined}
                 className={`carousel__dot ${
                   i === idx ? "carousel__dot--active" : ""
