@@ -1,8 +1,10 @@
-# Malang Kiya Cissé — Portfolio holographique
+# Malang Kiya Cissé — Portfolio
 
-Portfolio personnel construit avec Next.js App Router, React, TypeScript strict, Tailwind CSS, Three.js / React Three Fiber et Motion.
+Portfolio personnel interactif construit avec Next.js App Router, React, TypeScript, Tailwind CSS, Three.js / React Three Fiber et Motion.
 
-## Démarrer en local
+Le site présente mon parcours en développement web et mobile, mes compétences et une sélection de projets. Son identité visuelle s’appuie sur un clavier mécanique 3D interactif, un fond animé et plusieurs ambiances saisonnières. L’interface est disponible en français et en anglais.
+
+## Développement local
 
 Prérequis : Node.js 22.12+ et npm.
 
@@ -12,22 +14,41 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Ouvre ensuite http://localhost:3000.
+Ouvre http://localhost:3000.
 
 ## Vérifications
 
 ```bash
 npm run lint
-npm run typecheck
 npm run build
 npm start
 ```
 
+## Fonctionnalités
+
+- Scène 3D interactive avec clavier mécanique et mise en valeur des technologies selon la section consultée.
+- Ambiances saisonnières mémorisées dans le navigateur.
+- Interface française / anglaise.
+- Navigation fluide, progression de lecture et animations de révélation.
+- Présentation des projets avec fiches détaillées.
+- Vue « Mode recruteur » accessible depuis l’accueil.
+- Formulaire de contact avec validation serveur, honeypot et limitation des tentatives.
+- Mise en page adaptée aux écrans mobiles et prise en compte de la préférence de réduction des animations.
+
+## Structure
+
+- `app/page.tsx` : page d’accueil et sections du portfolio.
+- `app/projets/[slug]/page.tsx` : fiches détaillées des projets.
+- `app/recruteur/page.tsx` : présentation synthétique du profil.
+- `app/api/contact/route.ts` : endpoint serveur du formulaire.
+- `components/FrozenKeyboard.tsx` : scène 3D interactive.
+- `components/FrozenBackground.tsx` : fond animé.
+- `data/portfolio.ts` : contenu des fiches projets.
+- `lib/skills.ts` : technologies représentées sur le clavier 3D.
+
 ## Formulaire de contact
 
-Le formulaire utilise la route serveur `POST /api/contact`, Zod, un champ honeypot et une limite de cinq tentatives par fenêtre de quinze minutes et par IP.
-
-Pour activer l’envoi, renseigne dans `.env.local` :
+Pour activer l’envoi des messages, renseigne dans `.env.local` :
 
 ```env
 RESEND_API_KEY=À_COMPLÉTER
@@ -35,29 +56,16 @@ CONTACT_TO_EMAIL=À_COMPLÉTER
 CONTACT_FROM_EMAIL=À_COMPLÉTER
 ```
 
-Crée une clé sur Resend et vérifie le domaine expéditeur avant utilisation. Sans ces variables, le formulaire renvoie un message explicite et l’adresse email directe reste disponible. Aucun secret ne doit être commité.
-
-## Personnalisation du contenu
-
-Les projets, leurs technologies et les groupes de compétences sont centralisés dans `data/portfolio.ts`. Les champs non confirmés sont marqués `À COMPLÉTER` : rôle exact sur chaque projet, résultats, démos, dates, CV PDF et profil LinkedIn.
-
-Les technologies sont séparées entre celles utilisées dans les projets et celles en cours d’exploration. Aucun niveau de maîtrise chiffré n’est affiché.
-
-## Architecture
-
-- `app/page.tsx` : accueil et sections projets, compétences, parcours et contact.
-- `app/projets/[slug]/page.tsx` : fiches détaillées et rayon X UI / API / données.
-- `app/recruteur/page.tsx` : vue simplifiée sans scène 3D.
-- `app/api/contact/route.ts` : endpoint de contact.
-- `components/HoloCore.tsx` : noyau 3D avec Fresnel et lignes de balayage.
-- `data/portfolio.ts` : contenu éditorial centralisé.
-
-## Accessibilité et performances
-
-Le site prévoit un fallback CSS lorsque WebGL est indisponible, respecte `prefers-reduced-motion`, conserve une navigation clavier visible et adapte sa mise en page dès 360 px. Les effets restent décoratifs : les contenus sont accessibles en HTML sans WebGL.
-
-Le score Lighthouse ≥ 90 doit être mesuré sur une version de production avec les polices et le service email configurés ; il n’est pas annoncé comme acquis sans mesure.
+Configure une clé Resend et vérifie le domaine expéditeur avant utilisation. Ne committe jamais de secret. Sans ces variables, l’adresse email directe reste disponible.
 
 ## Déploiement
 
-Aucun déploiement n’est lancé par ce dépôt ou par cette tâche. Configurer et valider séparément l’hébergement avant toute mise en ligne.
+Le portfolio est déployé sur Render :
+
+https://malang-kiya-cisse-portfolio-live.onrender.com
+
+Le déploiement est déclenché depuis la branche `main`. Vérifier les journaux Render après chaque mise à jour.
+
+## Crédits
+
+Le projet reprend et adapte des éléments du dépôt [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio). Voir `CREDITS.md` et `LICENSE` pour les informations de licence et d’attribution.
