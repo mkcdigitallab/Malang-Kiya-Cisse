@@ -1,25 +1,26 @@
 # Crédits et licences
 
-## Implémentation
+## Code et adaptations
 
-Le code du portfolio (mise en page, contenus, styles, shader holographique et composants) est écrit pour ce projet. Aucun composant, texte, photo ou modèle 3D n’a été copié depuis les dépôts d’inspiration cités dans le cahier des charges.
+Ce portfolio conserve ses contenus, son identité et plusieurs développements propres au projet. Son expérience interactive — notamment le clavier mécanique 3D, la chorégraphie de ses animations, le système de thèmes saisonniers et certains composants associés — est adaptée du dépôt [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio).
 
-## Références d’inspiration
+Ces éléments ne sont donc pas présentés comme entièrement écrits indépendamment. Les adaptations ont été intégrées et modifiées pour répondre aux besoins de ce portfolio.
 
-Les dépôts ci-dessous ont été identifiés comme références d’idées uniquement ; aucun code n’en est repris dans cette version :
+## Attribution et licence
+
+Le projet de référence est attribué à **Jose Maria Albero Belamendia**. Le code repris et adapté est distribué conformément à la licence MIT d'origine. Le fichier `LICENSE` conserve le texte de cette licence et son avis de copyright.
+
+## Autres références
+
+Les références d'inspiration ci-dessous ont guidé certaines pistes visuelles ou techniques ; elles ne sont pas déclarées comme sources de code repris ici :
 
 - ektogamat/threejs-holographic-material — idée de matière holographique.
 - omunite215/Project_3DPortfolio — adaptation 3D et fallback.
 - aminul821/portfolio — idée de visualisation évolutive.
 - HasnainIrfan/3d-portfolio — structure Next.js et contact.
-- shivesh900/3d-portfolio — panneaux de projets flottants, licence non vérifiée : aucun code repris.
-- simeydotme/pokemon-cards-css — GPL-3.0 : aucun code repris.
+- shivesh900/3d-portfolio — panneaux de projets flottants.
+- simeydotme/pokemon-cards-css — référence CSS ; aucun code repris.
 
 ## Dépendances
 
-Next.js, React, Three.js, React Three Fiber, Drei, Motion, Zod, Tailwind CSS et Lucide React sont consommés comme dépendances npm. Consulter les fichiers LICENSE des versions effectivement installées avant toute redistribution d’un bundle ou d’un extrait de leur code.
-
-
-## Interactive 3D portfolio experience
-
-The interactive mechanical keyboard, seasonal theme system, smooth-scroll interactions and related components are adapted from [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio), Copyright (c) 2025 Jose Maria Albero Belamendia, distributed under the MIT License. The original MIT license is preserved in `LICENSE`.
+Next.js, React, Three.js, React Three Fiber, Drei, Motion, Zod, Tailwind CSS, Simple Icons et Lucide React sont utilisés comme dépendances. Leurs licences respectives restent applicables à ces dépendances.
