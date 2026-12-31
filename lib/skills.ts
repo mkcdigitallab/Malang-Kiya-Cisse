@@ -1,7 +1,7 @@
 import {
   siCss, siDocker, siGit, siHtml5, siJavascript, siNextdotjs, siNodedotjs,
   siMysql, siPhp, siPostgresql, siPython, siReact, siSqlite, siTailwindcss,
-  siTypescript, siPython
+  siTypescript
 } from "simple-icons";
 
 export type SkillIcon = { title: string; slug: string; path: string; hex: string };

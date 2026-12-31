@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import Carousel from "@/components/Carousel";
 import type { Lang } from "@/lib/i18n";
 
-type Localised = { es: string; en: string };
+type Localised = { fr: string; en: string };
 
 export type ProjectDetail = {
   num: string;
