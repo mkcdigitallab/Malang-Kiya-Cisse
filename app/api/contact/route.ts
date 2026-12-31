@@ -35,14 +35,14 @@ export async function POST(request: Request) {
   }
 
   const { lang } = parsed.data;
-  const message = (fr: string, en: string) => lang === "en" ? en : fr;
+  const localizedMessage = (fr: string, en: string) => lang === "en" ? en : fr;
   const requestHeaders = await headers();
   const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const now = Date.now();
   const current = rateLimit.get(ip);
 
   if (current && current.resetAt > now && current.count >= MAX_REQUESTS) {
-    return NextResponse.json({ message: message("Trop de tentatives. Réessayez dans quelques minutes.", "Too many attempts. Please try again in a few minutes.") }, { status: 429 });
+    return NextResponse.json({ message: localizedMessage("Trop de tentatives. Réessayez dans quelques minutes.", "Too many attempts. Please try again in a few minutes.") }, { status: 429 });
   }
 
   if (!current || current.resetAt <= now) {
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !recipient || !sender) {
     return NextResponse.json(
-      { message: message("L’envoi email n’est pas encore configuré. Contactez-moi directement par email.", "Email delivery is not configured yet. Please contact me directly by email.") },
+      { message: localizedMessage("L’envoi email n’est pas encore configuré. Contactez-moi directement par email.", "Email delivery is not configured yet. Please contact me directly by email.") },
       { status: 503 }
     );
   }
@@ -80,8 +80,8 @@ export async function POST(request: Request) {
   });
 
   if (!emailResponse.ok) {
-    return NextResponse.json({ message: message("Le service email n’a pas accepté le message. Réessayez plus tard.", "The email service could not accept your message. Please try again later.") }, { status: 502 });
+    return NextResponse.json({ message: localizedMessage("Le service email n’a pas accepté le message. Réessayez plus tard.", "The email service could not accept your message. Please try again later.") }, { status: 502 });
   }
 
-  return NextResponse.json({ message: message("Message envoyé. Merci pour votre contact.", "Message sent. Thank you for reaching out.") }, { status: 200 });
+  return NextResponse.json({ message: localizedMessage("Message envoyé. Merci pour votre contact.", "Message sent. Thank you for reaching out.") }, { status: 200 });
 }
