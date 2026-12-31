@@ -2,6 +2,7 @@
 
 import {
   createElement,
+  useCallback,
   useEffect,
   useRef,
   type CSSProperties,
@@ -39,6 +40,7 @@ export default function Reveal({
   once = true,
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
+  const setRef = useCallback((node: HTMLElement | null) => { ref.current = node; }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -83,7 +85,7 @@ export default function Reveal({
   return createElement(
     Tag,
     {
-      ref,
+      ref: setRef,
       className: `reveal ${className}`.trim(),
       style,
     },
