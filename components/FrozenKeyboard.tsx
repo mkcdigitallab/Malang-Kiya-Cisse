@@ -16,7 +16,7 @@ import {
 } from "react";
 import { useSeason } from "@/components/SeasonProvider";
 import * as THREE from "three";
-import { SKILLS_GRID, type SkillIcon } from "@/lib/skills";
+import { SKILLS_GRID, ALL_SKILLS, type SkillIcon } from "@/lib/skills";
 
 // Per-section keyboard "states" — same idea as Naresh's animated-background-
 // config.ts, but for our R3F keyboard. Values are tweened toward via lerp
@@ -699,6 +699,19 @@ function Keyboard({ mobile }: { mobile: boolean }) {
   );
 }
 
+function KeyboardFallback({ mobile }: { mobile: boolean }) {
+  return (
+    <div className={`keyboard-2d-fallback ${mobile ? "keyboard-2d-fallback--mobile" : ""}`} role="group" aria-label="Technology keyboard">
+      {ALL_SKILLS.map((skill) => (
+        <button key={skill.slug} type="button" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: skill.slug }))} aria-label={skill.title}>
+          {skill.path ? <span aria-hidden="true" style={{ color: `#${skill.hex}` }}>{skill.title.slice(0, 2)}</span> : null}
+          <small>{skill.title}</small>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function FrozenKeyboard({
   mobile = false,
 }: {
@@ -706,6 +719,7 @@ export default function FrozenKeyboard({
 }) {
   return (
     <Canvas
+      fallback={<KeyboardFallback mobile={mobile} />}
       // Portrait gets a pulled-back, centered, less top-down camera so the
       // keyboard reads as a front-facing hero centerpiece instead of the
       // off-axis desktop composition.
