@@ -14,7 +14,7 @@ import ProjectModal, {
 } from "@/components/ProjectModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
-import { SKILLS_FLAT } from "@/lib/skills";
+import { SKILL_GROUPS } from "@/lib/skills";
 import type { Lang } from "@/lib/i18n";
 
 const EMAIL = "papac8443@gmail.com";
@@ -290,37 +290,29 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              {/* Mobile skills grid (recovers the hover interaction as static
-                  content the keyboard can't surface on touch). */}
-              {isMobile && (
-                <div className="md:hidden mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pointer-events-auto">
-                  {SKILLS_FLAT.map((s) => (
-                    <div
-                      key={s.slug}
-                      className="flex items-start gap-3 rounded-xl bg-ink-1/70 backdrop-blur-sm border border-ink-3 p-4"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="22"
-                        height="22"
-                        fill={`#${s.hex}`}
-                        className="flex-none mt-0.5"
-                        aria-hidden
-                      >
-                        <path d={s.path} />
-                      </svg>
-                      <div>
-                        <p className="text-ice-50 font-medium text-sm">
-                          {s.title}
-                        </p>
-                        <p className="text-ice-400 text-xs mt-0.5 leading-snug">
-                          {t(`keyboard.taglines.${s.slug}`)}
-                        </p>
-                      </div>
+              {/* Full skill inventory, visible on desktop and mobile. */}
+              <div className="mt-10 md:mt-16 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pointer-events-auto">
+                {SKILL_GROUPS.map((group) => (
+                  <article
+                    key={group.title.fr}
+                    className="rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-5 sm:p-6"
+                  >
+                    <h3 className="text-xs uppercase tracking-[0.2em] text-ice-300 mb-4">
+                      {pick(group.title, lang)}
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-full border border-ice-700/60 bg-ink-2/70 px-3 py-1.5 text-xs sm:text-sm text-ice-100"
+                        >
+                          {skill}
+                        </span>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
+                  </article>
+                ))}
+              </div>
             </div>
           </section>
 
