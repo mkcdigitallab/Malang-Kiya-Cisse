@@ -805,3 +805,31 @@ body {
 /* Hero glyphs need room below the baseline (notably the g descender). */
 .hero-word{overflow:visible;padding-bottom:.1em;line-height:1.12}
 .hero-word>span{line-height:1.12}
+
+/* Inner navigation and responsive keyboard fallback */
+.site-header{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:1rem clamp(1rem,4vw,3.5rem);background:rgba(5,9,19,.72);border-bottom:1px solid rgba(166,197,228,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ice-50)}
+.brand-mark{width:2.25rem;height:2.25rem;display:grid;place-items:center;border:1px solid rgba(0,229,255,.45);border-radius:.7rem;background:rgba(0,229,255,.07);font-weight:800;letter-spacing:-.1em}
+.brand-mark span{color:#00e5ff}
+.brand-copy{display:grid;line-height:1.1}
+.brand-copy strong{font-size:.8rem;letter-spacing:.14em}
+.brand-copy small{font:500 .5rem var(--font-geist-mono),monospace;letter-spacing:.14em;color:var(--ice-400)}
+.main-nav{display:flex;align-items:center;gap:clamp(.7rem,2vw,1.8rem)}
+.main-nav a,.header-contact{font-size:.75rem;font-weight:600;color:var(--ice-200);text-decoration:none}
+.main-nav a:hover,.header-contact:hover{color:#00e5ff}
+.header-contact{display:flex;align-items:center;gap:.25rem;padding:.55rem .85rem;border:1px solid rgba(0,229,255,.28);border-radius:999px}
+.keyboard-2d-fallback{width:min(72vw,1080px);margin:auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.5rem;padding:1rem;border:1px solid rgba(0,229,255,.3);border-radius:1.5rem;background:rgba(9,18,35,.8);backdrop-filter:blur(14px)}
+.keyboard-2d-fallback button{min-height:4.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border:1px solid rgba(166,197,228,.25);border-radius:.7rem;background:linear-gradient(145deg,#f5f9ff,#c8d7e9);box-shadow:0 5px 0 #7b8ca2;color:#142236;font-weight:800}
+.keyboard-2d-fallback button:active{transform:translateY(3px);box-shadow:0 2px 0 #7b8ca2}
+.keyboard-2d-fallback small{font-size:.55rem;line-height:1.1;text-align:center;font-weight:700}
+.contact-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact-form label:nth-of-type(3),.contact-form .button-primary,.contact-form .form-status{grid-column:1/-1}
+.contact-form textarea{min-height:95px}
+@media(max-width:767px){
+ .site-header{padding:.8rem 1rem}
+ .main-nav{display:none}
+ .keyboard-2d-fallback{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;padding:.6rem}
+ .keyboard-2d-fallback button{min-height:44px;padding:.3rem}
+ .contact-form{grid-template-columns:1fr}
+ .contact-form label:nth-of-type(3),.contact-form .button-primary,.contact-form .form-status{grid-column:auto}
+}
