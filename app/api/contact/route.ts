@@ -30,13 +30,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: lang === "en" ? "Please check the name, email and message fields." : "Vérifiez les champs : nom, email et message." }, { status: 400 });
   }
 
+  const { lang } = parsed.data;
+  const localizedMessage = (fr: string, en: string) => lang === "en" ? en : fr;
+
   // Champ piège : les robots le remplissent souvent. On ne traite pas le message.
   if (parsed.data.website.length > 0) {
     return NextResponse.json({ message: localizedMessage("Message reçu.", "Message received.") }, { status: 200 });
   }
 
-  const { lang } = parsed.data;
-  const localizedMessage = (fr: string, en: string) => lang === "en" ? en : fr;
   const requestHeaders = await headers();
   const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const now = Date.now();
