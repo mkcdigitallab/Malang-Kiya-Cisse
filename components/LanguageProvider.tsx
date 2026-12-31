@@ -50,7 +50,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     if (document.documentElement.lang === lang) {
       document.documentElement.dataset.languageReady = "true";
     }
-  }, [lang, pathname]);
+  }, [lang]);
 
   useEffect(() => {
     const path = pathname;
@@ -75,7 +75,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "fr" ? "fr_SN" : "en_US");
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
-  }, [lang]);
+  }, [lang, pathname]);
 
   const setLang = useCallback((next: Lang) => {
     document.documentElement.lang = next;
