@@ -28,8 +28,9 @@ export default function RecruiterPage() {
 
         <section className="recruiter-block">
           <h2>{t("recruiter.skills")}</h2>
+          <p className="recruiter-skill-note">{t("recruiter.skillNote")}</p>
           <div className="recruiter-list">
-            {ALL_SKILLS.map((skill) => <span key={skill.slug}>{skill.learning && lang === "en" ? skill.title.replace("en apprentissage", "learning") : skill.title}</span>)}
+            {ALL_SKILLS.map((skill) => <span key={skill.slug}><span>{skill.learning && lang === "en" ? skill.title.replace("en apprentissage", "learning") : skill.title}</span><small>{skill.learning ? t("recruiter.skillLearning") : skill.projects.length ? t("recruiter.skillProject") : t("recruiter.skillExplored")}</small></span>)}
           </div>
         </section>
 
