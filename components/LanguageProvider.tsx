@@ -27,7 +27,7 @@ const Ctx = createContext<LanguageCtx | null>(null);
 const STORAGE_KEY = "portfolio-lang";
 const CHANGE_EVENT = "portfolio:language-change";
 
-export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;if(l!=="fr"){document.documentElement.dataset.languageReady="false";}}else{document.documentElement.dataset.languageReady="true";}}catch(e){document.documentElement.dataset.languageReady="true";}})();`;
+export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||(document.cookie.match(/(?:^|; )portfolio-lang=(fr|en)/)||[])[1];var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;if(l!=="fr"){document.documentElement.dataset.languageReady="false";}}else{document.documentElement.dataset.languageReady="true";}}catch(e){document.documentElement.dataset.languageReady="true";}})();`;
 
 function subscribe(onChange: () => void) {
   window.addEventListener(CHANGE_EVENT, onChange);
@@ -88,6 +88,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     } catch {
       // The active document language still changes when storage is unavailable.
     }
+    document.cookie = `${STORAGE_KEY}=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 
