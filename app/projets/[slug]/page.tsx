@@ -22,11 +22,12 @@ export default function ProjectDetailPage() {
     "Mobile · Mini-app TCMPP": "Mobile · TCMpp mini-app",
   } as Record<string, string>)[project.category] ?? project.category : project.category;
   const layerName = (name: string) => isEn ? ({ "Interface": "Interface", "API / métier": "API / business logic", "Données": "Data" } as Record<string, string>)[name] ?? name : name;
-  const layerDescription = (name: string) => isEn ? ({
-    "Interface": "User interface and application workflows.",
-    "API / métier": "Application services and business rules.",
-    "Données": "Relational data persistence and storage.",
-  } as Record<string, string>)[name] ?? name : name;
+  const layerDescriptions: Record<string, string[]> = {
+    flexedu: ["Learning platform and teacher / learner spaces.", "Business services, permissions, assessments and live sessions.", "Relational persistence and API documentation."],
+    "siya-business": ["Catalogue, configurator, cart and order tracking.", "Order rules, quotes, workflow and administration.", "Database engine and schema."],
+    "signalement-urbain": ["Create and track urban reports.", "Processing and business rules for reports.", "Data persistence."],
+    "atelier-cafe": ["Native screens and mobile navigation.", "Integration with the Coffee Shop service.", "Catalogue data and demo orders."],
+  };
   const description = isEn ? ({
     flexedu: "FlexEdu brings together courses, lessons, enrolments, assessments, progress tracking and virtual classrooms. It uses a React/Vite frontend and a Node.js, Express and TypeScript API, with Sequelize and MySQL. Live sessions use LiveKit.",
     "siya-business": "SIYA Business structures an ordering workflow for custom textile and printing: product selection, requests, quotes, mockup approval, production and tracking. The project also includes an administration area.",
@@ -63,7 +64,7 @@ export default function ProjectDetailPage() {
               <article className="xray-layer" key={layer.name}>
                 <span className="mono-label">LAYER 0{index + 1}</span>
                 <h3>{layerName(layer.name)}</h3>
-                <p>{layerDescription(layer.name)}</p>
+                <p>{isEn ? layerDescriptions[project.slug]?.[index] ?? layer.description : layer.description}</p>
                 <div className="skill-list">{layer.technologies.map((technology) => <span className="skill-chip" key={technology}>{technology}</span>)}</div>
               </article>
             ))}
