@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSeason } from "@/components/SeasonProvider";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 import * as THREE from "three";
 import { SKILLS_GRID, ALL_SKILLS, type SkillIcon } from "@/lib/skills";
 
@@ -346,6 +347,7 @@ function Keycap({
   geometry,
   position,
   isMobile,
+  reducedMotion,
   icon,
   onHoverChange,
   hovered,
@@ -357,6 +359,7 @@ function Keycap({
   geometry: THREE.BufferGeometry;
   position: [number, number, number];
   isMobile: boolean;
+  reducedMotion: boolean;
   icon: SkillIcon;
   onHoverChange: (hovered: boolean) => void;
   hovered: boolean;
@@ -418,6 +421,14 @@ function Keycap({
   useFrame((state) => {
     if (!pressRef.current) return;
     const pressed = hovered ? -PRESS_DEPTH : 0;
+    if (reducedMotion) {
+      pressRef.current.position.y = pressed;
+      if (matRef.current) {
+        matRef.current.emissiveIntensity = hovered ? 0.9 : baseEmissive;
+        matRef.current.emissive.copy(hovered ? accentColor : whiteColor);
+      }
+      return;
+    }
     const t = state.clock.elapsedTime;
 
     // Project wave: 1 while this key's slug is in the active section's
@@ -551,7 +562,7 @@ function Keycap({
   );
 }
 
-function Keyboard({ mobile }: { mobile: boolean }) {
+function Keyboard({ mobile, reducedMotion }: { mobile: boolean; reducedMotion: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const isMobile = mobile;
   const cols = isMobile ? 4 : 8;
@@ -605,10 +616,18 @@ function Keyboard({ mobile }: { mobile: boolean }) {
 
   useFrame((state, delta) => {
     if (!ref.current) return;
-    const t = state.clock.elapsedTime;
     const target = mobile
       ? MOBILE_STATE
       : SECTION_STATES[activeSectionRef.current] ?? SECTION_STATES.hero;
+    if (reducedMotion) {
+      current.current = { ...target };
+      spinRef.current = 0;
+      ref.current.rotation.set(target.pitch, target.yaw, target.roll);
+      ref.current.position.set(target.posX, target.posY, target.posZ);
+      ref.current.scale.setScalar(target.scale);
+      return;
+    }
+    const t = state.clock.elapsedTime;
     // Frame-rate-independent lerp: ~0.06 per 16ms tick = a satisfying ease.
     const k = 1 - Math.pow(0.001, delta);
     const c = current.current;
@@ -694,6 +713,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
           geometry={keycapGeom}
           position={[x, keycapY, z]}
           isMobile={isMobile}
+          reducedMotion={reducedMotion}
           icon={icon}
           hovered={hoveredKey === id || selectedSkill === icon.slug}
           highlightsRef={highlightsRef}
@@ -812,7 +832,7 @@ export default function FrozenKeyboard({
         groundColor="#0a1428"
       />
 
-      <Keyboard mobile={mobile} />
+      <Keyboard mobile={mobile} reducedMotion={reducedMotion} />
 
     </Canvas>
   );
