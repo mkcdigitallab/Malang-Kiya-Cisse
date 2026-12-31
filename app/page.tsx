@@ -19,9 +19,8 @@ import type { Lang } from "@/lib/i18n";
 
 const EMAIL = "papac8443@gmail.com";
 
-// Localised content lives in `{ es, en }` objects inside these arrays so the
-// page can be a straightforward array.map() at render time. Tech names stay
-// as plain strings (they're brand names, not localised).
+// Localised content lives in `{ fr, en }` objects so the page can render
+// either language consistently. Technology names remain untranslated.
 type Localised = { fr: string; en: string };
 
 type Project = ProjectDetail & {
@@ -35,7 +34,7 @@ const projects: Project[] = [
     stack: ["React", "Vite", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "LiveKit"],
     desc: { fr: "Plateforme d’apprentissage full stack avec espaces enseignants et apprenants, évaluations et classes virtuelles.", en: "Full-stack learning platform with teacher and learner spaces, assessments and virtual classrooms." },
     details: { fr: "FlexEdu rassemble les cours, les leçons, les inscriptions, les évaluations, le suivi de progression et les classes virtuelles. Le projet s’appuie sur un frontend React/Vite et une API Node.js, Express et TypeScript, avec Sequelize et MySQL. Les sessions live utilisent LiveKit.", en: "FlexEdu brings together courses, lessons, enrolments, assessments, progress tracking and virtual classrooms. It uses a React/Vite frontend and a Node.js, Express and TypeScript API, with Sequelize and MySQL. Live sessions use LiveKit." },
-    github: "https://github.com/mkcdigitallab/FlexEdu", highlights: ["react", "typescript", "nodedotjs", "postgresql"], align: "left", section: "project1",
+    github: "https://github.com/mkcdigitallab/FlexEdu", highlights: ["react", "typescript", "nodedotjs", "mysql"], align: "left", section: "project1",
   },
   {
     num: "02", name: { fr: "SIYA Business", en: "SIYA Business" },
@@ -185,7 +184,7 @@ export default function Home() {
               >
                 {t("hero.greeting")}
               </p>
-              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-bold tracking-[-0.03em] text-ice-50 leading-[0.92] whitespace-nowrap">
+              <h1 className="text-[clamp(3.15rem,11.5vw,8.5rem)] font-bold tracking-[-0.045em] text-ice-50 leading-[0.92] whitespace-normal">
                 <HeroWord text="Malang" delay={120} />
                 <br />
                 <HeroWord text="Kiya Cissé" delay={260} className="text-ice-400" />
