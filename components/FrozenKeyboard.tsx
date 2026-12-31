@@ -129,7 +129,7 @@ const MOBILE_STATE: KeyboardState = {
   posX: 0,
   posY: 0,
   posZ: 0,
-  scale: 0.9,
+  scale: 1.3,
 };
 
 // Track which data-kb-section element is currently most prominent on-screen.
