@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Code2, Database, Layers3, Terminal } from "lucide-react";
+import { ArrowUpRight, Code2, Database, Layers3, Terminal } from "lucide-react";
 import HoloCore from "@/components/HoloCore";
 import ProjectCard from "@/components/ProjectCard";
 import SiteNav from "@/components/SiteNav";
+import ContactForm from "@/components/ContactForm";
 import { exploringSkills, projects, skillGroups } from "@/data/portfolio";
 
 export default function HomePage() {
@@ -23,7 +24,7 @@ export default function HomePage() {
               <Link className="button-secondary" href="#contact">Me contacter</Link>
             </div>
             <div className="hero-meta">
-              <span><i className="status-dot" /> Disponible pour opportunités · À COMPLÉTER</span>
+              <span><i className="status-dot" /> Opportunités professionnelles · Contact ouvert</span>
               <span><Code2 size={13} /> Full stack</span>
             </div>
           </div>
@@ -94,15 +95,16 @@ export default function HomePage() {
             <div>
               <p className="section-index">04 / Contact</p>
               <h2 id="contact-title">Parlons d’un projet concret.</h2>
-              <p>Pour une opportunité, une collaboration ou une question technique, tu peux m’écrire directement. Le formulaire est prêt ; l’envoi serveur nécessite la configuration du service email.</p>
+              <p>Pour une opportunité, une collaboration ou une question technique, tu peux m’écrire directement. Le formulaire est protégé contre les soumissions automatisées et limite les tentatives.</p>
               <p className="mono-label">MKC DIGITAL LAB · BUILD WITH INTENT</p>
+              <div className="contact-links">
+                <Link className="contact-link" href="mailto:papac8443@gmail.com">papac8443@gmail.com <span>EMAIL ↗</span></Link>
+                <Link className="contact-link" href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer">GitHub / mkcdigitallab <span>CODE ↗</span></Link>
+                <Link className="contact-link" href="https://gitlab.com/mkcdigitallab" target="_blank" rel="noreferrer">GitLab / mkcdigitallab <span>REPOS ↗</span></Link>
+                <span className="contact-link">LinkedIn <span>À COMPLÉTER</span></span>
+              </div>
             </div>
-            <div className="contact-links">
-              <Link className="contact-link" href="mailto:papac8443@gmail.com">papac8443@gmail.com <span>EMAIL ↗</span></Link>
-              <Link className="contact-link" href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer">GitHub / mkcdigitallab <span>CODE ↗</span></Link>
-              <Link className="contact-link" href="https://gitlab.com/mkcdigitallab" target="_blank" rel="noreferrer">GitLab / mkcdigitallab <span>REPOS ↗</span></Link>
-              <span className="contact-link">LinkedIn <span>À COMPLÉTER</span></span>
-            </div>
+            <div><ContactForm /></div>
           </div>
         </section>
         <footer className="site-footer">

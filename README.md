@@ -1,25 +1,63 @@
-# Malang Kiya Cissé — MKC Digital Lab
+# Malang Kiya Cissé — Portfolio holographique
 
-Portfolio personnel : [malang-kiya-cisse-portfolio.onrender.com](https://malang-kiya-cisse-portfolio.onrender.com)
+Portfolio personnel construit avec Next.js App Router, React, TypeScript strict, Tailwind CSS, Three.js / React Three Fiber et Motion.
 
-## Positionnement
-Développeur web et mobile en formation, je construis des applications front-end et back-end, des API et des outils adaptés à des besoins concrets.
+## Démarrer en local
 
-## Projets mis en avant
-- **FlexEdu** — plateforme d’apprentissage avec espaces enseignant/apprenant, cours, leçons, progression et classe virtuelle LiveKit.
-- **Fondé 44** — application mobile-first pour présenter les produits, recevoir les commandes et faciliter la gestion d’une activité familiale.
-- **Évolia** — suivi des objectifs quotidiens et de la progression scolaire.
-- **Signalement Urbain** — service de signalement et de suivi de problèmes urbains.
-- **Réservation-Salles** — gestion de salles et de réservations avec règles métier et prévention des chevauchements.
-- **Sya Business** — mini-site de vente de T-shirts personnalisés.
+Prérequis : Node.js 22.12+ et npm.
 
-## Technologies pratiquées
-PHP, Laravel, JavaScript, TypeScript, React, Vue.js, Node.js, Express, Sequelize, PostgreSQL, MySQL, MariaDB, SQLite, REST API, JWT, LiveKit, Docker, Linux, Nginx, Git, GitHub, GitLab CI/CD, Swagger/OpenAPI et Vitest.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-Les technologies présentées sur le site distinguent les outils utilisés dans les projets mis en avant des sujets abordés ou approfondis en formation.
+Ouvre ensuite http://localhost:3000.
 
-## Stack du site
-HTML, CSS et JavaScript natifs. Site statique déployé sur Render depuis la branche `main`.
+## Vérifications
 
-## Identité visuelle
-Palette principale : bleu `#7088F0`, tons bleu nuit, surfaces claires et effets de transparence.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
+
+## Formulaire de contact
+
+Le formulaire utilise la route serveur `POST /api/contact`, Zod, un champ honeypot et une limite de cinq tentatives par fenêtre de quinze minutes et par IP.
+
+Pour activer l’envoi, renseigne dans `.env.local` :
+
+```env
+RESEND_API_KEY=À_COMPLÉTER
+CONTACT_TO_EMAIL=À_COMPLÉTER
+CONTACT_FROM_EMAIL=À_COMPLÉTER
+```
+
+Crée une clé sur Resend et vérifie le domaine expéditeur avant utilisation. Sans ces variables, le formulaire renvoie un message explicite et l’adresse email directe reste disponible. Aucun secret ne doit être commité.
+
+## Personnalisation du contenu
+
+Les projets, leurs technologies et les groupes de compétences sont centralisés dans `data/portfolio.ts`. Les champs non confirmés sont marqués `À COMPLÉTER` : rôle exact sur chaque projet, résultats, démos, dates, CV PDF et profil LinkedIn.
+
+Les technologies sont séparées entre celles utilisées dans les projets et celles en cours d’exploration. Aucun niveau de maîtrise chiffré n’est affiché.
+
+## Architecture
+
+- `app/page.tsx` : accueil et sections projets, compétences, parcours et contact.
+- `app/projets/[slug]/page.tsx` : fiches détaillées et rayon X UI / API / données.
+- `app/recruteur/page.tsx` : vue simplifiée sans scène 3D.
+- `app/api/contact/route.ts` : endpoint de contact.
+- `components/HoloCore.tsx` : noyau 3D avec Fresnel et lignes de balayage.
+- `data/portfolio.ts` : contenu éditorial centralisé.
+
+## Accessibilité et performances
+
+Le site prévoit un fallback CSS lorsque WebGL est indisponible, respecte `prefers-reduced-motion`, conserve une navigation clavier visible et adapte sa mise en page dès 360 px. Les effets restent décoratifs : les contenus sont accessibles en HTML sans WebGL.
+
+Le score Lighthouse ≥ 90 doit être mesuré sur une version de production avec les polices et le service email configurés ; il n’est pas annoncé comme acquis sans mesure.
+
+## Déploiement
+
+Aucun déploiement n’est lancé par ce dépôt ou par cette tâche. Configurer et valider séparément l’hébergement avant toute mise en ligne.
