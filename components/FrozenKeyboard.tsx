@@ -254,29 +254,47 @@ function makeIconTexture(svgPath: string, color: string, size = 256): THREE.Canv
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
-  ctx.clearRect(0, 0, size, size);
-
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
+  if (!svgPath) return texture;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${color}" d="${svgPath}"/></svg>`;
-  const image = new Image();
-  image.onload = () => {
-    ctx.clearRect(0, 0, size, size);
-    const inset = Math.round(size * 0.14);
-    ctx.drawImage(image, inset, inset, size - inset * 2, size - inset * 2);
-    texture.needsUpdate = true;
-  };
-  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  const source = document.createElement("canvas");
+  source.width = 512;
+  source.height = 512;
+  const sourceContext = source.getContext("2d", { willReadFrequently: true })!;
+  const path = new Path2D(svgPath);
+  sourceContext.save();
+  sourceContext.scale(512 / 24, 512 / 24);
+  sourceContext.fillStyle = `#${color}`;
+  sourceContext.fill(path);
+  sourceContext.restore();
+
+  const pixels = sourceContext.getImageData(0, 0, 512, 512).data;
+  let minX = 512, minY = 512, maxX = 0, maxY = 0;
+  for (let y = 0; y < 512; y++) {
+    for (let x = 0; x < 512; x++) {
+      if (pixels[(y * 512 + x) * 4 + 3] > 8) {
+        minX = Math.min(minX, x); minY = Math.min(minY, y);
+        maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+      }
+    }
+  }
+  if (maxX >= minX && maxY >= minY) {
+    const boxWidth = maxX - minX + 1;
+    const boxHeight = maxY - minY + 1;
+    const scale = (size * 0.68) / Math.max(boxWidth, boxHeight);
+    const drawWidth = boxWidth * scale;
+    const drawHeight = boxHeight * scale;
+    ctx.drawImage(source, minX, minY, boxWidth, boxHeight,
+      (size - drawWidth) / 2, (size - drawHeight) / 2, drawWidth, drawHeight);
+  }
   texture.needsUpdate = true;
   return texture;
 }
 
 const SKILLS = SKILLS_GRID;
 
-const COLS = 8;
-const ROWS = 4;
 const KEYCAP_SIZE = 0.4;
 const KEYCAP_HEIGHT = 0.28;
 const KEYCAP_TOP_SCALE = 0.78;
@@ -510,6 +528,9 @@ function Keycap({
 function Keyboard({ mobile }: { mobile: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const isMobile = mobile;
+  const cols = isMobile ? 4 : 8;
+  const rows = isMobile ? 8 : 4;
+  const flatSkills = SKILLS.flat();
   const { palette } = useSeason();
   const [activeSection, activeSectionRef, highlightsRef] = useActiveSection();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
@@ -628,12 +649,12 @@ function Keyboard({ mobile }: { mobile: boolean }) {
 
   const keycapY = BASE_HEIGHT / 2 + KEYCAP_HEIGHT / 2 + 0.005;
   const keycaps = [];
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const x = (col - (COLS - 1) / 2) * COL_SPACING;
-      const z = (row - (ROWS - 1) / 2) * ROW_SPACING;
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const x = (col - (cols - 1) / 2) * COL_SPACING;
+      const z = (row - (rows - 1) / 2) * ROW_SPACING;
       const id = `${row}-${col}`;
-      const icon = SKILLS[row][col];
+      const icon = flatSkills[row * cols + col];
       // Phase staggered by grid position so highlighted keys look like a
       // travelling wave rather than a synchronised pulse. Constants tuned
       // by eye — any non-degenerate combo works, just avoid exact multiples
