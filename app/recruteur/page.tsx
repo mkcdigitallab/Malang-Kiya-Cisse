@@ -29,14 +29,14 @@ export default function RecruiterPage() {
         <section className="recruiter-block">
           <h2>{t("recruiter.skills")}</h2>
           <div className="recruiter-list">
-            {ALL_SKILLS.map((skill) => <span key={skill.slug}>{skill.title}</span>)}
+            {ALL_SKILLS.map((skill) => <span key={skill.slug}>{skill.learning && lang === "en" ? skill.title.replace("en apprentissage", "learning") : skill.title}</span>)}
           </div>
         </section>
 
         <section className="recruiter-block">
           <h2>{t("recruiter.projects")}</h2>
           <div className="recruiter-list">
-            {projects.filter((project) => ["flexedu", "siya-business", "signalement-urbain", "atelier-cafe"].includes(project.slug)).map((project) => <span key={project.slug}><Link href={`/projets/${project.slug}`}>{project.title}</Link> — {project.category}</span>)}
+            {projects.filter((project) => ["flexedu", "siya-business", "signalement-urbain", "atelier-cafe"].includes(project.slug)).map((project) => <span key={project.slug}><Link href={`/projets/${project.slug}`}>{lang === "en" && project.slug === "signalement-urbain" ? "Urban Reporting" : project.title}</Link> — {lang === "en" ? ({ "Éducation · Plateforme full stack": "Education · Full-stack platform", "Commerce · Application métier": "Commerce · Business application", "Service citoyen · Application web": "Civic service · Web application", "Mobile · Mini-app TCMPP": "Mobile · TCMpp mini-app" } as Record<string,string>)[project.category] ?? project.category : project.category}</span>)}
           </div>
         </section>
 
