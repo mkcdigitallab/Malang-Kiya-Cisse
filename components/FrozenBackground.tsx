@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useSeason } from "@/components/SeasonProvider";
+import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
 // Palette particle colours are authored as "rgba(r, g, b, a)". We want to
 // paint each flake at its own per-flake alpha, so we strip the authored
@@ -23,6 +24,7 @@ function particleRgba(base: string, alpha: number): string {
 export default function FrozenBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { palette } = useSeason();
+  const reducedMotion = useReducedMotionPreference();
   const particleColor = palette.particle;
   const haloColor = palette.particleHalo;
 
@@ -31,6 +33,12 @@ export default function FrozenBackground() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    if (reducedMotion) {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = window.innerWidth;
@@ -155,7 +163,7 @@ export default function FrozenBackground() {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [particleColor, haloColor]);
+  }, [particleColor, haloColor, reducedMotion]);
 
   return (
     <div
