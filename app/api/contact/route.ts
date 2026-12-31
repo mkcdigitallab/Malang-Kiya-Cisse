@@ -6,7 +6,8 @@ const contactSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(254),
   message: z.string().trim().min(10).max(3000),
-  website: z.string().optional().default("")
+  website: z.string().optional().default(""),
+  lang: z.enum(["fr", "en"]).optional().default("fr")
 });
 
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
@@ -24,7 +25,8 @@ export async function POST(request: Request) {
 
   const parsed = contactSchema.safeParse(payload);
   if (!parsed.success) {
-    return NextResponse.json({ message: "Vérifie les champs : nom, email et message." }, { status: 400 });
+    const lang = (payload && typeof payload === "object" && "lang" in payload && payload.lang === "en") ? "en" : "fr";
+    return NextResponse.json({ message: lang === "en" ? "Please check the name, email and message fields." : "Vérifiez les champs : nom, email et message." }, { status: 400 });
   }
 
   // Champ piège : les robots le remplissent souvent. On ne traite pas le message.
@@ -32,13 +34,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Message reçu." }, { status: 200 });
   }
 
+  const { lang } = parsed.data;
+  const message = (fr: string, en: string) => lang === "en" ? en : fr;
   const requestHeaders = await headers();
   const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const now = Date.now();
   const current = rateLimit.get(ip);
 
   if (current && current.resetAt > now && current.count >= MAX_REQUESTS) {
-    return NextResponse.json({ message: "Trop de tentatives. Réessaie dans quelques minutes." }, { status: 429 });
+    return NextResponse.json({ message: message("Trop de tentatives. Réessayez dans quelques minutes.", "Too many attempts. Please try again in a few minutes.") }, { status: 429 });
   }
 
   if (!current || current.resetAt <= now) {
@@ -53,7 +57,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !recipient || !sender) {
     return NextResponse.json(
-      { message: "Le formulaire est prêt, mais l’envoi email n’est pas encore configuré. Contacte-moi directement par email." },
+      { message: message("L’envoi email n’est pas encore configuré. Contactez-moi directement par email.", "Email delivery is not configured yet. Please contact me directly by email.") },
       { status: 503 }
     );
   }
@@ -69,15 +73,15 @@ export async function POST(request: Request) {
       from: sender,
       to: [recipient],
       reply_to: email,
-      subject: `Portfolio — nouveau message de ${name}`,
-      text: `Nom : ${name}\nEmail : ${email}\n\nMessage :\n${message}`
+      subject: lang === "en" ? `Portfolio — new message from ${name}` : `Portfolio — nouveau message de ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${parsed.data.message}`
     }),
     cache: "no-store"
   });
 
   if (!emailResponse.ok) {
-    return NextResponse.json({ message: "Le service email n’a pas accepté le message. Réessaie plus tard." }, { status: 502 });
+    return NextResponse.json({ message: message("Le service email n’a pas accepté le message. Réessayez plus tard.", "The email service could not accept your message. Please try again later.") }, { status: 502 });
   }
 
-  return NextResponse.json({ message: "Message envoyé. Merci pour ton contact." }, { status: 200 });
+  return NextResponse.json({ message: message("Message envoyé. Merci pour votre contact.", "Message sent. Thank you for reaching out.") }, { status: 200 });
 }
