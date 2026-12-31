@@ -837,3 +837,6 @@ body {
 html[data-language-ready="false"] body{visibility:hidden}
 
 .skill-detail-icon svg{width:1.8rem;height:1.8rem;display:block;fill:currentColor}
+
+.skill-detail-title{display:flex;align-items:center;gap:.6rem}
+.skill-shortcut{display:inline-grid;place-items:center;min-width:1.55rem;height:1.55rem;padding:0 .35rem;border:1px solid rgba(0,229,255,.32);border-radius:.35rem;background:rgba(0,229,255,.08);font:700 .72rem var(--font-geist-mono),monospace;color:#9defff}
