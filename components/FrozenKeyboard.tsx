@@ -288,85 +288,20 @@ const BASE_HEIGHT = 0.26;
 const ICON_PLANE_SIZE = KEYCAP_SIZE * KEYCAP_TOP_SCALE * 0.78;
 const PRESS_DEPTH = 0.15;
 
-// Mechanical keyboard sound generated locally with Web Audio.
-// No external MP3 files are required.
-let audioCtx: AudioContext | null = null;
+// Original switch sounds adapted from the MIT-licensed reference portfolio.
+const switchPress = typeof Audio !== "undefined" ? new Audio("/sounds/switch_press.mp3") : null;
+const switchRelease = typeof Audio !== "undefined" ? new Audio("/sounds/switch_release.mp3") : null;
+if (switchPress) switchPress.preload = "auto";
+if (switchRelease) switchRelease.preload = "auto";
 
-function getAudioContext(): AudioContext | null {
-  if (typeof window === "undefined") return null;
+function playSwitchSound(source: HTMLAudioElement | null) {
+  if (!source) return;
   try {
-    if (!audioCtx) {
-      const Ctor = window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor) return null;
-      audioCtx = new Ctor();
-    }
-    return audioCtx;
+    const sound = source.cloneNode(true) as HTMLAudioElement;
+    sound.volume = 0.55;
+    void sound.play().catch(() => {});
   } catch {
-    return null;
-  }
-}
-
-function unlockKeyboardAudio() {
-  const ctx = getAudioContext();
-  if (ctx?.state === "suspended") void ctx.resume().catch(() => {});
-}
-
-function playKeyClick(seed = 0) {
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  const play = () => {
-    try {
-      const now = ctx.currentTime;
-      const variation = ((seed * 17) % 7) / 7;
-      const duration = 0.035;
-      const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
-      const noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
-      const channel = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < length; i++) {
-        const fade = 1 - i / length;
-        channel[i] = (Math.random() * 2 - 1) * fade * fade;
-      }
-      const noise = ctx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 2400 + variation * 900;
-      filter.Q.value = 0.8;
-      const clickGain = ctx.createGain();
-      clickGain.gain.setValueAtTime(0.0001, now);
-      clickGain.gain.exponentialRampToValueAtTime(0.19, now + 0.003);
-      clickGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      noise.connect(filter);
-      filter.connect(clickGain);
-      clickGain.connect(ctx.destination);
-      noise.start(now);
-      noise.stop(now + duration);
-
-      const tone = ctx.createOscillator();
-      const toneGain = ctx.createGain();
-      tone.type = "triangle";
-      tone.frequency.setValueAtTime(145 + variation * 28, now);
-      tone.frequency.exponentialRampToValueAtTime(72, now + 0.055);
-      toneGain.gain.setValueAtTime(0.0001, now);
-      toneGain.gain.exponentialRampToValueAtTime(0.11, now + 0.004);
-      toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-      tone.connect(toneGain);
-      toneGain.connect(ctx.destination);
-      tone.start(now);
-      tone.stop(now + 0.065);
-    } catch {
-      // Audio must never interrupt the 3D scene.
-    }
-  };
-
-  if (ctx.state === "suspended") {
-    void ctx.resume().then(() => {
-      if (ctx.state === "running") play();
-    }).catch(() => {});
-  } else if (ctx.state === "running") {
-    play();
+    // Audio must never interrupt the 3D scene.
   }
 }
 
@@ -518,13 +453,13 @@ function Keycap({
   const handleDown = useCallback(
     (e: { stopPropagation: () => void }) => {
       e.stopPropagation();
-      unlockKeyboardAudio();
+      playSwitchSound(switchPress);
       onHoverChange(true);
       window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: icon.slug }));
     },
     [onHoverChange]
   );
-  const handleUp = useCallback(() => onHoverChange(false), [onHoverChange]);
+  const handleUp = useCallback(() => { onHoverChange(false); playSwitchSound(switchRelease); }, [onHoverChange]);
 
   const iconY = KEYCAP_HEIGHT / 2 + 0.0015;
 
@@ -602,16 +537,9 @@ function Keyboard({ mobile }: { mobile: boolean }) {
     spinRef.current += Math.PI * 2 * dir;
   }, [activeSection, mobile]);
 
-  // Drive global cursor + click SFX from the single Keyboard instance.
   useEffect(() => {
     document.body.style.cursor = hoveredKey ? "pointer" : "auto";
-    if (hoveredKey) {
-      const [row, col] = hoveredKey.split("-").map(Number);
-      playKeyClick(row * COLS + col);
-    }
-    return () => {
-      document.body.style.cursor = "auto";
-    };
+    return () => { document.body.style.cursor = "auto"; };
   }, [hoveredKey]);
 
   useEffect(() => {
