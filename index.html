@@ -149,9 +149,12 @@
   <div class="holo-card">
     <div class="holo-topline"><span class="holo-live"><i></i> PRÉSENCE NUMÉRIQUE</span><button class="holo-minimize" id="holoMinimize" type="button" aria-label="Réduire l'hologramme">−</button></div>
     <div class="holo-visual" id="holoVisual"><div class="holo-ring holo-ring-a"></div><div class="holo-ring holo-ring-b"></div><div class="holo-scan"></div><img src="assets/malang-avatar.webp" alt="Portrait numérique de Malang Kiya Cissé" class="holo-face"><span class="holo-signal">MKC · AI PROFILE</span></div>
-    <div class="holo-copy"><span class="holo-kicker">VOTRE INTERLOCUTEUR</span><strong>Malang Kiya Cissé</strong><p id="holoStatus" aria-live="polite">Bonjour ! Je peux vous présenter mon parcours et mes projets.</p></div>
-    <div class="holo-controls"><button type="button" id="holoSpeak" class="holo-speak"><span class="holo-sound-icon">▶</span> Écouter ma présentation</button><button type="button" id="holoStop" class="holo-stop" disabled aria-label="Arrêter la présentation">■</button></div>
-    <div class="holo-foot"><span>VOIX FRANÇAISE · SYNTHÈSE LOCALE</span><span class="holo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="holo-copy"><span class="holo-kicker">VOTRE INTERLOCUTEUR</span><strong>Malang Kiya Cissé</strong><p id="holoStatus" aria-live="polite">Bonjour ! Posez-moi une question sur mon parcours, mes projets ou mes compétences.</p></div>
+    <div class="holo-quick" aria-label="Questions suggérées"><button type="button" data-holo-question="Présente-toi">Me présenter</button><button type="button" data-holo-question="Quels sont tes projets ?">Mes projets</button><button type="button" data-holo-question="Quelles sont tes compétences ?">Compétences</button></div>
+    <div class="holo-chat" id="holoChat" role="log" aria-live="polite" aria-label="Conversation avec l'hologramme"><div class="holo-message holo-bot">Bonjour ! Je suis l'assistant de présentation de Malang. Que souhaitez-vous savoir ?</div></div>
+    <form class="holo-ask" id="holoAsk"><label class="sr-only" for="holoQuestion">Votre question</label><input id="holoQuestion" name="question" type="text" maxlength="300" placeholder="Posez votre question…" autocomplete="off" required><button type="button" id="holoMic" class="holo-mic" aria-label="Dicter une question" title="Dicter une question">🎙</button><button type="submit" class="holo-send" aria-label="Envoyer la question">↗</button></form>
+    <div class="holo-controls"><button type="button" id="holoSpeak" class="holo-speak"><span class="holo-sound-icon">▶</span> Écouter ma présentation</button><button type="button" id="holoStop" class="holo-stop" disabled aria-label="Arrêter la voix">■</button></div>
+    <div class="holo-foot"><span>ASSISTANT INTERACTIF · FRANÇAIS</span><span class="holo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
   </div>
   <button type="button" class="holo-launch" id="holoLaunch" aria-label="Ouvrir mon hologramme"><span>✦</span> Parler avec mon hologramme</button>
 </aside>
