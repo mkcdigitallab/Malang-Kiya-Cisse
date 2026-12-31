@@ -85,6 +85,7 @@ export default function Reveal({
   return createElement(
     Tag,
     {
+      // eslint-disable-next-line react-hooks/refs -- callback ref is intentionally passed to the polymorphic createElement wrapper.
       ref: setRef,
       className: `reveal ${className}`.trim(),
       style,
