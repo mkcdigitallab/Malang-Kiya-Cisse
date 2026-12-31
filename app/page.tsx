@@ -14,7 +14,7 @@ import ProjectModal, {
 } from "@/components/ProjectModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
-import { SKILL_GROUPS } from "@/lib/skills";
+import SkillDetailsPanel from "@/components/SkillDetailsPanel";
 import type { Lang } from "@/lib/i18n";
 
 const EMAIL = "papac8443@gmail.com";
@@ -172,11 +172,6 @@ export default function Home() {
           >
             {/* Mobile-only 3D centerpiece. Lives inside the hero (scrolls away
                 with it) and takes pointer events so keycaps are tappable. */}
-            {isMobile && (
-              <div className="w-full h-[34vh] mt-12 -mb-4 pointer-events-auto">
-                <FrozenKeyboard mobile />
-              </div>
-            )}
             <div className="mt-2 md:mt-20">
               <p
                 className="text-[11px] uppercase tracking-[0.3em] text-ice-300 mb-5 fade-in-up"
@@ -184,7 +179,7 @@ export default function Home() {
               >
                 {t("hero.greeting")}
               </p>
-              <h1 className="text-[clamp(3.15rem,11.5vw,8.5rem)] font-bold tracking-[-0.045em] text-ice-50 leading-[0.92] whitespace-normal">
+              <h1 className="text-[clamp(3.15rem,11.5vw,8.5rem)] font-bold tracking-[-0.045em] text-ice-50 leading-[1.08] whitespace-normal overflow-visible">
                 <HeroWord text="Malang" delay={120} />
                 <br />
                 <HeroWord text="Kiya Cissé" delay={260} className="text-ice-400" />
@@ -290,28 +285,9 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              {/* Full skill inventory, visible on desktop and mobile. */}
-              <div className="mt-10 md:mt-16 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pointer-events-auto">
-                {SKILL_GROUPS.map((group) => (
-                  <article
-                    key={group.title.fr}
-                    className="rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-5 sm:p-6"
-                  >
-                    <h3 className="text-xs uppercase tracking-[0.2em] text-ice-300 mb-4">
-                      {pick(group.title, lang)}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full border border-ice-700/60 bg-ink-2/70 px-3 py-1.5 text-xs sm:text-sm text-ice-100"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
+              <div className="skill-keyboard-stage mt-8 md:mt-12 pointer-events-auto">
+                {isMobile ? <div className="skill-keyboard-mobile"><FrozenKeyboard mobile /></div> : null}
+                <SkillDetailsPanel />
               </div>
             </div>
           </section>
