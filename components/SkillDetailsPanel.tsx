@@ -1,0 +1,72 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import { ALL_SKILLS } from "@/lib/skills";
+import { useLanguage } from "@/components/LanguageProvider";
+
+type SelectDetail = { slug: string };
+
+export default function SkillDetailsPanel() {
+  const { lang } = useLanguage();
+  const [selected, setSelected] = useState<string | null>(null);
+  const skill = useMemo(() => ALL_SKILLS.find((item) => item.slug === selected) ?? null, [selected]);
+  const projectNames: Record<string, string> = {
+    flexedu: "FlexEdu",
+    "siya-business": "SIYA Business",
+    "signalement-urbain": "Signalement Urbain",
+    "atelier-cafe": "Atelier Café",
+  };
+
+  useEffect(() => {
+    const select = (event: Event) => {
+      const detail = (event as CustomEvent<SelectDetail | string>).detail;
+      const slug = typeof detail === "string" ? detail : detail?.slug;
+      if (slug && ALL_SKILLS.some((item) => item.slug === slug)) setSelected(slug);
+    };
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setSelected(null); return; }
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+      const match = ALL_SKILLS.find((item) => item.key.toLowerCase() === event.key.toLowerCase());
+      if (match) setSelected(match.slug);
+    };
+    window.addEventListener("portfolio:skill-select", select);
+    window.addEventListener("keydown", keydown);
+    return () => {
+      window.removeEventListener("portfolio:skill-select", select);
+      window.removeEventListener("keydown", keydown);
+    };
+  }, []);
+
+  return (
+    <div className="skill-interaction pointer-events-auto">
+      <div className="sr-only" aria-label={lang === "fr" ? "Sélection des technologies" : "Technology selection"}>
+        {ALL_SKILLS.map((item) => (
+          <button key={item.slug} type="button" onClick={() => setSelected(item.slug)} aria-label={item.title}>
+            {item.title}
+          </button>
+        ))}
+      </div>
+      {skill && (
+        <aside className="skill-detail-panel" aria-live="polite" aria-labelledby="skill-detail-title">
+          <button className="skill-detail-close" type="button" onClick={() => setSelected(null)} aria-label={lang === "fr" ? "Fermer le détail" : "Close details"}>
+            <X size={18} />
+          </button>
+          <div className="skill-detail-icon" aria-hidden="true">{skill.path ? <span className="skill-detail-mark" style={{ color: `#${skill.hex}` }}>{skill.title.slice(0, 2)}</span> : <span>{skill.key}</span>}</div>
+          <div className="skill-detail-copy">
+            <p className="skill-detail-category">{skill.category[lang]}{skill.learning ? (lang === "fr" ? " · En apprentissage" : " · Learning") : ""}</p>
+            <h3 id="skill-detail-title">{skill.title}</h3>
+            <p>{skill.description[lang]}</p>
+            {skill.projects.length > 0 && (
+              <div className="skill-used-in">
+                <strong>{lang === "fr" ? "Utilisé dans :" : "Used in:"}</strong>
+                {skill.projects.map((slug) => <Link key={slug} href={`/projets/${slug}`}>{projectNames[slug]}</Link>)}
+              </div>
+            )}
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+}
