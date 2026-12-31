@@ -840,3 +840,8 @@ html[data-language-ready="false"] body{visibility:hidden}
 
 .skill-detail-title{display:flex;align-items:center;gap:.6rem}
 .skill-shortcut{display:inline-grid;place-items:center;min-width:1.55rem;height:1.55rem;padding:0 .35rem;border:1px solid rgba(0,229,255,.32);border-radius:.35rem;background:rgba(0,229,255,.08);font:700 .72rem var(--font-geist-mono),monospace;color:#9defff}
+
+.skill-keyboard-mobile canvas{touch-action:pan-y}
+.skill-keyboard-controls:focus-within{position:fixed;z-index:120;left:1rem;bottom:1rem;width:min(22rem,calc(100vw - 2rem));height:auto;margin:0;padding:.8rem;clip:auto;clip-path:none;overflow:visible;white-space:normal;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;border:1px solid rgba(0,229,255,.35);border-radius:1rem;background:rgba(5,12,26,.96);box-shadow:0 20px 70px rgba(0,0,0,.55)}
+.skill-keyboard-controls button{padding:.55rem .35rem;border:1px solid rgba(166,197,228,.25);border-radius:.55rem;color:#eaf7ff;background:rgba(255,255,255,.06);font-size:.68rem}
+.skill-keyboard-controls button:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
