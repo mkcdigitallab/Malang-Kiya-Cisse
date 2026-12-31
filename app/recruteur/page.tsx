@@ -4,11 +4,11 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Github, Mail } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import { projects } from "@/data/portfolio";
+import { ALL_SKILLS } from "@/lib/skills";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function RecruiterPage() {
   const { t, lang } = useLanguage();
-  const isEn = lang === "en";
   return (
     <div className="site-shell recruiter-mode">
       <SiteNav />
@@ -29,7 +29,7 @@ export default function RecruiterPage() {
         <section className="recruiter-block">
           <h2>{t("recruiter.skills")}</h2>
           <div className="recruiter-list">
-            {["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue.js", "Node.js", "Express", "PHP", "Laravel", "PostgreSQL", "MySQL", "MariaDB", "SQLite", "Sequelize", "Git", "GitHub", "GitLab", "Docker", "Linux", "Nginx", "Swagger / OpenAPI", "LiveKit", "TCMpp"].map((skill) => <span key={skill}>{skill}</span>)}
+            {ALL_SKILLS.map((skill) => <span key={skill.slug}>{skill.title}</span>)}
           </div>
         </section>
 
