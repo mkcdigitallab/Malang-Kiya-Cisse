@@ -52,7 +52,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     const title = path.startsWith("/recruteur")
       ? `${translate("recruiter.title", lang)} | Malang Kiya Cissé`
       : projectTitle
-        ? `${projectTitle.replace(/\\b\\w/g, (letter) => letter.toUpperCase())} | Malang Kiya Cissé`
+        ? `${projectTitle.replace(/\b\w/g, (letter) => letter.toUpperCase())} | Malang Kiya Cissé`
         : lang === "fr"
           ? "Malang Kiya Cissé — Développeur web & mobile full stack"
           : "Malang Kiya Cissé — Full-stack web & mobile developer";
