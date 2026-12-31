@@ -1,66 +1,52 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useParams, notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Layers3 } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import { projects } from "@/data/portfolio";
+import { useLanguage } from "@/components/LanguageProvider";
 
-type ProjectPageProps = {
-  params: Promise<{ slug: string }>;
-};
-
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
-
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) return { title: "Projet introuvable" };
-  return {
-    title: project.title,
-    description: project.summary
-  };
-}
-
-export default async function ProjectDetailPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
+export default function ProjectDetailPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const { t, lang } = useLanguage();
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
-
+  const isEn = lang === "en";
+  const valid = (value: string) => !value.includes("À COMPLÉTER");
+  const description = isEn ? ({
+    flexedu: "FlexEdu brings together courses, lessons, enrolments, assessments, progress tracking and virtual classrooms. It uses a React/Vite frontend and a Node.js, Express and TypeScript API, with Sequelize and MySQL. Live sessions use LiveKit.",
+    "siya-business": "SIYA Business structures an ordering workflow for custom textile and printing: product selection, requests, quotes, mockup approval, production and tracking. The project also includes an administration area.",
+    "signalement-urbain": "The project focuses on a clear reporting flow, structured information and tracking the status of a report. It combines a web interface with business logic built using Laravel.",
+    "atelier-cafe": "A mobile-first experience built for the TCMpp environment: catalogue and search, filters, bestsellers, product details, favourites, cart totals, simulated checkout, order history and phone sign-in. The app consumes a dedicated catalogue API."
+  } as Record<string,string>)[project.slug] : project.description;
   return (
     <div className="site-shell">
       <SiteNav />
       <main className="page-container inner-page">
-        <div className="breadcrumb"><Link href="/#projets">PROJETS</Link> / {project.number} — {project.title.toUpperCase()}</div>
+        <div className="breadcrumb"><Link href="/#projets">{t("projectPage.breadcrumb")}</Link> / {project.number} — {project.title.toUpperCase()}</div>
         <div className="project-detail-header">
           <p className="section-index">{project.number} / {project.category}</p>
           <h1>{project.title}<span className="gradient-text">.</span></h1>
-          <p>{project.description}</p>
+          <p>{description}</p>
           <div className="detail-actions">
-            {project.repository ? <Link className="button-primary" href={project.repository} target="_blank" rel="noreferrer">Voir le dépôt <ArrowUpRight size={15} /></Link> : null}
-            {project.demo ? <Link className="button-secondary" href={project.demo} target="_blank" rel="noreferrer">Voir la démo <ArrowUpRight size={15} /></Link> : <span className="button-secondary">Démo : À COMPLÉTER</span>}
+            {project.repository ? <Link className="button-primary" href={project.repository} target="_blank" rel="noreferrer">{t("projectPage.repository")} <ArrowUpRight size={15} /></Link> : null}
+            {project.demo ? <Link className="button-secondary" href={project.demo} target="_blank" rel="noreferrer">{t("projectPage.demo")} <ArrowUpRight size={15} /></Link> : null}
           </div>
         </div>
 
         <div className="detail-columns">
-          <article className="detail-box">
-            <h2>Mon rôle</h2>
-            <p>{project.role}</p>
-          </article>
-          <article className="detail-box">
-            <h2>Résultat & validation</h2>
-            <p>{project.outcome}</p>
-          </article>
+          {valid(project.role) ? <article className="detail-box"><h2>{t("projectPage.role")}</h2><p>{isEn ? "Project contribution details have not been provided." : project.role}</p></article> : null}
+          {valid(project.outcome) ? <article className="detail-box"><h2>{t("projectPage.outcome")}</h2><p>{isEn ? "Verified outcomes have not been provided." : project.outcome}</p></article> : null}
         </div>
 
         <section aria-labelledby="xray-title">
           <div className="xray-heading">
             <Layers3 color="#00e5ff" size={22} strokeWidth={1.5} />
-            <div><span>RAYON X FULL STACK</span><h2 id="xray-title">Décomposer le projet.</h2></div>
+            <div><span>{t("projectPage.xray")}</span><h2 id="xray-title">{t("projectPage.decompose")}</h2></div>
           </div>
           <div className="xray-grid">
-            {project.layers.map((layer, index) => (
+            {project.layers.filter((layer) => layer.technologies.every(valid)).map((layer, index) => (
               <article className="xray-layer" key={layer.name}>
                 <span className="mono-label">LAYER 0{index + 1}</span>
                 <h3>{layer.name}</h3>
@@ -70,13 +56,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             ))}
           </div>
         </section>
-
-        <div className="notice" style={{ marginTop: 24 }}>
-          Les informations marquées « À COMPLÉTER » attendent une confirmation. Aucun chiffre, rôle, résultat ou lien de démonstration n’a été inventé.
-        </div>
-        <div className="detail-actions">
-          <Link className="button-secondary" href="/#projets"><ArrowLeft size={15} /> Retour aux projets</Link>
-        </div>
+        <div className="detail-actions"><Link className="button-secondary" href="/#projets"><ArrowLeft size={15} /> {t("projectPage.back")}</Link></div>
       </main>
     </div>
   );
