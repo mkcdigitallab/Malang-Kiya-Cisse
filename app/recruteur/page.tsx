@@ -1,58 +1,55 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Download, Github, Mail } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
-import { projects, skillGroups } from "@/data/portfolio";
+"use client";
 
-export const metadata = {
-  title: "Mode recruteur",
-  description: "Une vue synthétique du profil, des projets et des compétences de Malang Kiya Cissé."
-};
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, Github, Mail } from "lucide-react";
+import SiteNav from "@/components/SiteNav";
+import { projects } from "@/data/portfolio";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function RecruiterPage() {
+  const { t, lang } = useLanguage();
+  const isEn = lang === "en";
   return (
     <div className="site-shell recruiter-mode">
       <SiteNav />
       <main className="page-container inner-page recruiter-page">
-        <div className="breadcrumb"><Link href="/">ACCUEIL</Link> / MODE RECRUTEUR</div>
+        <div className="breadcrumb"><Link href="/">{t("recruiter.breadcrumb").split(" / ")[0]}</Link> / {t("recruiter.breadcrumb").split(" / ")[1]}</div>
         <section className="recruiter-intro">
           <div>
-            <p className="section-index">PROFIL PROFESSIONNEL / 01</p>
+            <p className="section-index">{t("recruiter.kicker")}</p>
             <h1>Malang Kiya Cissé</h1>
-            <p>Développeur web et mobile, orientation full stack. Je conçois des applications utiles en reliant interface, logique métier, API et données.</p>
+            <p>{t("recruiter.intro")}</p>
             <div className="recruiter-contact">
-              <Link className="button-primary" href="mailto:papac8443@gmail.com"><Mail size={15} /> Me contacter</Link>
-              <Link className="button-secondary" href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer"><Github size={15} /> GitHub <ArrowUpRight size={13} /></Link>
-              <span className="button-secondary"><Download size={15} /> CV PDF : À COMPLÉTER</span>
+              <Link className="button-primary" href="mailto:papac8443@gmail.com"><Mail size={15} /> {t("recruiter.contact")}</Link>
+              <Link className="button-secondary" href="https://github.com/mkcdigitallab" target="_blank" rel="noreferrer"><Github size={15} /> {t("recruiter.github")} <ArrowUpRight size={13} /></Link>
             </div>
           </div>
         </section>
 
         <section className="recruiter-block">
-          <h2>Compétences utilisées</h2>
+          <h2>{t("recruiter.skills")}</h2>
           <div className="recruiter-list">
-            {skillGroups.flatMap((group) => group.items).map((skill) => <span key={skill}>{skill}</span>)}
+            {["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue.js", "Node.js", "Express", "PHP", "Laravel", "PostgreSQL", "MySQL", "MariaDB", "SQLite", "Sequelize", "Git", "GitHub", "GitLab", "Docker", "Linux", "Nginx", "Swagger / OpenAPI", "LiveKit", "TCMpp"].map((skill) => <span key={skill}>{skill}</span>)}
           </div>
         </section>
 
         <section className="recruiter-block">
-          <h2>Projets sélectionnés</h2>
+          <h2>{t("recruiter.projects")}</h2>
           <div className="recruiter-list">
-            {projects.map((project) => <span key={project.slug}><Link href={`/projets/${project.slug}`}>{project.title}</Link> — {project.category}</span>)}
+            {projects.filter((project) => ["flexedu", "siya-business", "signalement-urbain", "atelier-cafe"].includes(project.slug)).map((project) => <span key={project.slug}><Link href={`/projets/${project.slug}`}>{project.title}</Link> — {project.category}</span>)}
           </div>
         </section>
 
         <section className="recruiter-block">
-          <h2>Formation</h2>
+          <h2>{t("recruiter.education")}</h2>
           <div className="recruiter-list">
-            <span>Sonatel Academy / Orange Digital Center — Développement web et mobile</span>
-            <span>Université Numérique Cheikh Hamidou Kane — Ingénierie logicielle, 2e année</span>
-            <span>Dates des formations : À COMPLÉTER</span>
-            <span>Expériences professionnelles : À COMPLÉTER</span>
+            <span>Sonatel Academy / Orange Digital Center — {t("recruiter.sonatel")}</span>
+            <span>Université Numérique Cheikh Hamidou Kane — {t("recruiter.university")}</span>
           </div>
         </section>
 
         <div className="detail-actions">
-          <Link className="button-secondary" href="/"><ArrowLeft size={15} /> Retour au portfolio interactif</Link>
+          <Link className="button-secondary" href="/"><ArrowLeft size={15} /> {t("recruiter.back")}</Link>
         </div>
       </main>
     </div>
