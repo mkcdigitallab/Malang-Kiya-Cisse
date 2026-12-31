@@ -32,10 +32,12 @@ export const metadata: Metadata = {
     title: "Malang Kiya Cissé — Développeur web & mobile full stack",
     description:
       "Développeur web & mobile full stack: Applications web et mobile, API, bases de données et projets full stack.",
+    images: ["/opengraph-image"],
     type: "website",
     locale: "fr_SN",
     url: "https://malang-kiya-cisse-portfolio-live.onrender.com",
     siteName: "Malang Kiya Cissé",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
