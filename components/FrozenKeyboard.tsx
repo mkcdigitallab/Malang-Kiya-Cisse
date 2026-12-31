@@ -123,13 +123,13 @@ const SECTION_STATES: Record<string, KeyboardState> = {
 // no per-section choreography — the keyboard sits centered with a permanent
 // cinematic idle swing and reacts to taps instead of hover.
 const MOBILE_STATE: KeyboardState = {
-  yaw: Math.PI * 0.16,
-  pitch: Math.PI * 0.2,
-  roll: 0.02,
+  yaw: 0.06,
+  pitch: 0.15,
+  roll: 0,
   posX: 0,
   posY: 0,
   posZ: 0,
-  scale: 1.55,
+  scale: 0.9,
 };
 
 // Track which data-kb-section element is currently most prominent on-screen.
@@ -636,8 +636,8 @@ function Keyboard({ mobile }: { mobile: boolean }) {
     []
   );
   const baseGeom = useMemo(
-    () => createExtrudedBox(BASE_WIDTH, BASE_DEPTH, BASE_HEIGHT, 0.12, 0.02, 1),
-    []
+    () => createExtrudedBox(isMobile ? 1.9 : BASE_WIDTH, isMobile ? 3.75 : BASE_DEPTH, BASE_HEIGHT, 0.12, 0.02, 1),
+    [isMobile]
   );
 
   useEffect(() => {
@@ -725,7 +725,7 @@ export default function FrozenKeyboard({
       // off-axis desktop composition.
       camera={
         mobile
-          ? { position: [0, 2.0, 9.0], fov: 26 }
+          ? { position: [0, 1.2, 8.5], fov: 32 }
           : { position: [1.5, 3.6, 11], fov: 22 }
       }
       dpr={mobile ? [1, 1.5] : [1, 2]}
