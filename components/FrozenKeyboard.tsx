@@ -7,7 +7,6 @@ import {
   Text,
 } from "@react-three/drei";
 import {
-  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -365,14 +364,14 @@ function Keycap({
   // Each key gets its own random frequency + phase, stable across re-renders
   // so every keycap's random bob feels independent (no synchronised wave).
   // Sampled once at mount.
-  const randomBob = useMemo(
-    () => ({
-      freq: 0.6 + Math.random() * 0.6, // 0.6..1.2 Hz-ish
-      phase: Math.random() * Math.PI * 2,
-      threshold: 0.45 + Math.random() * 0.2, // 0.45..0.65 — higher = rarer pop
-    }),
-    []
-  );
+  const randomBob = useMemo(() => {
+    const seed = icon.slug.split("").reduce((value, character) => value * 31 + character.charCodeAt(0), 7);
+    return {
+      freq: 0.6 + (Math.abs(seed) % 60) / 100,
+      phase: (Math.abs(seed * 7) % 628) / 100,
+      threshold: 0.45 + (Math.abs(seed * 13) % 20) / 100,
+    };
+  }, [icon.slug]);
 
   const iconTexture = useMemo(
     () => makeIconTexture(icon.path, icon.hex),
