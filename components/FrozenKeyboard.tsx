@@ -248,33 +248,31 @@ function createExtrudedBox(
   return geometry;
 }
 
-// Render a simple-icons SVG path into a square CanvasTexture.
-function makeIconTexture(
-  svgPath: string,
-  color: string,
-  size = 256
-): THREE.CanvasTexture {
+// Render the official Simple Icons SVG into a crisp CanvasTexture.
+// Rasterising through an SVG viewBox keeps different brand marks centred
+// and prevents the clipping caused by assuming every path has identical bounds.
+function makeIconTexture(svgPath: string, color: string, size = 256): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
   ctx.clearRect(0, 0, size, size);
 
-  const iconTargetSize = Math.round(size * 0.62);
-  const scale = iconTargetSize / 24;
-  ctx.save();
-  ctx.translate(size / 2, size / 2);
-  ctx.scale(scale, scale);
-  ctx.translate(-12, -12);
-  ctx.fillStyle = color;
-  ctx.fill(new Path2D(svgPath));
-  ctx.restore();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  tex.needsUpdate = true;
-  return tex;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${color}" d="${svgPath}"/></svg>`;
+  const image = new Image();
+  image.onload = () => {
+    ctx.clearRect(0, 0, size, size);
+    const inset = Math.round(size * 0.14);
+    ctx.drawImage(image, inset, inset, size - inset * 2, size - inset * 2);
+    texture.needsUpdate = true;
+  };
+  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  texture.needsUpdate = true;
+  return texture;
 }
 
 const SKILLS = SKILLS_GRID;
@@ -292,99 +290,85 @@ const BASE_HEIGHT = 0.26;
 const ICON_PLANE_SIZE = KEYCAP_SIZE * KEYCAP_TOP_SCALE * 0.78;
 const PRESS_DEPTH = 0.15;
 
-// Mechanical keyboard "tock" synthesized on the fly. Mixes a short bandpass-
-// filtered noise burst (the click) with a fast low-frequency thump. One
-// AudioContext per tab, lazily created on first play.
-// Browsers block audio until a real user gesture (click/keydown) — pointerover
-// does not count in Chrome. A one-shot unlock listener resumes the context on
-// the first real interaction so every subsequent hover plays immediately.
+// Mechanical keyboard sound generated locally with Web Audio.
+// No external MP3 files are required.
 let audioCtx: AudioContext | null = null;
-let audioUnlockInstalled = false;
-function installAudioUnlock() {
-  if (audioUnlockInstalled || typeof window === "undefined") return;
-  audioUnlockInstalled = true;
-  const unlock = () => {
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  try {
+    if (!audioCtx) {
+      const Ctor = window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!Ctor) return null;
+      audioCtx = new Ctor();
     }
-    window.removeEventListener("pointerdown", unlock);
-    window.removeEventListener("keydown", unlock);
-    window.removeEventListener("touchstart", unlock);
-  };
-  window.addEventListener("pointerdown", unlock, { once: false });
-  window.addEventListener("keydown", unlock, { once: false });
-  window.addEventListener("touchstart", unlock, { once: false });
+    return audioCtx;
+  } catch {
+    return null;
+  }
 }
-// Two pre-decoded samples (press / release) — pick one at random on each
-// hover for variety. Fetched + decoded once on first play; subsequent hovers
-// just spawn a fresh BufferSource (cheap, can overlap).
-const KEY_SOUND_URLS = [
-  "/sounds/switch_press.mp3",
-  "/sounds/switch_release.mp3",
-] as const;
-const keySoundBuffers: (AudioBuffer | null)[] = [null, null];
-let keySoundsLoading: Promise<void> | null = null;
-function loadKeySounds(ctx: AudioContext): Promise<void> {
-  if (keySoundsLoading) return keySoundsLoading;
-  keySoundsLoading = Promise.all(
-    KEY_SOUND_URLS.map((url, i) =>
-      fetch(url)
-        .then((r) => r.arrayBuffer())
-        .then((buf) => ctx.decodeAudioData(buf))
-        .then((decoded) => {
-          keySoundBuffers[i] = decoded;
-        })
-        .catch(() => {
-          /* keep null; playKeyClick will pick the other sample */
-        })
-    )
-  ).then(() => undefined);
-  return keySoundsLoading;
+
+function unlockKeyboardAudio() {
+  const ctx = getAudioContext();
+  if (ctx?.state === "suspended") void ctx.resume().catch(() => {});
 }
 
 function playKeyClick(seed = 0) {
-  if (typeof window === "undefined") return;
-  try {
-    if (!audioCtx) {
-      const Ctor =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (!Ctor) return;
-      audioCtx = new Ctor();
-      installAudioUnlock();
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const play = () => {
+    try {
+      const now = ctx.currentTime;
+      const variation = ((seed * 17) % 7) / 7;
+      const duration = 0.035;
+      const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
+      const noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const channel = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        const fade = 1 - i / length;
+        channel[i] = (Math.random() * 2 - 1) * fade * fade;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 2400 + variation * 900;
+      filter.Q.value = 0.8;
+      const clickGain = ctx.createGain();
+      clickGain.gain.setValueAtTime(0.0001, now);
+      clickGain.gain.exponentialRampToValueAtTime(0.19, now + 0.003);
+      clickGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      noise.connect(filter);
+      filter.connect(clickGain);
+      clickGain.connect(ctx.destination);
+      noise.start(now);
+      noise.stop(now + duration);
+
+      const tone = ctx.createOscillator();
+      const toneGain = ctx.createGain();
+      tone.type = "triangle";
+      tone.frequency.setValueAtTime(145 + variation * 28, now);
+      tone.frequency.exponentialRampToValueAtTime(72, now + 0.055);
+      toneGain.gain.setValueAtTime(0.0001, now);
+      toneGain.gain.exponentialRampToValueAtTime(0.11, now + 0.004);
+      toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      tone.connect(toneGain);
+      toneGain.connect(ctx.destination);
+      tone.start(now);
+      tone.stop(now + 0.065);
+    } catch {
+      // Audio must never interrupt the 3D scene.
     }
-    const ctx = audioCtx;
-    if (ctx.state === "suspended") {
-      ctx.resume().catch(() => {});
-      return;
-    }
-    const trigger = () => {
-      const available = keySoundBuffers.filter(
-        (b): b is AudioBuffer => b !== null
-      );
-      if (available.length === 0) return;
-      const buffer =
-        available[Math.floor(Math.random() * available.length)];
-      // Per-key playback rate detune (±4%) keeps repeated presses lively.
-      const detune =
-        1 + (((seed * 9301 + 49297) % 233280) / 233280 - 0.5) * 0.08;
-      const src = ctx.createBufferSource();
-      src.buffer = buffer;
-      src.playbackRate.value = detune;
-      const gain = ctx.createGain();
-      gain.gain.value = 0.7;
-      src.connect(gain);
-      gain.connect(ctx.destination);
-      src.start();
-    };
-    if (keySoundBuffers.some((b) => b !== null)) {
-      trigger();
-    } else {
-      loadKeySounds(ctx).then(trigger);
-    }
-  } catch {
-    // Audio failure must never break the 3D scene.
+  };
+
+  if (ctx.state === "suspended") {
+    void ctx.resume().then(() => {
+      if (ctx.state === "running") play();
+    }).catch(() => {});
+  } else if (ctx.state === "running") {
+    play();
   }
 }
 
@@ -536,6 +520,7 @@ function Keycap({
   const handleDown = useCallback(
     (e: { stopPropagation: () => void }) => {
       e.stopPropagation();
+      unlockKeyboardAudio();
       onHoverChange(true);
     },
     [onHoverChange]
@@ -551,9 +536,9 @@ function Keycap({
           geometry={geometry}
           onPointerOver={isMobile ? undefined : handleOver}
           onPointerOut={isMobile ? undefined : handleOut}
-          onPointerDown={isMobile ? handleDown : undefined}
-          onPointerUp={isMobile ? handleUp : undefined}
-          onPointerCancel={isMobile ? handleUp : undefined}
+          onPointerDown={handleDown}
+          onPointerUp={handleUp}
+          onPointerCancel={handleUp}
         >
           <meshPhysicalMaterial
             ref={matRef}
