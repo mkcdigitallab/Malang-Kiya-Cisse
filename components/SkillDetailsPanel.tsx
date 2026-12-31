@@ -30,7 +30,7 @@ export default function SkillDetailsPanel() {
       if (event.key === "Escape") { setSelected(null); return; }
       if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
       const match = ALL_SKILLS.find((item) => item.key.toLowerCase() === event.key.toLowerCase());
-      if (match) setSelected(match.slug);
+      if (match) window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: match.slug }));
     };
     window.addEventListener("portfolio:skill-select", select);
     window.addEventListener("keydown", keydown);
@@ -44,7 +44,7 @@ export default function SkillDetailsPanel() {
     <div className="skill-interaction pointer-events-auto">
       <div className="sr-only" aria-label={lang === "fr" ? "Sélection des technologies" : "Technology selection"}>
         {ALL_SKILLS.map((item, index) => (
-          <button key={item.slug} data-skill-index={index} type="button" onClick={() => setSelected(item.slug)} aria-label={item.title}
+          <button key={item.slug} data-skill-index={index} type="button" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: item.slug }))} aria-label={item.title}
             onKeyDown={(event) => {
               if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)) return;
               event.preventDefault();
