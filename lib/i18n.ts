@@ -29,7 +29,7 @@ export const DICT = {
   nav: {
     aria: { fr: "Sections", en: "Sections" },
     home: { fr: "Accueil", en: "Home" },
-    stack: { fr: "Compétences", en: "Compétences" },
+    stack: { fr: "Compétences", en: "Skills" },
     experience: { fr: "Parcours", en: "Background" },
     project: { fr: "Projet", en: "Project" },
     contact: { fr: "Contact", en: "Contact" },
@@ -87,23 +87,23 @@ export const DICT = {
   },
   contact: {
     kicker: { fr: "contacto", en: "contact" },
-    title: { fr: "Parlons de ton projet.", en: "Let's talk?" },
+    title: { fr: "Parlons de votre projet.", en: "Let's talk?" },
     body: {
-      fr: "Un projet en tête ? Échangeons sur tes idées et tes besoins.",
+      fr: "Vous avez un projet en tête ? Échangeons sur vos idées et vos besoins.",
       en: "If what you've seen interests you, the keyboard is ready for the first message.",
     },
     copyEmail: { fr: "Copier l’adresse", en: "Copy email" },
-    openMail: { fr: "Abrir mail", en: "Open mailto" },
+    openMail: { fr: "Envoyer un email", en: "Open mailto" },
     github: { fr: "GitHub", en: "GitHub" },
     linkedin: { fr: "LinkedIn", en: "LinkedIn" },
     emailToast: { fr: "Adresse copiée", en: "Email copied" },
     footer: {
       fr: "© 2026 Malang Kiya Cissé. Tous droits réservés.",
-      en: "© 2026 Txema Albero. All rights reserved.",
+      en: "© 2026 Malang Kiya Cissé. All rights reserved.",
     },
   },
   keyboard: {
-    taglinfr: {
+    taglines: {
       javascript: {
         fr: "Le point de départ du web moderne, toujours indispensable.",
         en: "Where it all started. Still here, still in charge.",
