@@ -12,6 +12,7 @@ export default function SkillDetailsPanel() {
   const { lang } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
   const skill = useMemo(() => ALL_SKILLS.find((item) => item.slug === selected) ?? null, [selected]);
+  const title = skill && lang === "en" ? skill.title.replace("en apprentissage", "learning") : skill?.title;
   const projectNames: Record<string, string> = {
     flexedu: "FlexEdu",
     "siya-business": "SIYA Business",
@@ -63,7 +64,7 @@ export default function SkillDetailsPanel() {
           <div className="skill-detail-icon" aria-hidden="true">{skill.path ? <svg viewBox="0 0 24 24" role="presentation"><path d={skill.path} fill={`#${skill.hex}`} /></svg> : <span>{skill.key}</span>}</div>
           <div className="skill-detail-copy">
             <p className="skill-detail-category">{skill.category[lang]}{skill.learning ? (lang === "fr" ? " · En apprentissage" : " · Learning") : ""}</p>
-            <h3 id="skill-detail-title">{skill.title}</h3>
+            <h3 id="skill-detail-title">{title}</h3>
             <p>{skill.description[lang]}</p>
             {skill.projects.length > 0 && (
               <div className="skill-used-in">
