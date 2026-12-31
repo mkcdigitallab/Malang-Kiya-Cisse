@@ -362,3 +362,23 @@ footer>div b{color:#9fb1ff}
 [data-theme=light] .holo-card{background:linear-gradient(150deg,rgba(24,39,78,.96),rgba(10,19,43,.97))}
 @media(max-width:600px){.mkc-holo{right:12px;bottom:12px;width:min(270px,calc(100vw - 24px))}.holo-card{padding:11px;border-radius:18px}.holo-visual{width:120px;height:120px}.holo-face{width:90px;height:90px}.holo-copy strong{font-size:15px}.holo-copy p{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.holo-face,.holo-ring,.holo-visual.speaking:after,.holo-visual.speaking .holo-face,.mkc-holo.is-speaking .holo-wave i{animation:none!important}}
+
+
+/* Conversational layer for the MKC hologram */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.holo-quick{position:relative;display:flex;gap:5px;overflow-x:auto;padding:9px 0 5px;scrollbar-width:none}.holo-quick::-webkit-scrollbar{display:none}
+.holo-quick button{flex:0 0 auto;padding:6px 8px;border:1px solid rgba(132,174,255,.22);border-radius:999px;background:rgba(115,151,255,.09);color:#c9d8ff;font:600 8px "DM Sans",sans-serif;cursor:pointer}
+.holo-quick button:hover{background:rgba(115,151,255,.2);border-color:rgba(132,204,255,.5)}
+.holo-chat{position:relative;display:flex;flex-direction:column;gap:7px;max-height:132px;min-height:72px;overflow-y:auto;padding:8px;border:1px solid rgba(142,172,255,.13);border-radius:12px;background:rgba(2,8,22,.35);scrollbar-width:thin;scrollbar-color:rgba(125,157,255,.4) transparent}
+.holo-message{max-width:94%;padding:8px 9px;border-radius:10px;font-size:9px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.holo-bot{align-self:flex-start;background:rgba(104,143,255,.13);border:1px solid rgba(132,166,255,.13);color:#d8e4ff;border-bottom-left-radius:3px}
+.holo-user{align-self:flex-end;background:rgba(111,218,226,.13);border:1px solid rgba(111,218,226,.18);color:#d9fbff;border-bottom-right-radius:3px}
+.holo-ask{position:relative;display:flex;gap:5px;margin-top:7px}
+.holo-ask input{min-width:0;flex:1;height:35px;padding:0 10px;border:1px solid rgba(142,172,255,.22);border-radius:9px;outline:none;background:rgba(255,255,255,.055);color:#eff4ff;font:500 10px "DM Sans",sans-serif}
+.holo-ask input:focus{border-color:#8addeb;box-shadow:0 0 0 2px rgba(116,221,237,.1)}.holo-ask input::placeholder{color:#7889a9}
+.holo-mic,.holo-send{width:35px;height:35px;flex:0 0 35px;border:1px solid rgba(142,172,255,.2);border-radius:9px;background:rgba(255,255,255,.06);color:#dce8ff;cursor:pointer}
+.holo-mic.is-listening{background:rgba(255,105,125,.2);border-color:#ff8295;animation:holoPulse 1s infinite}
+.holo-send{background:linear-gradient(120deg,#91aaff,#78e2ec);border:0;color:#071326;font-size:16px;font-weight:700}
+.holo-controls{margin-top:8px}.holo-speak{height:32px;font-size:9px}
+@keyframes holoPulse{50%{box-shadow:0 0 0 5px rgba(255,105,125,.12)}}
+@media(max-width:600px){.holo-chat{max-height:116px;min-height:60px}.holo-message{font-size:8.5px}.holo-quick button{font-size:7.5px}}
