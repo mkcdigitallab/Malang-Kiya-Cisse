@@ -2,9 +2,9 @@
 
 ## Code et adaptations
 
-Ce portfolio conserve ses contenus, son identité et plusieurs développements propres au projet. Son expérience interactive — notamment le clavier mécanique 3D, la chorégraphie de ses animations, le système de thèmes saisonniers et certains composants associés — est adaptée du dépôt [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio).
+Ce portfolio conserve ses contenus, son identité et plusieurs développements propres au projet. Son expérience interactive — notamment le clavier mécanique 3D, la chorégraphie de ses animations, les sons de switch, le système de thèmes saisonniers et le défilement fluide — est adaptée du dépôt [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio).
 
-Ces éléments ne sont donc pas présentés comme entièrement écrits indépendamment. Les adaptations ont été intégrées et modifiées pour répondre aux besoins de ce portfolio.
+Ces éléments ne sont donc pas présentés comme entièrement écrits indépendamment. Les adaptations ont été intégrées et modifiées pour répondre aux besoins de ce portfolio.\n\nFichiers concernés : `components/FrozenKeyboard.tsx`, `components/SeasonProvider.tsx`, `components/smooth-scroll.tsx`, `public/sounds/switch_press.mp3` et `public/sounds/switch_release.mp3`.
 
 ## Attribution et licence
 
