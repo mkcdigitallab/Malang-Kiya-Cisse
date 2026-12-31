@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -43,15 +44,16 @@ function getServerSnapshot(): Lang {
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (document.documentElement.lang === lang) {
       document.documentElement.dataset.languageReady = "true";
     }
-  }, [lang]);
+  }, [lang, pathname]);
 
   useEffect(() => {
-    const path = window.location.pathname;
+    const path = pathname;
     const projectTitle = path.startsWith("/projets/") ? path.split("/").filter(Boolean).at(-1)?.replaceAll("-", " ") : null;
     const title = path.startsWith("/recruteur")
       ? `${translate("recruiter.title", lang)} | Malang Kiya Cissé`
