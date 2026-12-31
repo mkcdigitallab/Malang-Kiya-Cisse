@@ -835,3 +835,5 @@ body {
 }
 
 html[data-language-ready="false"] body{visibility:hidden}
+
+.skill-detail-icon svg{width:1.8rem;height:1.8rem;display:block;fill:currentColor}
