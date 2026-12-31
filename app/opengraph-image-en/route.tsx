@@ -1,9 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Malang Kiya Cissé — Full-stack web and mobile developer";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
 export function GET() {
   return new ImageResponse(
