@@ -145,14 +145,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-description { max-width: 390px; color: var(--muted); font-size: 13px; margin: 0; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .project-card {
+  --shine-x: 50%; --shine-y: 50%; --rx: 0deg; --ry: 0deg;
   min-height: 300px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
   border: 1px solid rgba(125,157,205,.18); border-radius: 13px; position: relative; overflow: hidden;
   background: linear-gradient(145deg, rgba(18,27,48,.82), rgba(8,12,24,.78));
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.project-card::before { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(120deg, transparent 20%, rgba(0,229,255,.08), rgba(139,92,246,.08), transparent 78%); transition: opacity .25s ease; }
-.project-card:hover { transform: translateY(-5px); border-color: rgba(0,229,255,.48); box-shadow: 0 18px 50px rgba(0,0,0,.2), 0 0 30px rgba(0,229,255,.055); }
+.project-card::before { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at var(--shine-x) var(--shine-y), rgba(0,229,255,.17), transparent 43%), linear-gradient(120deg, transparent 20%, rgba(139,92,246,.08), transparent 78%); transition: opacity .25s ease; }
+.project-card:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px); border-color: rgba(0,229,255,.48); box-shadow: 0 18px 50px rgba(0,0,0,.2), 0 0 30px rgba(0,229,255,.055); }
 .project-card:hover::before { opacity: 1; }
+.project-card { transform-style: preserve-3d; will-change: transform; }
+.spin { animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .project-card-top, .project-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; z-index: 1; }
 .project-number { color: #63738f; font: 10px var(--font-mono); }
 .project-icon { width: 34px; height: 34px; border: 1px solid rgba(0,229,255,.2); color: var(--cyan); display: grid; place-items: center; border-radius: 9px; }

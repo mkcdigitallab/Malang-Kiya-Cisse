@@ -55,7 +55,7 @@ export const projects: PortfolioProject[] = [
     ]
   },
   {
-    slug: "signaIement-urbain",
+    slug: "signalement-urbain",
     number: "03",
     title: "Signalement Urbain",
     category: "Service citoyen · Application web",

@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
+import { Float } from "@react-three/drei";
 import { useReducedMotion } from "motion/react";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -88,7 +89,9 @@ export default function HoloCore() {
         fallback={<div className="holo-fallback" aria-hidden="true" />}
       >
         <Suspense fallback={null}>
-          <CoreMesh reducedMotion={reducedMotion} />
+          <Float speed={reducedMotion ? 0 : 0.35} rotationIntensity={0.08} floatIntensity={0.08}>
+            <CoreMesh reducedMotion={reducedMotion} />
+          </Float>
         </Suspense>
       </Canvas>
       <div className="holo-caption">
