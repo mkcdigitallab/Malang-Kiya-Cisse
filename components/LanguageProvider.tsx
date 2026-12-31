@@ -75,6 +75,9 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "fr" ? "fr_SN" : "en_US");
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
+    const socialImage = new URL(lang === "fr" ? "/opengraph-image" : "/opengraph-image-en", window.location.origin).toString();
+    document.querySelector('meta[property="og:image"]')?.setAttribute("content", socialImage);
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute("content", socialImage);
   }, [lang, pathname]);
 
   const setLang = useCallback((next: Lang) => {
