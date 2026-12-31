@@ -277,6 +277,7 @@ export default function Home() {
               real, legible skills grid with the same taglines. */}
           <section
             data-kb-section="stack"
+            id="competences"
             className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
           >
             <div className="relative md:h-[150vh]">
@@ -309,6 +310,7 @@ export default function Home() {
               same time — giving the "anchored then both disappear" feel. */}
           <section
             data-kb-section="experience"
+            id="parcours"
             className="relative p-6 sm:p-10 md:p-14 pb-24"
           >
             <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
@@ -387,6 +389,7 @@ export default function Home() {
             <section
               key={p.num}
               data-kb-section={p.section}
+              id={p.num === "01" ? "projets" : undefined}
               data-kb-highlights={(p.highlights ?? []).join(",")}
               className="relative py-20 md:min-h-screen flex items-center p-6 sm:p-10 md:p-14 overflow-hidden"
             >
@@ -490,6 +493,7 @@ export default function Home() {
               keyboard on the right has room to bob its random keys. */}
           <section
             data-kb-section="contact"
+            id="contact"
             className="relative py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
           >
             <div className="max-w-xl relative">
