@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
@@ -22,30 +23,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://malang-kiya-cisse-portfolio-live.onrender.com"),
-  title: "Malang Kiya Cissé — Développeur web & mobile full stack",
-  description:
-    "Portfolio interactif de Malang Kiya Cissé, développeur web et mobile full stack. Projets, technologies et parcours.",
-  authors: [{ name: "Malang Kiya Cissé" }],
-  openGraph: {
-    title: "Malang Kiya Cissé — Développeur web & mobile full stack",
-    description:
-      "Développeur web & mobile full stack: Applications web et mobile, API, bases de données et projets full stack.",
-    type: "website",
-    locale: "fr_SN",
-    url: "https://malang-kiya-cisse-portfolio-live.onrender.com",
-    siteName: "Malang Kiya Cissé",
-    images: ["/opengraph-image"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Malang Kiya Cissé — Développeur web & mobile full stack",
-    description:
-      "Développeur web & mobile full stack: Applications web et mobile, API, bases de données et projets full stack.",
-    images: ["/opengraph-image"],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = (await cookies()).get("portfolio-lang")?.value === "en" ? "en" : "fr";
+  const title = lang === "fr"
+    ? "Malang Kiya Cissé — Développeur web & mobile full stack"
+    : "Malang Kiya Cissé — Full-stack web & mobile developer";
+  const description = lang === "fr"
+    ? "Portfolio interactif de Malang Kiya Cissé, développeur web et mobile full stack. Projets, technologies et parcours."
+    : "Interactive portfolio of Malang Kiya Cissé, full-stack web and mobile developer. Projects, technologies and journey.";
+  const image = lang === "fr" ? "/opengraph-image" : "/opengraph-image-en";
+  const url = "https://malang-kiya-cisse-portfolio-live.onrender.com";
+
+  return {
+    metadataBase: new URL(url),
+    title,
+    description,
+    authors: [{ name: "Malang Kiya Cissé" }],
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: lang === "fr" ? "fr_SN" : "en_US",
+      url,
+      siteName: "Malang Kiya Cissé",
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#060e1c",
