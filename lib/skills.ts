@@ -58,7 +58,7 @@ export const SKILLS_GRID: readonly (readonly SkillIcon[])[] = [
   title,
   slug,
   path: icon?.path ?? "",
-  hex: icon?.hex ?? "263238",
+  hex: slug === "livekit" ? "263238" : icon?.hex ?? "263238",
   category: { fr: frCategory, en: enCategory },
   description: { fr: frDescription, en: enDescription },
   projects: [...projects],
