@@ -570,9 +570,11 @@ function Keyboard({ mobile }: { mobile: boolean }) {
       if (detail) setSelectedSkill(detail);
     };
     const onEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedSkill(null); };
+    const onClose = () => setSelectedSkill(null);
     window.addEventListener("portfolio:skill-select", onSelect);
+    window.addEventListener("portfolio:skill-close", onClose);
     window.addEventListener("keydown", onEscape);
-    return () => { window.removeEventListener("portfolio:skill-select", onSelect); window.removeEventListener("keydown", onEscape); };
+    return () => { window.removeEventListener("portfolio:skill-select", onSelect); window.removeEventListener("portfolio:skill-close", onClose); window.removeEventListener("keydown", onEscape); };
   }, []);
 
   useFrame((state, delta) => {
