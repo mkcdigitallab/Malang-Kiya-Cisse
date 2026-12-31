@@ -714,3 +714,18 @@ body {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+
+/* Contact form retained from the previous portfolio. */
+.contact-form{display:grid;gap:14px;margin-top:8px}
+.contact-form label{display:grid;gap:7px;color:var(--ice-200);font-size:12px;letter-spacing:.02em}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid var(--ink-3);border-radius:12px;background:rgba(14,25,44,.72);color:var(--ice-50);padding:12px 14px;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--ice-400);box-shadow:0 0 0 3px rgba(166,197,228,.12)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--ice-500)}
+.button-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:max-content;border:1px solid var(--ice-400);border-radius:999px;background:var(--ice-100);color:var(--background);padding:11px 18px;font-weight:700;font-size:13px;cursor:pointer}
+.button-primary:disabled{opacity:.65;cursor:wait}
+.honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.form-status{min-height:20px;font-size:12px;color:var(--ice-300)}
+.form-status[data-state="error"]{color:#ff9a9a}.form-status[data-state="success"]{color:#9ce5bb}
+.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}

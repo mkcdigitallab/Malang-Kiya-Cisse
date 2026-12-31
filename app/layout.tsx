@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://malang-kiya-cisse-portfolio-live.onrender.com"),
   title: "Malang Kiya Cissé — Développeur web & mobile full stack",
   description:
-    "Portfolio inmersivo de Malang Kiya Cissé — Software Engineer / Tech Lead. Experiencias web 3D con Next.js y React Three Fiber.",
+    "Portfolio interactif de Malang Kiya Cissé, développeur web et mobile full stack. Projets, technologies et parcours.",
   authors: [{ name: "Malang Kiya Cissé" }],
   openGraph: {
     title: "Malang Kiya Cissé — Développeur web & mobile full stack",

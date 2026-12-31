@@ -1,5 +1,5 @@
 // Minimal i18n layer: a single dictionary keyed by dot-path, with each leaf
-// carrying both the ES and EN copy. Consumers read via `useLanguage().t()`
+// carrying both the FR and EN copy. Consumers read via `useLanguage().t()`
 // which resolves the path for the active language. Keeping it flat and
 // co-located (rather than adding a dependency like next-intl) keeps the
 // project tiny and makes the strings easy to audit.
@@ -30,13 +30,13 @@ export const DICT = {
     aria: { fr: "Sections", en: "Sections" },
     home: { fr: "Accueil", en: "Home" },
     stack: { fr: "Compétences", en: "Compétences" },
-    experience: { fr: "Parcours", en: "Experience" },
+    experience: { fr: "Parcours", en: "Background" },
     project: { fr: "Projet", en: "Project" },
     contact: { fr: "Contact", en: "Contact" },
   },
   header: {
     availability: {
-      fr: "Open to opportunities",
+      fr: "Ouvert aux opportunités",
       en: "Open to opportunities",
     },
   },
@@ -44,14 +44,14 @@ export const DICT = {
     greeting: { fr: "Bonjour, je suis", en: "Hi, I am" },
     roleLine: {
       fr: "Développeur web et mobile full stack.",
-      en: "Développeur web et mobile full stack.",
+      en: "Full-stack web and mobile developer.",
     },
     tagline: {
       fr: "Je conçois des applications web et mobiles, du frontend au backend.",
-      en: "Specialised in ERPs and full-stack apps for businesses.",
+      en: "I build web and mobile applications, from frontend to backend.",
     },
-    cv: { fr: "Voir mon CV", en: "Download CV" },
-    hire: { fr: "Me contacter", en: "Contact me" },
+    cv: { fr: "Voir mon CV", en: "View my CV" },
+    hire: { fr: "Me contacter", en: "Get in touch" },
     scroll: { fr: "Faites défiler pour explorer", en: "Scroll to explore" },
     keysHint: {
       fr: "· survolez les touches",
@@ -59,10 +59,10 @@ export const DICT = {
     },
   },
   stack: {
-    title: { fr: "Tech Compétences", en: "Tech Compétences" },
+    title: { fr: "Technologies", en: "Tech Stack" },
     hint: {
       fr: "Survolez une touche pour découvrir la technologie",
-      en: "(hint: hover over a key)",
+      en: "Hover over a key to explore the technology",
     },
     hintMobile: {
       fr: "Les outils que j’utilise pour construire.",
@@ -70,10 +70,10 @@ export const DICT = {
     },
   },
   experience: {
-    title: { fr: "Experience", en: "Experience" },
+    title: { fr: "Parcours", en: "Experience" },
     subtitle: {
       fr: "Formation et progression",
-      en: "My professional journey.",
+      en: "Education and learning journey.",
     },
   },
   projects: {
@@ -152,6 +152,8 @@ export const DICT = {
         fr: "Des outils pour structurer les processus métier.",
         en: "ERP that doesn't make you cry.",
       },
+      mysql: { fr: "Base relationnelle utilisée dans les applications métier.", en: "Relational database used in business applications." },
+      sqlite: { fr: "Base légère et embarquée pour des applications autonomes.", en: "Lightweight embedded database for self-contained apps." },
       postgresql: {
         fr: "Une base relationnelle robuste et fiable.",
         en: "The boring database that always works.",

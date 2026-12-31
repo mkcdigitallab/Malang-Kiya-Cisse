@@ -1,14 +1,14 @@
 import {
   siCss, siDocker, siGit, siHtml5, siJavascript, siNextdotjs, siNodedotjs,
   siMysql, siPhp, siPostgresql, siPython, siReact, siSqlite, siTailwindcss,
-  siTypescript, siVuedotjs
+  siTypescript, siPython
 } from "simple-icons";
 
 export type SkillIcon = { title: string; slug: string; path: string; hex: string };
 
 export const SKILLS_GRID: readonly (readonly SkillIcon[])[] = [
   [siJavascript, siTypescript, siHtml5, siCss, siTailwindcss],
-  [siReact, siNextdotjs, siNodedotjs, siVuedotjs, siPhp],
+  [siReact, siNextdotjs, siNodedotjs, siPython, siPhp],
   [siMysql, siPostgresql, siSqlite, siDocker, siGit],
 ] as const;
 
