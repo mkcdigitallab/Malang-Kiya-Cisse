@@ -15,6 +15,7 @@ import {
   useState,
 } from "react";
 import { useSeason } from "@/components/SeasonProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import * as THREE from "three";
 import { SKILLS_GRID, ALL_SKILLS, type SkillIcon } from "@/lib/skills";
 
@@ -703,12 +704,13 @@ function Keyboard({ mobile }: { mobile: boolean }) {
 }
 
 function KeyboardFallback({ mobile }: { mobile: boolean }) {
+  const { lang } = useLanguage();
   return (
-    <div className={`keyboard-2d-fallback ${mobile ? "keyboard-2d-fallback--mobile" : ""}`} role="group" aria-label="Technology keyboard">
+    <div className={`keyboard-2d-fallback ${mobile ? "keyboard-2d-fallback--mobile" : ""}`} role="group" aria-label={lang === "fr" ? "Clavier des technologies" : "Technology keyboard"}>
       {ALL_SKILLS.map((skill) => (
         <button key={skill.slug} type="button" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: skill.slug }))} aria-label={skill.title}>
           {skill.path ? <span aria-hidden="true" style={{ color: `#${skill.hex}` }}>{skill.title.slice(0, 2)}</span> : null}
-          <small>{skill.title}</small>
+          <small>{lang === "en" ? skill.title.replace("en apprentissage", "learning") : skill.title}</small>
         </button>
       ))}
     </div>
