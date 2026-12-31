@@ -57,7 +57,7 @@ export default function SkillDetailsPanel() {
       </div>
       {skill && (
         <aside className="skill-detail-panel" aria-live="polite" aria-labelledby="skill-detail-title">
-          <button className="skill-detail-close" type="button" onClick={() => setSelected(null)} aria-label={lang === "fr" ? "Fermer le détail" : "Close details"}>
+          <button className="skill-detail-close" type="button" onClick={() => { setSelected(null); window.dispatchEvent(new Event("portfolio:skill-close")); }} aria-label={lang === "fr" ? "Fermer le détail" : "Close details"}>
             <X size={18} />
           </button>
           <div className="skill-detail-icon" aria-hidden="true">{skill.path ? <span className="skill-detail-mark" style={{ color: `#${skill.hex}` }}>{skill.title.slice(0, 2)}</span> : <span>{skill.key}</span>}</div>
