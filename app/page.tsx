@@ -60,7 +60,7 @@ const projects: Project[] = [
   },
 ];
 
-const experiencfr: Array<{
+const experiences: Array<{
   role: Localised; company: string; period: Localised; location: Localised;
   summary: Localised; bullets: Localised[]; stack: string[];
 }> = [

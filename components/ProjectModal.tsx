@@ -32,7 +32,7 @@ type Props = {
   onClose: () => void;
 };
 
-function pick<T>(loc: { es: T; en: T }, lang: Lang): T {
+function pick<T>(loc: { fr: T; en: T }, lang: Lang): T {
   return loc[lang];
 }
 
