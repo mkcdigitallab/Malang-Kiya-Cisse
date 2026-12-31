@@ -766,6 +766,7 @@ export default function FrozenKeyboard({
 }: {
   mobile?: boolean;
 }) {
+  const reducedMotion = useReducedMotionPreference();
   return (
     <Canvas
       fallback={<KeyboardFallback mobile={mobile} />}
