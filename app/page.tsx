@@ -51,8 +51,8 @@ const PROJECT_EN: Record<string, { summary: string; description: string }> = {
 const PROJECT_HIGHLIGHTS: Record<string, string[]> = {
   flexedu: ["react", "typescript", "nodedotjs", "mysql"],
   "siya-business": ["vuedotjs", "php", "tailwindcss"],
-  "signalement-urbain": ["php", "javascript", "html5", "css"],
-  "atelier-cafe": ["javascript", "html5", "css"],
+  "signalement-urbain": ["php", "javascript", "html5", "css3"],
+  "atelier-cafe": ["javascript", "html5", "css3"],
 };
 
 const projects: Project[] = portfolioProjects.map((project, index) => ({
