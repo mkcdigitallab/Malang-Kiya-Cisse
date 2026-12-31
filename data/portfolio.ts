@@ -90,27 +90,3 @@ export const projects: PortfolioProject[] = [
   }
 ];
 
-export const skillGroups = [
-  {
-    title: "Frontend",
-    description: "Technologies utilisées dans les interfaces de projets.",
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vue.js", "Vite"]
-  },
-  {
-    title: "Backend & API",
-    description: "Construction de services et règles métier.",
-    items: ["PHP", "Laravel", "Node.js", "Express", "REST API", "JWT", "Sequelize"]
-  },
-  {
-    title: "Données",
-    description: "Bases relationnelles utilisées ou abordées.",
-    items: ["PostgreSQL", "MySQL", "MariaDB", "SQLite"]
-  },
-  {
-    title: "Outils & livraison",
-    description: "Environnement de développement et qualité.",
-    items: ["Git", "GitHub", "GitLab", "Docker", "Linux", "Nginx", "Swagger / OpenAPI", "Vitest", "CI/CD"]
-  }
-];
-
-export const exploringSkills = ["Next.js", "Three.js", "React Three Fiber", "Tailwind CSS", "Motion"];
