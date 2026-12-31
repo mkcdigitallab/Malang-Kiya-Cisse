@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, notFound } from "next/navigation";
+import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Layers3 } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import { projects } from "@/data/portfolio";
@@ -11,9 +11,22 @@ export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
   const project = projects.find((item) => item.slug === slug);
-  if (!project) notFound();
+  if (!project) return <main className="page-container inner-page"><p>{t("projectPage.notFound")}</p><Link href="/">{t("recruiter.back")}</Link></main>;
   const isEn = lang === "en";
   const valid = (value: string) => !value.includes("À COMPLÉTER");
+  const title = isEn && project.slug === "signalement-urbain" ? "Urban Reporting" : project.title;
+  const category = isEn ? ({
+    "Éducation · Plateforme full stack": "Education · Full-stack platform",
+    "Commerce · Application métier": "Commerce · Business application",
+    "Service citoyen · Application web": "Civic service · Web application",
+    "Mobile · Mini-app TCMPP": "Mobile · TCMpp mini-app",
+  } as Record<string, string>)[project.category] ?? project.category : project.category;
+  const layerName = (name: string) => isEn ? ({ "Interface": "Interface", "API / métier": "API / business logic", "Données": "Data" } as Record<string, string>)[name] ?? name : name;
+  const layerDescription = (name: string) => isEn ? ({
+    "Interface": "User interface and application workflows.",
+    "API / métier": "Application services and business rules.",
+    "Données": "Relational data persistence and storage.",
+  } as Record<string, string>)[name] ?? name : name;
   const description = isEn ? ({
     flexedu: "FlexEdu brings together courses, lessons, enrolments, assessments, progress tracking and virtual classrooms. It uses a React/Vite frontend and a Node.js, Express and TypeScript API, with Sequelize and MySQL. Live sessions use LiveKit.",
     "siya-business": "SIYA Business structures an ordering workflow for custom textile and printing: product selection, requests, quotes, mockup approval, production and tracking. The project also includes an administration area.",
@@ -24,10 +37,10 @@ export default function ProjectDetailPage() {
     <div className="site-shell">
       <SiteNav />
       <main className="page-container inner-page">
-        <div className="breadcrumb"><Link href="/#projets">{t("projectPage.breadcrumb")}</Link> / {project.number} — {project.title.toUpperCase()}</div>
+        <div className="breadcrumb"><Link href="/#projets">{t("projectPage.breadcrumb")}</Link> / {project.number} — {title.toUpperCase()}</div>
         <div className="project-detail-header">
-          <p className="section-index">{project.number} / {project.category}</p>
-          <h1>{project.title}<span className="gradient-text">.</span></h1>
+          <p className="section-index">{project.number} / {category}</p>
+          <h1>{title}<span className="gradient-text">.</span></h1>
           <p>{description}</p>
           <div className="detail-actions">
             {project.repository ? <Link className="button-primary" href={project.repository} target="_blank" rel="noreferrer">{t("projectPage.repository")} <ArrowUpRight size={15} /></Link> : null}
@@ -49,8 +62,8 @@ export default function ProjectDetailPage() {
             {project.layers.filter((layer) => layer.technologies.every(valid)).map((layer, index) => (
               <article className="xray-layer" key={layer.name}>
                 <span className="mono-label">LAYER 0{index + 1}</span>
-                <h3>{layer.name}</h3>
-                <p>{layer.description}</p>
+                <h3>{layerName(layer.name)}</h3>
+                <p>{layerDescription(layer.name)}</p>
                 <div className="skill-list">{layer.technologies.map((technology) => <span className="skill-chip" key={technology}>{technology}</span>)}</div>
               </article>
             ))}
