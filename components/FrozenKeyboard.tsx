@@ -245,7 +245,7 @@ function createExtrudedBox(
 // Render the official Simple Icons SVG into a crisp CanvasTexture.
 // Rasterising through an SVG viewBox keeps different brand marks centred
 // and prevents the clipping caused by assuming every path has identical bounds.
-function makeLabelTexture(label: string, size = 256): THREE.CanvasTexture {
+function makeLabelTexture(label: string): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 128;
