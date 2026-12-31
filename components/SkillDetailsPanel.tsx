@@ -42,7 +42,7 @@ export default function SkillDetailsPanel() {
 
   return (
     <div className="skill-interaction pointer-events-auto">
-      <div className="sr-only" aria-label={lang === "fr" ? "Sélection des technologies" : "Technology selection"}>
+      <div className="sr-only skill-keyboard-controls" role="group" aria-label={lang === "fr" ? "Sélection des technologies" : "Technology selection"}>
         {ALL_SKILLS.map((item, index) => (
           <button key={item.slug} data-skill-index={index} type="button" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:skill-select", { detail: item.slug }))} aria-label={item.title}
             onKeyDown={(event) => {
