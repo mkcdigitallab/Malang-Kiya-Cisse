@@ -520,6 +520,7 @@ function Keycap({
         <Text position={[0, iconY + 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.055} color="#172033" anchorX="center" anchorY="middle" maxWidth={0.34} textAlign="center">
           {icon.path && !["express", "php", "mysql", "sql", "rest-api", "jwt", "cicd", "tcmpp"].includes(icon.slug) ? "" : icon.title}
         </Text>
+        {hovered ? <Text position={[0, KEYCAP_HEIGHT / 2 + 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.06} color="#0b1829" anchorX="center" anchorY="middle" maxWidth={0.38} textAlign="center">{icon.title}</Text> : null}
       </group>
     </group>
   );
