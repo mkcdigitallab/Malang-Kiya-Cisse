@@ -5,7 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -23,29 +23,32 @@ type LanguageCtx = {
 };
 
 const Ctx = createContext<LanguageCtx | null>(null);
-
 const STORAGE_KEY = "portfolio-lang";
+const CHANGE_EVENT = "portfolio:language-change";
 
-// Inlined in <head> before hydration so the document lang attribute matches
-// the user's stored preference (avoids FOUC and wrong screen-reader lang).
-export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;if(l!=="fr"){document.documentElement.dataset.languageReady="false";}}else{document.documentElement.dataset.languageReady="true";}}catch(e){}})();`;
+export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;if(l!=="fr"){document.documentElement.dataset.languageReady="false";}}else{document.documentElement.dataset.languageReady="true";}}catch(e){document.documentElement.dataset.languageReady="true";}})();`;
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(CHANGE_EVENT, onChange);
+}
+
+function getSnapshot(): Lang {
+  return document.documentElement.lang === "en" ? "en" : "fr";
+}
+
+function getServerSnapshot(): Lang {
+  return DEFAULT_LANG;
+}
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    // Sync React state with whatever the boot script already applied to the
-    // <html> element. No-op if the boot script didn't find a stored pref.
-    const domLang = document.documentElement.lang;
-    if (
-      (domLang === "fr" || domLang === "en") &&
-      domLang !== lang
-    ) {
-      setLangState(domLang);
+    if (document.documentElement.lang === lang) {
+      document.documentElement.dataset.languageReady = "true";
     }
-    document.documentElement.dataset.languageReady = "true";
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     const path = window.location.pathname;
@@ -67,20 +70,20 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "fr" ? "fr_SN" : "en_US");
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "fr" ? "fr_SN" : "en_US");
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     document.documentElement.lang = next;
     document.documentElement.dataset.languageReady = "true";
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore — state still updates in-memory.
+      // The active document language still changes when storage is unavailable.
     }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 
   const t = useCallback((path: TranslationKey) => translate(path, lang), [lang]);
@@ -91,7 +94,6 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
 export function useLanguage(): LanguageCtx {
   const ctx = useContext(Ctx);
   if (!ctx) {
-    // Safe fallback outside the provider: default language, no-op setter.
     return {
       lang: DEFAULT_LANG,
       setLang: () => {},
