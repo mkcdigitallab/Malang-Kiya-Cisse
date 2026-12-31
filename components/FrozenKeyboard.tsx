@@ -249,6 +249,29 @@ function createExtrudedBox(
 // Render the official Simple Icons SVG into a crisp CanvasTexture.
 // Rasterising through an SVG viewBox keeps different brand marks centred
 // and prevents the clipping caused by assuming every path has identical bounds.
+function makeLabelTexture(label: string, size = 256): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+  ctx.clearRect(0, 0, 512, 128);
+  let fontSize = 62;
+  ctx.font = `700 ${fontSize}px Arial, sans-serif`;
+  while (ctx.measureText(label).width > 476 && fontSize > 24) {
+    fontSize -= 2;
+    ctx.font = `700 ${fontSize}px Arial, sans-serif`;
+  }
+  ctx.fillStyle = "#172033";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, 256, 64, 476);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function makeIconTexture(svgPath: string, color: string, size = 256): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = size;
@@ -377,6 +400,8 @@ function Keycap({
     () => makeIconTexture(icon.path, icon.hex),
     [icon.path, icon.hex]
   );
+  const labelTexture = useMemo(() => makeLabelTexture(icon.title), [icon.title]);
+  const showLegend = !icon.path || ["express", "php", "mysql", "sql", "rest-api", "jwt", "cicd", "tcmpp"].includes(icon.slug);
 
   // Stable THREE.Color objects so useFrame can lerp in place (no garbage
   // per-tick). Recomputed whenever the season accent changes.
@@ -392,7 +417,7 @@ function Keycap({
 
   useEffect(() => {
     return () => iconTexture.dispose();
-  }, [iconTexture]);
+  }, [iconTexture, labelTexture]);
 
   useFrame((state) => {
     if (!pressRef.current) return;
@@ -505,11 +530,11 @@ function Keycap({
           />
         </mesh>
         {icon.path ? <mesh
-          position={[0, iconY, 0]}
+          position={[0, iconY, -0.075]}
           rotation={[-Math.PI / 2, 0, 0]}
           raycast={() => null}
         >
-          <planeGeometry args={[ICON_PLANE_SIZE, ICON_PLANE_SIZE]} />
+          <planeGeometry args={[ICON_PLANE_SIZE * 0.78, ICON_PLANE_SIZE * 0.78]} />
           <meshBasicMaterial
             map={iconTexture}
             transparent
@@ -517,10 +542,14 @@ function Keycap({
             toneMapped={false}
           />
         </mesh> : null}
-        <Text position={[0, iconY + 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.055} color="#172033" anchorX="center" anchorY="middle" maxWidth={0.34} textAlign="center">
-          {icon.path && !["express", "php", "mysql", "sql", "rest-api", "jwt", "cicd", "tcmpp"].includes(icon.slug) ? "" : icon.title}
-        </Text>
-        {hovered ? <Text position={[0, KEYCAP_HEIGHT / 2 + 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.06} color="#0b1829" anchorX="center" anchorY="middle" maxWidth={0.38} textAlign="center">{icon.title}</Text> : null}
+        {showLegend || hovered ? <mesh
+          position={[0, iconY + 0.008, 0.12]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          raycast={() => null}
+        >
+          <planeGeometry args={[0.32, 0.07]} />
+          <meshBasicMaterial map={labelTexture} transparent depthWrite={false} toneMapped={false} />
+        </mesh> : null}
       </group>
     </group>
   );
