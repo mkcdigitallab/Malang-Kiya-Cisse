@@ -374,7 +374,7 @@ function Keycap({
   );
 
   const iconTexture = useMemo(
-    () => makeIconTexture(icon.path, `#${icon.hex}`),
+    () => makeIconTexture(icon.path, icon.hex),
     [icon.path, icon.hex]
   );
 
