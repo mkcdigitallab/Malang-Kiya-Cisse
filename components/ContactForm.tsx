@@ -2,10 +2,12 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type FormState = "idle" | "sending" | "success" | "error";
 
 export default function ContactForm() {
+  const { t, lang } = useLanguage();
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
 
@@ -13,49 +15,46 @@ export default function ContactForm() {
     event.preventDefault();
     setState("sending");
     setMessage("");
-
     const form = event.currentTarget;
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
+    const payload = Object.fromEntries(new FormData(form).entries());
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ ...payload, lang }),
       });
       const result = await response.json() as { message?: string };
-
-      if (!response.ok) throw new Error(result.message ?? "L’envoi a échoué. Réessaie plus tard.");
+      if (!response.ok) throw new Error(result.message ?? t("form.failed"));
       form.reset();
       setState("success");
-      setMessage(result.message ?? "Message envoyé. Merci pour ton contact.");
+      setMessage(result.message ?? t("form.success"));
     } catch (error) {
       setState("error");
-      setMessage(error instanceof Error ? error.message : "Une erreur est survenue.");
+      setMessage(error instanceof Error ? error.message : t("form.unexpected"));
     }
   }
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <label>
-        Ton nom
-        <input name="name" autoComplete="name" minLength={2} maxLength={80} required placeholder="Nom et prénom" />
+        {t("form.name")}
+        <input name="name" autoComplete="name" minLength={2} maxLength={80} required placeholder={t("form.namePlaceholder")} />
       </label>
       <label>
-        Ton adresse email
-        <input name="email" type="email" autoComplete="email" maxLength={254} required placeholder="toi@exemple.com" />
+        {t("form.email")}
+        <input name="email" type="email" autoComplete="email" maxLength={254} required placeholder={t("form.emailPlaceholder")} />
       </label>
       <label>
-        Ton message
-        <textarea name="message" minLength={10} maxLength={3000} required placeholder="Parle-moi de ton projet ou de ton opportunité…" />
+        {t("form.message")}
+        <textarea name="message" minLength={10} maxLength={3000} required placeholder={t("form.messagePlaceholder")} />
       </label>
       <label className="honeypot" aria-hidden="true">
-        Ne pas remplir
+        {t("form.website")}
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <button className="button-primary" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? <><LoaderCircle size={15} className="spin" /> Envoi en cours</> : <>Envoyer le message <ArrowUpRight size={15} /></>}
+        {state === "sending" ? <><LoaderCircle size={15} className="spin" /> {t("form.sending")}</> : <>{t("form.submit")} <ArrowUpRight size={15} /></>}
       </button>
       <p className="form-status" data-state={state} aria-live="polite">{message}</p>
     </form>
