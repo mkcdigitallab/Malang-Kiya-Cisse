@@ -2,12 +2,15 @@
 
 import { ReactLenis } from "lenis/react";
 import type { ReactNode } from "react";
+import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
 // Wraps the document scroll in Lenis for inertial smooth-scrolling, the same
 // "premium" feel Naresh's portfolio uses. `root` makes Lenis hijack window
 // scroll instead of a child container, so window.scrollY values stay correct
 // for our IntersectionObserver-based section tracking.
 export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const reducedMotion = useReducedMotionPreference();
+  if (reducedMotion) return <>{children}</>;
   return (
     <ReactLenis
       root
