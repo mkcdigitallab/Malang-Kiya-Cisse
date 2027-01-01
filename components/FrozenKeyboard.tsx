@@ -778,9 +778,13 @@ export default function FrozenKeyboard({
     observer.observe(section);
     return () => observer.disconnect();
   }, [mobile]);
-  if (hideForTechnologies && !mobile) return null;
   return (
+    <div
+      className={`frozen-keyboard-layer${hideForTechnologies && !mobile ? " is-muted" : ""}`}
+      aria-hidden={hideForTechnologies && !mobile}
+    >
     <Canvas
+      frameloop={hideForTechnologies && !mobile ? "never" : "always"}
       fallback={<KeyboardFallback mobile={mobile} />}
       // Portrait gets a pulled-back, centered, less top-down camera so the
       // keyboard reads as a front-facing hero centerpiece instead of the
@@ -846,7 +850,7 @@ export default function FrozenKeyboard({
       />
 
       <Keyboard mobile={mobile} reducedMotion={reducedMotion} />
-
     </Canvas>
+    </div>
   );
 }
