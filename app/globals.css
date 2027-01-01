@@ -850,3 +850,59 @@ html[data-language-ready="false"] body{visibility:hidden}
 .recruiter-list>span:has(small){display:grid;gap:.18rem}
 .recruiter-list>span small{font:500 .58rem var(--font-geist-mono),monospace;letter-spacing:.04em;color:#80ddec}
 .skill-detail-status{font:600 .6rem var(--font-geist-mono),monospace;letter-spacing:.1em;text-transform:uppercase;color:#a8bdd0}
+
+
+/* Frontal HTML keyboard — Technologies only */
+.tech-board{width:100%;max-width:1400px;margin:0 auto;pointer-events:auto}
+.tech-rows{display:grid;gap:1.15rem}
+.tech-category{--tech-accent:#8eb7e5;--tech-tint:rgba(108,157,210,.13)}
+.tech-category-1{--tech-accent:#9fc5bb;--tech-tint:rgba(104,166,147,.13)}
+.tech-category-2{--tech-accent:#c5b2e5;--tech-tint:rgba(154,126,196,.13)}
+.tech-category-3{--tech-accent:#d9b88e;--tech-tint:rgba(190,145,91,.13)}
+.tech-category-title{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;color:var(--ice-100);font-size:.86rem;font-weight:650;letter-spacing:.025em}
+.tech-category-title span{font:600 .65rem var(--font-geist-mono),monospace;color:var(--tech-accent);letter-spacing:.1em}
+.tech-key-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.55rem}
+.tech-key{min-width:0;min-height:112px;padding:0;border:1px solid color-mix(in srgb,var(--tech-accent) 33%,transparent);border-radius:13px;background:linear-gradient(155deg,rgba(255,255,255,.09),var(--tech-tint) 62%,rgba(0,0,0,.16));box-shadow:0 6px 0 rgba(0,0,0,.38),0 10px 22px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.13);color:var(--ice-50);cursor:pointer;transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease,background .13s ease}
+.tech-key:hover{transform:translateY(-2px);border-color:var(--tech-accent);box-shadow:0 8px 0 rgba(0,0,0,.36),0 13px 25px rgba(0,0,0,.22)}
+.tech-key:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.42),inset 0 2px 5px rgba(0,0,0,.25)}
+.tech-key.is-selected{transform:translateY(3px);border-color:var(--tech-accent);background:linear-gradient(155deg,color-mix(in srgb,var(--tech-accent) 19%,var(--ink-1)),var(--tech-tint));box-shadow:0 2px 0 rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--tech-accent) 30%,transparent),0 0 22px color-mix(in srgb,var(--tech-accent) 15%,transparent)}
+.tech-key-face{display:flex;min-height:110px;height:100%;padding:.65rem .3rem .55rem;align-items:center;justify-content:center;flex-direction:column;gap:.4rem}
+.tech-key-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px}
+.tech-key-icon svg{display:block;width:36px;height:36px;max-width:100%;max-height:100%}
+.tech-key-generic{width:36px;height:36px;fill:none;stroke:var(--tech-accent,#a6c5e4);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tech-key-name{display:block;width:100%;font-size:clamp(.7rem,.88vw,.84rem);font-weight:650;line-height:1.2;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.tech-learning-badge{display:inline-block;max-width:100%;padding:.12rem .32rem;border-radius:99px;background:rgba(225,185,110,.13);color:#e6c68e;font-size:.57rem;line-height:1.2;text-align:center}
+.tech-detail{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:start;gap:1rem;margin:1.15rem auto 0;padding:1.1rem 1.25rem;border:1px solid rgba(142,183,229,.32);border-radius:16px;background:linear-gradient(130deg,rgba(13,28,50,.94),rgba(7,17,32,.96));box-shadow:0 16px 40px rgba(0,0,0,.25);color:var(--ice-100)}
+.tech-detail-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:rgba(255,255,255,.07)}
+.tech-detail-icon svg{width:34px;height:34px;fill:none;stroke:var(--ice-100);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tech-detail-body h3{margin:0;color:var(--ice-50);font-size:1.15rem;font-weight:700}
+.tech-detail-category{margin:.12rem 0 .45rem;color:var(--ice-400);font-size:.75rem}
+.tech-detail-body>p:not(.tech-detail-category){margin:0;color:var(--ice-200);font-size:.9rem;line-height:1.55}
+.tech-detail-projects{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem;font-size:.76rem}
+.tech-detail-projects strong{color:var(--ice-400);margin-right:.15rem}
+.tech-detail-projects a{padding:.2rem .5rem;border:1px solid rgba(166,197,228,.2);border-radius:99px;color:var(--ice-100);text-decoration:none}
+.tech-detail-projects a:hover{border-color:var(--ice-400)}
+.tech-detail-close{width:30px;height:30px;border:1px solid rgba(166,197,228,.25);border-radius:50%;color:var(--ice-200);font-size:1.3rem;line-height:1}
+@media(max-width:1100px){.tech-key-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tech-key{min-height:105px}.tech-key-face{min-height:103px}}
+@media(max-width:600px){
+ #competences{scroll-margin-top:5.5rem;padding-top:6.7rem;padding-bottom:8rem}
+ #competences h2{font-size:clamp(2.8rem,13vw,4.4rem)}
+ #competences .tech-rows{gap:1rem}
+ .tech-category-title{font-size:.78rem;margin-bottom:.45rem}
+ .tech-key-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+ .tech-key{min-height:88px;border-radius:10px}
+ .tech-key-face{min-height:86px;padding:.4rem .15rem;gap:.25rem}
+ .tech-key-icon{width:34px;height:34px;flex-basis:34px}
+ .tech-key-icon svg,.tech-key-generic{width:31px;height:31px}
+ .tech-key-name{font-size:clamp(.68rem,2.8vw,.78rem);line-height:1.15}
+ .tech-learning-badge{font-size:.5rem}
+ .tech-detail{position:fixed;z-index:140;left:.65rem;right:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom));grid-template-columns:38px minmax(0,1fr) 26px;gap:.65rem;margin:0;padding:.75rem;border-radius:14px;max-height:34vh;overflow:auto;box-shadow:0 15px 55px rgba(0,0,0,.6)}
+ .tech-detail-icon{width:36px;height:36px;border-radius:9px}
+ .tech-detail-icon svg{width:25px;height:25px}
+ .tech-detail-body h3{font-size:1rem}
+ .tech-detail-body>p:not(.tech-detail-category){font-size:.78rem}
+ .tech-detail-projects{font-size:.68rem;margin-top:.45rem}
+ .tech-detail-close{width:26px;height:26px}
+}
+@media(max-width:360px){.tech-key-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tech-key{transition:none}}
