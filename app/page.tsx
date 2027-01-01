@@ -189,9 +189,9 @@ export default function Home() {
                 {t("hero.greeting")}
               </p>
               <h1 className="text-[clamp(3.15rem,11.5vw,8.5rem)] font-bold tracking-[-0.045em] text-ice-50 leading-[1.08] whitespace-normal overflow-visible">
-                <HeroWord text="Malang" delay={120} />
+                <HeroWord text="Malang Kiya" delay={120} />
                 <br />
-                <HeroWord text="Kiya Cissé" delay={260} className="text-ice-400" />
+                <HeroWord text="Cissé" delay={260} className="text-ice-400" />
               </h1>
               <p
                 className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl leading-relaxed fade-in-up"
