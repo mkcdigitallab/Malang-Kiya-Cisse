@@ -27,7 +27,7 @@ const Ctx = createContext<LanguageCtx | null>(null);
 const STORAGE_KEY = "portfolio-lang";
 const CHANGE_EVENT = "portfolio:language-change";
 
-export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||(document.cookie.match(/(?:^|; )portfolio-lang=(fr|en)/)||[])[1];var ok=${JSON.stringify(LANGUAGES)};document.documentElement.lang=l&&ok.indexOf(l)>-1?l:"fr";}catch(e){document.documentElement.lang="fr";}document.documentElement.dataset.languageReady="true";})();`;
+export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||(document.cookie.match(/(?:^|; )portfolio-lang=(fr|en)/)||[])[1];var ok=${JSON.stringify(LANGUAGES)};document.documentElement.lang=l&&ok.indexOf(l)>-1?l:"fr";}catch(e){document.documentElement.lang="fr";}})();`
 
 function subscribe(onChange: () => void) {
   window.addEventListener(CHANGE_EVENT, onChange);
@@ -45,12 +45,6 @@ function getServerSnapshot(): Lang {
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const pathname = usePathname();
-
-  useEffect(() => {
-    if (document.documentElement.lang === lang) {
-      document.documentElement.dataset.languageReady = "true";
-    }
-  }, [lang]);
 
   useEffect(() => {
     const path = pathname;
@@ -82,7 +76,6 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
 
   const setLang = useCallback((next: Lang) => {
     document.documentElement.lang = next;
-    document.documentElement.dataset.languageReady = "true";
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
