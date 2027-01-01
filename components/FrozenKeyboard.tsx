@@ -767,6 +767,18 @@ export default function FrozenKeyboard({
   mobile?: boolean;
 }) {
   const reducedMotion = useReducedMotionPreference();
+  const [hideForTechnologies, setHideForTechnologies] = useState(false);
+  useEffect(() => {
+    if (mobile) return;
+    const section = document.querySelector<HTMLElement>('[data-kb-section="stack"]');
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setHideForTechnologies(entry.isIntersecting && entry.intersectionRatio > 0.12);
+    }, { threshold: [0, 0.12, 0.25, 0.5] });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [mobile]);
+  if (hideForTechnologies && !mobile) return null;
   return (
     <Canvas
       fallback={<KeyboardFallback mobile={mobile} />}
