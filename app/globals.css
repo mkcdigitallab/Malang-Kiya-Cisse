@@ -910,3 +910,9 @@ body {
 }
 @media(max-width:360px){.tech-key-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.tech-key{transition:none}}
+
+/* Keep the 3D keyboard mounted while switching sections: fade it instead of
+   destroying and recreating the WebGL canvas on every observer threshold. */
+.frozen-keyboard-layer{width:100%;height:100%;opacity:1;visibility:visible;transition:opacity 360ms ease,visibility 0s linear;}
+.frozen-keyboard-layer.is-muted{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 360ms ease,visibility 0s linear 360ms;}
+@media(prefers-reduced-motion:reduce){.frozen-keyboard-layer,.frozen-keyboard-layer.is-muted{transition:none}}
