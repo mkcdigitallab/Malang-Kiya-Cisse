@@ -60,12 +60,12 @@ export const DICT = {
   stack: {
     title: { fr: "Technologies", en: "Tech Stack" },
     hint: {
-      fr: "Survolez une touche pour découvrir la technologie",
-      en: "Hover over a key to explore the technology",
+      fr: "Cliquez sur une touche pour découvrir la technologie",
+      en: "Click a key to explore the technology",
     },
     hintMobile: {
-      fr: "Les outils que j’utilise pour construire.",
-      en: "The tools I build with.",
+      fr: "Cliquez sur une touche pour découvrir la technologie.",
+      en: "Click a key to explore the technology.",
     },
   },
   experience: {
