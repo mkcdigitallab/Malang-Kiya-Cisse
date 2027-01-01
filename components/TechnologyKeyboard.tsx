@@ -43,7 +43,7 @@ export default function TechnologyKeyboard() {
         <h3 className="tech-category-title"><span>{String(row + 1).padStart(2, "0")}</span>{group[lang]}</h3>
         <div className="tech-key-grid">
           {ALL_SKILLS.slice(row * 8, row * 8 + 8).map((item) => {
-            const title = item.title.replace(/\\s*\\(en apprentissage\\)/i, "");
+            const title = item.title.replace(/\s*\(en apprentissage\)/i, "");
             const selectedNow = selected === item.slug;
             const generic = ["sql", "rest-api", "jwt", "cicd", "tcmpp"].includes(item.slug);
             return <button key={item.slug} type="button" className={`tech-key ${selectedNow ? "is-selected" : ""}`} aria-pressed={selectedNow} onClick={() => { if (selectedNow) { setSelected(null); play(releaseAudio); } else { setSelected(item.slug); play(pressAudio); } }}>
@@ -60,7 +60,7 @@ export default function TechnologyKeyboard() {
     {skill ? <aside className="tech-detail" aria-live="polite">
       <div className="tech-detail-icon">{skill.path && !["sql","rest-api","jwt","cicd","tcmpp"].includes(skill.slug) ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={skill.path} fill={`#${skill.hex}`} /></svg> : <GenericIcon kind={skill.slug} />}</div>
       <div className="tech-detail-body">
-        <h3>{skill.title.replace(/\\s*\\(en apprentissage\\)/i, "")}</h3>
+        <h3>{skill.title.replace(/\s*\(en apprentissage\)/i, "")}</h3>
         <p className="tech-detail-category">{skill.category[lang]}</p>
         <p>{skill.description[lang]}</p>
         <div className="tech-detail-projects"><strong>{lang === "fr" ? "Projets" : "Projects"}</strong>
