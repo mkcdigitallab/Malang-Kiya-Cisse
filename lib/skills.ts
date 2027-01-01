@@ -48,8 +48,8 @@ const catalog = [
   ["Swagger / OpenAPI", "swagger", "Infra et mobile", "Infrastructure and mobile", "Documentation interactive des API.", "Interactive API documentation.", ["flexedu"], "2", siSwagger],
   ["CI/CD", "cicd", "Infra et mobile", "Infrastructure and mobile", "Tests et déploiement automatisés.", "Automated testing and deployment.", ["flexedu"], "3", null],
   ["TCMpp", "tcmpp", "Infra et mobile", "Infrastructure and mobile", "Plateforme de mini-applications de Tencent (WXML, WXSS).", "Tencent's mini-program platform (WXML, WXSS).", ["atelier-cafe"], "4", null],
-  ["Flutter (en apprentissage)", "flutter", "Infra et mobile", "Infrastructure and mobile", "Framework d'interfaces mobiles multiplateformes.", "Cross-platform mobile UI framework.", [], "5", siFlutter, true],
-  ["Dart (en apprentissage)", "dart", "Infra et mobile", "Infrastructure and mobile", "Le langage utilisé par Flutter.", "The language behind Flutter.", [], "6", siDart, true],
+  ["Flutter", "flutter", "Infra et mobile", "Infrastructure and mobile", "Framework d'interfaces mobiles multiplateformes.", "Cross-platform mobile UI framework.", [], "5", siFlutter, true],
+  ["Dart", "dart", "Infra et mobile", "Infrastructure and mobile", "Le langage utilisé par Flutter.", "The language behind Flutter.", [], "6", siDart, true],
 ] as const;
 
 export const SKILLS_GRID: readonly (readonly SkillIcon[])[] = [
