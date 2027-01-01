@@ -1,8 +1,12 @@
 # Malang Kiya Cissé — Portfolio
 
+- **Portfolio en ligne :** https://malang-kiya-cisse-portfolio-live.onrender.com
+- **Organisation GitHub :** https://github.com/mkcdigitallab
+- **Présentation GitHub :** https://github.com/mkcdigitallab/mkcdigitallab
+
 Portfolio personnel interactif construit avec Next.js App Router, React, TypeScript, Tailwind CSS, Three.js / React Three Fiber et Motion.
 
-Le site présente mon parcours en développement web et mobile, mes compétences et une sélection de projets. Son identité visuelle s’appuie sur un clavier mécanique 3D interactif, un fond animé et plusieurs ambiances saisonnières. L’interface est disponible en français et en anglais.
+Le site présente mon parcours en développement web et mobile, mes technologies et une sélection de projets. Son identité visuelle associe une scène 3D interactive et un clavier HTML/CSS frontal dédié à la section Technologies. L’interface est disponible en français et en anglais.
 
 ## Développement local
 
