@@ -34,7 +34,7 @@ function GenericIcon({ kind }: { kind: string }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" className="tech-key-generic"><path d={paths[kind] ?? "M4 4h16v16H4z"} /></svg>;
 }
 export default function TechnologyKeyboard() {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
   const skill = ALL_SKILLS.find((item) => item.slug === selected) ?? null;
   return <div className="tech-board">
