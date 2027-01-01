@@ -208,7 +208,7 @@ export default function Home() {
                 style={{ ["--d" as string]: "700ms" }}
               >
                 <a
-                  href="/recruteur"
+                  href={lang === "fr" ? "/cv.pdf" : "/cv_en.pdf"}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
