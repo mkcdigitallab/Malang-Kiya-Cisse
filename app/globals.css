@@ -834,7 +834,6 @@ body {
  .contact-form label:nth-of-type(3),.contact-form .button-primary,.contact-form .form-status{grid-column:auto}
 }
 
-html[data-language-ready="false"] body{visibility:hidden}
 
 .skill-detail-icon svg{width:1.8rem;height:1.8rem;display:block;fill:currentColor}
 
