@@ -50,6 +50,9 @@ export default function Reveal({
       return;
     }
 
+    // Keep content visible until the observer is actually installed. If
+    // JavaScript fails before hydration, the page remains readable.
+    el.classList.add("reveal-pending");
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
