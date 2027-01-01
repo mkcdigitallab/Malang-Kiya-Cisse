@@ -14,7 +14,7 @@ import ProjectModal, {
 } from "@/components/ProjectModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
-import SkillDetailsPanel from "@/components/SkillDetailsPanel";
+import TechnologyKeyboard from "@/components/TechnologyKeyboard";
 import type { Lang } from "@/lib/i18n";
 import { projects as portfolioProjects } from "@/data/portfolio";
 
@@ -271,34 +271,18 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Stack — desktop relies on the 200vh scroll + sticky title while
-              the keyboard does the talking on hover. On mobile (md:) that
-              choreography is gone, so we drop the tall scroll and render a
-              real, legible skills grid with the same taglines. */}
-          <section
-            data-kb-section="stack"
-            id="competences"
-            className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
-          >
-            <div className="relative md:h-[150vh]">
-              <div className="md:sticky md:top-28 text-center">
+          {/* Technologies: frontal HTML keyboard; the ambient 3D keyboard is hidden only while this section is active. */}
+          <section data-kb-section="stack" id="competences" className="relative z-20 min-h-screen px-4 py-20 sm:px-8 md:px-12 lg:px-14">
+            <div className="mx-auto w-full max-w-[1480px]">
+              <div className="mb-8 text-center md:mb-10">
                 <Reveal>
-                  <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
-                    {t("stack.title")}
-                  </h2>
+                  <h2 className="text-5xl font-bold tracking-[-0.03em] text-ice-50 sm:text-7xl md:text-8xl leading-[0.95]">{t("stack.title")}</h2>
                 </Reveal>
                 <Reveal delay={120}>
-                  <p className="mt-3 text-sm sm:text-base text-ice-400">
-                    <span className="hidden md:inline">{t("stack.hint")}</span>
-                    <span className="md:hidden">{t("stack.hintMobile")}</span>
-                  </p>
+                  <p className="mt-3 text-sm text-ice-400 sm:text-base">{t("stack.hint")}</p>
                 </Reveal>
               </div>
-
-              <div className="skill-keyboard-stage mt-8 md:mt-12 pointer-events-auto">
-                {isMobile ? <div className="skill-keyboard-mobile"><FrozenKeyboard mobile /></div> : null}
-                <SkillDetailsPanel />
-              </div>
+              <TechnologyKeyboard />
             </div>
           </section>
 
